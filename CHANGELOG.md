@@ -4,6 +4,100 @@ All notable changes to FireRatShader are documented in this file.
 
 Versions cover both the Built-in Render Pipeline (BRP) and Universal Render Pipeline (URP) variants, which are kept in 100% lockstep feature parity.
 
+## [1.4.0] - 2026-10-06
+
+### Added
+- **Cut Holes In Opaque** (`_OpaqueCutHoles`, on by default): Dissolve, Clipping Mask and Chroma Key now cut real holes in Opaque materials, including their shadows, depth and outline. Turn it off to keep the previous behaviour (the dissolve edge colour and mask only tint the surface), for example on Quest where alpha testing costs more.
+- **Real LTCGI support**: with the LTCGI package (`at.pimaker.ltcgi`) installed, Enable LTCGI receives the world's LTCGI screens and area lights through LTCGI's own shader code (diffuse and specular, per pixel). The include is generated automatically when the package is added or removed, so the shaders compile either way.
+- **Real VRSL GI support**: Enable VRSL now receives VR Stage Lighting GI lights from `_Udon_VRSL_GI_LightTexture` (point and spot lights, adapted from AcChosen's MIT-licensed VRSL GI shader pack). GI Intensity scales the diffuse light; Direct Intensity and Specular Reception scale the highlights. Outside VRSL worlds nothing is added.
+- **URP: Environment Reflections in Basic and Toon lighting**: the option existed in URP but did nothing.
+- **Shell fur: up to 16 layers and longer fur** (Length up to 0.25). Shells are drawn one per geometry-shader instance, which also lifts the old output limit that could fail with many features on.
+- **Outline Lighting Source** (`_OutlineLightingSource`): Lighting Mix now shades the outline with the scene's lights (ambient plus the main and additional lights in URP; ambient, the main directional light and vertex lights in Built-in), without shadows. Choose **Ambient Only** for the previous look.
+- **SSS Model** (`_SSSModel`): **Lit** lights the subsurface tint with every light (soft wrap-around falloff set by SSS Radius), following each light's colour and fading to nothing in the dark. **Classic** (the default) keeps the previous, cheapest look.
+- **Shader Model Setting**: Choose the shader model of the lighting passes for the whole project in the inspector's Performance section or **Tools > FireRat Shader > Shader Model**: 4.5 (PC, Quest, Metal) or 3.5 (adds WebGL and OpenGL ES 3.0). The Fur shaders always use 4.5.
+- **Projected Texture Filtering** (`_ProjectedTextureFiltering`, Advanced Settings): Textures using a world, local, screen, planar, spherical, cylindrical, biplanar, panosphere or polar projection are now mipmapped, so they no longer shimmer at a distance. Choose Full Resolution for the previous always-sharp sampling.
+- **Fractal Distance Fade** (`_FractalDistanceFadeMode`): Beyond the Effect Distance LOD fade the 3D fractal is hidden (the default, and cheapest) or shows the plain base colour.
+- **Keep Depth Passes When Locked**: A per-material option (Performance section, Low performance or Unlit) to keep the depth, depth-normals and motion-vector passes when locking, for objects that must appear in depth-based effects or with URP depth priming.
+- **Batch Editor Additions**: Tick which materials an action applies to, set any shader property on the selection, copy a whole inspector section (e.g. Outline or Emission) from a source material, and toggle Keep Depth Passes When Locked in bulk.
+
+### Changed
+- **Wider slider ranges**, because the shipped presets use values above the old limits: Outline Width (up to 2), AL 2nd Emission Strength (up to 4), Crystal Refraction Strength (up to 0.5) and Chromatic Aberration (up to 0.1).
+- **Avatar Setup**: the Shell Fur Layers and Length puppets now reach the new limits (16 layers, 0.25).
+- **Quest Fallback Baker Renders the Material**: Materials on the Avatar Root are now baked by rendering them in UV space with the FireRat shader itself, so textures, colour masks, decals, procedural patterns, glitter, matcaps and other surface effects end up in the Quest texture, with emission baked separately as an HDR emission map. Materials added from the project still copy their main texture.
+- **Smoothed Normals Follow Skinning**: The Smoothed Normal Baker now stores normals in tangent space and the outline rebuilds them from the skinned normal and tangent, so baked outlines stay correct while an avatar animates. Re-bake meshes baked with an earlier version.
+- **URP Shader Model 3.5 by Default**: The URP lighting passes now target shader model 3.5, so URP materials also run on WebGL and OpenGL ES 3.0 devices (see the Shader Model setting).
+- **3D Fractal at Medium and Low Performance**: The fractal is now raymarched with fewer steps (24 at Medium, 15 at Low) instead of being replaced by a flat sphere.
+- **Lock & Optimize for WebGL**: With WebGL as the build target, locking drops the Fur shader's geometry stage (WebGL cannot run it; the skin still renders) and lowers the shader model to 3.5. Other platforms keep the shader as authored.
+- **AudioLink Editor Companion in WebGL**: The companion can also run in WebGL players, reading the audio clip directly where the browser gives no output data.
+- **Dithered Alpha in Cutout mode**: Dithered Alpha now applies in Opaque and Transparent mode only. In Cutout mode the Alpha Cutoff alone decides, in every pass.
+- **Inspector and documentation translations**: German, Spanish and French were reviewed throughout (for example, "World Space" no longer translates as outer space in German, and the stencil operation "Pass" is no longer translated as passing an exam). Italian, Polish, Brazilian Portuguese, Vietnamese and Chinese were updated.
+
+### Fixed
+- **Maps on untextured materials**: Normal, detail normal, metallic, roughness, occlusion and thickness maps, the anisotropy tangent map and the MatCap 2 mask are read at the mesh UVs even without a main texture. Before, they read one texel for the whole surface (a normal map just tilted the lighting instead of adding bumps).
+- **MatCap Override blend mode** rendered as Multiply.
+- **Stretched anisotropy without a tangent map** lost its anisotropic highlight; it now uses the mesh tangent, like Ward.
+- **URP: Subsurface Scattering with point and spot lights**: every additional light replaced part of its own lighting with the flat SSS colour (all of it at SSS Scale 2), so extra lights lost their colour and falloff. SSS now matches Built-in.
+- **Panosphere and Polar coordinate spaces** for glitter, grid, procedural and psychedelic patterns fell back to plain UV (and shaped glitter treated them as Biplanar); shaped glitter's Spherical and Cylindrical spaces also fell back to UV. They now map like the texture projections.
+- **URP: Two-Pass shader drew only the back faces**: both forward passes used the `UniversalForward` tag and URP draws only the first pass per tag, so the front faces never rendered (transparent materials showed only their inside, opaque ones looked lit from behind). The front pass now uses `UniversalForwardOnly`, which URP draws after the back pass.
+- **Standard PBR highlights were about 3× too dim** (Unity's convention leaves π out of the diffuse term, so the GGX highlight needs it); clear coat too. Highlights now match Unity's Standard and URP Lit.
+- **No occlusion map halved the ambient light**: without a map, occlusion is now 1, as in every other shader. Built-in also applies the occlusion map to ambient and reflections in Basic, Toon and Stylized PBR, as URP did.
+- **Mirror detection** checked the object's scale, so negatively scaled objects counted as mirror reflections and real mirrors were not always detected. It now checks the camera's view (a reflected view flips its handedness).
+- **URP: no directional light still lit materials** with a built-in white light. No sun now means no direct light, as in Built-in and URP Lit.
+- **URP: main light on another rendering layer turned the surface black** in Basic and Toon, also hiding Light Override and As Unlit. It now just adds no direct light.
+- **Tri-planar normal maps** bent normals the wrong way on some faces; they now use a whiteout blend around the surface normal.
+- **Theme colour hue shift** turned only about 57° before jumping back; it now cycles through the full hue circle seamlessly. **Polar projection** ignored the texture's tiling and offset.
+- **Fog in Additive and Multiply modes** faded to the fog colour (brightening additive effects in fog); Additive now fades to black and Multiply to white. **Premultiplied** is multiplied after fog, as it should be.
+- **Refraction** offset used the wrong space, so it shifted with the camera rotation.
+- **Motion vectors** ignored the animation speed and skinned-mesh previous positions, smearing animated and skinned materials with motion blur and TAA.
+- **Outlines**: Distance Fade and AudioLink dissolve now apply to the outline (it stayed visible after the object faded out), fog uses the same targets as the main pass, and Premultiplied outlines are multiplied by alpha. **Outline Z-Offset** pushed the outline the opposite way on OpenGL; positive now always pulls it towards the camera.
+- **Built-in: point and spot lights (ForwardAdd)** used their own copy of the surface code and missed many features: they now share the main pass surface (UVs, parallax, normals, decals, masks, procedural textures, dissolve, distance and near camera fade, dithering), and MatCap, Skybox and Galaxy are no longer lit by them.
+- **URP depth passes**: DepthNormals ignored the normal map and two-sided normals; DepthOnly ignored world, local and screen-space masks and clipping mask scrolling. Both now follow Distance Fade, as do the shadow casters, so SSAO and depth effects match the visible surface.
+- **Shell fur**: fur layers kept the base surface's screen position, fog and (Built-in) shadow lookup, so screen-space effects, fog and shadows did not follow the shells.
+- **Wetness sheen** leaned towards world +Z, could turn NaN without a directional light, and (Built-in) ignored shadows.
+- **Built-in: a scene without a directional light** or a zero Light Override direction could produce NaN (black or flashing pixels).
+- **Built-in: the outline pass had no LightMode tag**, so the ambient light it read for Lighting Mix was not reliably the object's own. It is now a ForwardBase pass.
+- **Lightmap baking treated metals as non-metal**: the bake pass gave every surface its full base colour. In Stylized PBR and Standard PBR it now uses the metallic, smoothness/roughness and specular maps, as Unity's Standard and URP Lit do, so metals bounce less coloured light.
+- **AudioLink never switched on in 1.3.0**: the shaders did not read the include the editor writes when AudioLink is installed, so they stayed on the built-in stand-in, and a script reload could also switch them back to it. **URP** also looked only for an `AudioLink.hlsl`, which the AudioLink package does not ship; it now uses `AudioLink.cginc`.
+- **Shell fur did not look like fur**: the built-in strands were fat blobs clipped to square tiles, so fur read as a carpet of squares or a speckled surface. Strands are now round, taper towards the tip and stop at random lengths, and they fade to a fine, stable dither once they are smaller than a pixel instead of turning into moire. A white area of a strand mask texture also no longer switches to the built-in strands: the mask is used whenever one is assigned.
+- **Locked material detection**: the inspector did not recognise some locked materials after they were loaded from disk, and **Match Demo Materials To Render Pipeline** now also repairs demo materials still locked to a shader that no longer exists.
+- **Vulkan (Built-in)**: a ForwardAdd variant with Chroma Key failed to compile (`'ERROR' : undeclared identifier`) because of how Mirror Detection was compiled.
+- **Mandelbox pattern** (grid and procedural textures) filled the whole surface with one flat, over-bright colour: it read the tiled UV instead of each cell's, escaped at once and returned a huge value. It now draws one fractal per cell like the other patterns, follows Sparsity, and stays in range.
+- **Built-in: Normal Strength above 1 looked far harsher than in URP**: Built-in's normal unpacking flattened most of the map to normals lying sideways, so strong normal maps turned into black and white blotches (very visible on mirrored objects). Both pipelines now unpack normal maps the same way, as URP Lit does. This covers normal, detail, decal and tri-planar normal maps; at strength 1 nothing changes, and below 1 Built-in bumps are slightly stronger than before.
+- **High Quality Ambient off and the Flat / Gradient ambient fallback did nothing** while Enable VRC Light Volumes was on (the default), even in worlds without Light Volumes: the Light Volumes path always used the light-probe SH. Outside Light Volumes worlds materials now use their own ambient settings again.
+- **URP: Fur and Two-Pass ignored the stencil settings in their depth and shadow passes**, unlike the main shader. With a depth prepass, a stencil-masked object then still wrote depth where it was hidden and cut holes through whatever was behind it.
+- **Procedural Texture → Dissolve Mask only cut the visible surface**: shadows, depth, motion vectors and the outline still dissolved by the Dissolve slider, so they disagreed with what you saw. Every pass now dissolves by the pattern.
+- **Procedural Texture → Base Color on a Cutout material** made the surface solid but its shadow, depth and outline stayed cut out by the texture's alpha. Those passes now treat it as solid too.
+- **Standard PBR ignored Procedural Texture → Smoothness**: the Roughness slider overwrote it. Smoothness now comes from the roughness map, then the metallic-gloss map, then the procedural texture, then the slider.
+- **Parallax and Normal Maps**: The normal map now follows the parallax offset, so bumps line up with the displaced texture.
+- **3D Fractal on OpenGL ES / WebGL**: The fractal raymarch no longer stops before its first step on OpenGL ES and WebGL.
+- **URP Forward+ on Unity 2022.3 and 6.0**: Additional lights now work with the Forward+ renderer on Unity versions before 6.1.
+- **Meta Pass Albedo**: Baked lighting bounces the same colour the material shows (the Main Texture replaces the Base Color when Use Texture is on).
+- **Batch Editor Filter & AudioLink Toggle**: The material filter showed the materials that did not match; the AudioLink Master toggle was undone immediately and has been replaced by Set Any Property.
+- **Custom Fog Color**: Custom Fog Color now fades with distance like Unity fog. It used the raw fog coordinate as the blend factor, so it was wrong in every fog mode (almost no fog on desktop Built-in).
+- **URP Outline Fog**: Outlines in URP are now fogged like the rest of the material (they already were in Built-in).
+- **Built-in Ambient Light**: Built-in materials no longer receive the light-probe ambient twice, and the Flat / Gradient Ambient Fallback modes (High Quality Ambient off, Medium and Low performance) no longer add light-probe light on top. Light Probe Proxy Volumes are still sampled per pixel. Built-in materials with ambient lighting look darker than before and now match URP.
+- **URP Ambient Fallback**: URP now uses the Flat / Gradient Ambient Fallback when High Quality Ambient (SH) is off or at Medium and Low performance, like Built-in, instead of always sampling light probes per pixel.
+- **URP Forward+ Directional Lights**: Additional directional lights now light URP materials with the Forward+ renderer; only point and spot lights were applied.
+- **URP Screen Space Shadows**: Main light shadows are now correct in URP with the Screen Space Shadows renderer feature; the screen-space shadow texture was sampled with shadow-map coordinates.
+- **URP VRC Light Volumes**: Light Volumes work again in URP; they were switched off when the URP passes moved to shader model 3.5.
+- **Material Converter Textures & Transparency**: Converted materials now show their main texture (Use Texture was left off, so only the base colour showed) and keep Cutout or Transparent rendering from the source material.
+- **Smoothed Normal Baker & Outline Normal Source**: Baking to UV2 / UV3 now writes the TEXCOORD2 / TEXCOORD3 channels the outline reads; it wrote one channel lower (overwriting the UV1 / lightmap set), so baked outlines all pushed the same way. Normals facing away from +Z no longer flip, and Angle Weighted averaging now works.
+- **Flipbook Importer Emission Target**: The Emission Map target now animates; it used Emission 2, which does not follow the flipbook, so the whole atlas showed. It now drives the Emission Mask (setting a white Emission Color if it was black), and keywords are synced after applying.
+- **Decal Normal Maps**: Decal normal maps (with Affects PBR) now bend the lighting on their own; the inspector checked non-existent properties, so they only worked when another feature happened to enable tangent-space data.
+- **Avatar Setup Toggles**: 16 generated menu toggles (Hologram, Theme Colors, 2nd–4th Emission, Emission Pulse, Bloom Clamp, Stochastic Sampling, UV Flow, Fluorescence, Depth Fade, Look At, PS1 Vertex Snapping, Proximity Effect, Fur and Dithered Alpha) animated keyword names instead of the material properties, so they did nothing. Regenerate the avatar setup to fix existing menus.
+- **Texture Baker (Material Bake)**: The baked albedo now matches the shader: RGBA Color Mask colours tint instead of replacing, the texture is no longer tinted by the Base Color when Use Texture is on, colours are no longer darkened in Linear colour space projects, and Auto-Assign resets the baked HSV adjustment and mask tints (keeping mask emission and routing) instead of applying them twice.
+- **Quest Fallback Baker**: For materials baked by texture copy, emission no longer turns the whole base texture into emission (it bakes the Emission Mask and carries the Emission Color over), and the copy follows Use Texture and Use Base Color like the shader. The FireRat Low target keeps URP materials on the URP shader and shows the baked texture.
+- **Alpha to Coverage Outside Cutout**: Switching a material out of Cutout mode now turns off Alpha to Coverage, which is only shown (and can only be switched off) in Cutout mode.
+- **Cutout shadows, depth and outlines ignored Base Color alpha and Transparency**: they cut by the texture alpha alone, so a Cutout material faded out with Base Color alpha, Transparency Amount or Fresnel Transparency disappeared but still cast a full shadow and kept its outline. Every pass now cuts by the same alpha as the surface.
+- **Dithered Alpha shadows** ignored the texture and Base Color alpha, so they did not match the dithered surface.
+- **Built-in: shadows of vertex-deformed objects** used the undeformed normal for the shadow normal bias.
+- **Built-in: object-space normals on non-uniformly scaled objects** were skewed in the main, depth-normals and motion-vector passes; they now match the shadow and outline passes and URP. The depth-normals dissolve also follows UV animation.
+- **URP: Accurate G-buffer Normals** wrote wrong normals into the depth-normals texture, affecting SSAO.
+- **Batch Editor Render Mode**: changing the Render Mode now also applies the matching ZWrite and Alpha to Coverage settings, and switching shader clears leftover lock markers.
+
+### Removed
+- Two unused glitter keywords (`_GLITTER_SCREEN_SPACE_ON`, `_GLITTER_WORLD_SPACE_ON`), halving the glitter variants. Glitter space is read at runtime, so nothing changes visually; the keywords are cleared from existing materials.
+
 ## [1.3.0] - 2026-09-27
 
 ### Added

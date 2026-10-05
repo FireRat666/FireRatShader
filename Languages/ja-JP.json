@@ -37,7 +37,7 @@
     "Camera & Mirror Visibility": "カメラとミラーの可視性",
     "Stencil Buffer Settings": "ステンシルバッファ設定",
     "Global AudioLink Controls": "グローバルAudioLinkコントロール",
-    "Per-Band Delay & Timing (History Buffer)": "Per-Band Delay & Timing(歴史バッファ)",
+    "Per-Band Delay & Timing (History Buffer)": "バンド遅延&タイミング(履歴バッファ)",
     "Audio Spectrum": "オーディオスペクトラム",
     "Audio Waveform": "オーディオ波形",
     "Avatar Param Fallback": "アバターパラムフォールバック",
@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "ワールド空間 (Triplanar)",
     "Local Space (Triplanar)": "ローカル空間 (Triplanar)",
     "Screen Space": "スクリーン空間",
+    "All Lights": "すべてのライト",
+    "Ambient Only": "包囲されただけ",
     "Planar (Local XY)": "平面(ローカルXY)",
     "Spherical (Local)": "球面(ローカル)",
     "Cylindrical (Local)": "Cylindrical (ローカル)",
@@ -249,7 +251,7 @@
     "Bottom": "ボトム",
     "Top": "トップページ",
     "X": "ツイート",
-    "Y": "お問い合わせ",
+    "Y": "Y",
     "Z": "ツイート",
     "Front": "フロント",
     "Back": "バックナンバー",
@@ -265,7 +267,7 @@
     "NotEqual": "ノエコール",
     "GreaterEqual": "グレーターエコール",
     "Always": "常に",
-    "Keep": "お問い合わせ",
+    "Keep": "Keep",
     "Zero": "ゼロ",
     "IncrSat": "代表取締役",
     "DecrSat": "デカールサット",
@@ -333,6 +335,10 @@
     "_Cutoff": {
       "label": "アルファカットオフ",
       "tooltip": "カットアウト効果のアルファ閾値."
+    },
+    "_OpaqueCutHoles": {
+      "label": "オパクの穴を切る",
+      "tooltip": "Opaque材料(および影および深さ)のマスクおよびクロマのキーの切口の穴を分解し、切って下さい。 表面全体を維持し、不透明パスでアルファテストをスキップするためにオフにし、いくつかのモバイルGPU(Questなど)を好む。"
     },
     "_UseUVTileDiscard": {
       "label": "紫外線タイルのDiscoverard",
@@ -799,8 +805,8 @@
       "tooltip": "粗さ値."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "標準的なPBRの荒さの緩和される",
+      "tooltip": "標準的なPBRの荒さの緩和される"
     },
     "_OcclusionMap": {
       "label": "Occlusion マップ (G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "Subsurface 散乱を有効にする",
       "tooltip": "皮か葉のような薄い目的によって軽い散布を模倣して下さい."
+    },
+    "_SSSModel": {
+      "label": "SSSモデル",
+      "tooltip": "クラシック:最も安い外観、ライトに依存しない色合いのブレンド(暗闇でわずかに輝きます)。 リット: 小さな光は、各光の色と光なしで何も衰退した後、ソフトラップアラウンドのフォールオフですべての光によって点灯されます。"
     },
     "_SSS_Scale": {
       "label": "スケール",
@@ -1004,7 +1014,7 @@
     },
     "_GridPulseMode": {
       "label": "グリッドパルスモード",
-      "tooltip": "グリッドアニメーションパルス波形(Sine、Triangle、AudioLink)."
+      "tooltip": "グリッドアニメーションパルス波形(正弦、三角形、 AudioLink)。"
     },
     "_GridPulseSpeed": {
       "label": "脈拍の速度",
@@ -1604,7 +1614,7 @@
     },
     "_FractalPower": {
       "label": "マンデルビル力",
-      "tooltip": "Mandelbulbのパワーパラメータ。 お問い合わせ!"
+      "tooltip": "Mandelbulbの累乗パラメータ。アニメーション化をお試しください！"
     },
     "_FractalIter": {
       "label": "反復回数",
@@ -1612,7 +1622,7 @@
     },
     "_FractalKaleidoAngles": {
       "label": "角度(X、Y、Z)",
-      "tooltip": "Kaleidoscopic IFSの回転のための角度."
+      "tooltip": "Kaleidoscopic IFSの回転のための角度。"
     },
     "_FractalColorShift": {
       "label": "フラクタルデプス ヒューシフト",
@@ -1649,6 +1659,10 @@
     "_FractalRepeatSize": {
       "label": "繰り返しのタイルのサイズ",
       "tooltip": "各ドメイン繰り返しタイルのサイズ(スケール = 1) のワールド スペース)。 より小さい = デンザー タイル。 旧ハードコード 4.0 を置換します。"
+    },
+    "_FractalDistanceFadeMode": {
+      "label": "距離 フェード",
+      "tooltip": "フラクタルが影響距離のLODフェードを超えてなるもの:それをダイザーを隠し、レイムアーチ(最も安い)をスキップします。 ベースカラーは、プレーンベースカラーにフェードを表示します。"
     },
     "_RefractionNoiseMap": {
       "label": "反射ノイズマップ",
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "ブレンドシャープネス",
       "tooltip": "3つのテクスチャ・プロジェクションのブレンドのシャープネスをコントロールします."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "プロジェクトのテクスチャフィルタリング",
+      "tooltip": "非UV投影(世界、ローカル、スクリーン、平面、球面、円筒、バイ平面、球面、極)を用いたテクスチャーのフィルタリング Mipmappedは距離で滑らかです。フルリゾリューションは、常にフルサイズのテクスチャ(クローズアップシャープなが、遠くに沈み、より多くの帯域幅を削減)を読みます。"
     },
     "_UseTriplanarNormalMap": {
       "label": "Triplanarのノーマルマップを有効にする",
@@ -1900,7 +1918,7 @@
     },
     "_OutlineWidthMap": {
       "label": "概要の幅 地図",
-      "tooltip": "輪郭の幅(white=full、black=zero)のためのグレースケールのマスク."
+      "tooltip": "輪郭の幅(white=full、black=zero)のためのグレースケールのマスク。"
     },
     "_UseRippleEffect": {
       "label": "Ripple効果を有効にする",
@@ -2068,7 +2086,7 @@
     },
     "_UseEffectDistanceLOD": {
       "label": "効果の間隔のフェードを有効にする",
-      "tooltip": "VRの性能を改善するためにセットの間隔を越えるフェードの頑丈なprocedural効果(Glitter、Fractals、格子、Psychedelic)."
+      "tooltip": "VRの性能を改善するためにセットの間隔を越えるフェードの頑丈なprocedural効果(glitter、fractals、格子、精神医学)."
     },
     "_EffectFadeStart": {
       "label": "フェードスタート距離",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "ブロックサイズ",
-      "tooltip": "グリッチブロックのサイズ."
+      "tooltip": "グリッチブロックのサイズ(画面スペースのピクセル、オブジェクトスペースの1/512 m:32は6 cm程度)。"
     },
     "_FlickerDirection": {
       "label": "アクセス",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "コンテンツ",
-      "tooltip": "グリッチスキャンラインの数."
+      "tooltip": "グリッチのスキャンラインの数(画面スペースの画面高さ、オブジェクトスペースのメートルあたり)。"
     },
     "_FlickerLineThickness": {
       "label": "厚さ:",
@@ -2220,7 +2238,7 @@
     },
     "_ScanlineDirection": {
       "label": "アクセス",
-      "tooltip": "スキャンライン(0=Vertical、1=Horizontal)の方向."
+      "tooltip": "スキャンライン(0=Vertical、1=Horizontal)の方向。"
     },
     "_AL_ScanlineBand": {
       "label": "AudioLinkバンド",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "デュアルトレース(ピーク+スムース)",
-      "tooltip": "EQバーの上にピークキャップをフローティングするレンダー、または滑らかな曲線の上に二次高速生の一時的なピークラインをオーバーレイします。"
+      "tooltip": "EQバーの上のピークキャップをフローティングするレンダー、または滑らかな曲線上のピークライン。 テンポラルバッファモードでは、保持してゆっくりと落ちます(ピークホールド/ピークフォールの滑らかなCRTの素材)。そうしないと、彼らはライブレベルに従うので、 AudioLink 周波数履歴を一切保持しません。 滑らかな痕跡の下に座っていません。"
     },
     "_AudioSpectrumPeakThickness": {
       "label": "ピークの厚さ",
@@ -2468,7 +2486,7 @@
     },
     "_AudioWaveformTemporal": {
       "label": "波形の一時的なスムース",
-      "tooltip": "波形(仮バッファモード)に適用される一時的なスムースの強さ."
+      "tooltip": "ライブ波形とCRTスムース波形(0 = ライブ、1 = 完全バッファリング)との間のブレンド。 両方とも同じゼロ交差上に並べられているので、低値は安定したトリガーされたトレース(一時的なバッファモード)を与えます。"
     },
     "_FRSmoothedAudio": {
       "label": "スムーズなオーディオCRT",
@@ -2704,7 +2722,7 @@
     },
     "_Decal2Rotation": {
       "label": "ローテーション",
-      "tooltip": "回転角度(0-360度)を12倍にする."
+      "tooltip": "転位角度(0-360度)をデカール2用."
     },
     "_USE_DECAL3_ON": {
       "label": "Decal 3を有効にする",
@@ -2808,10 +2826,10 @@
     },
     "_HSVMask": {
       "label": "HSVマスク(R)",
-      "tooltip": "Hue/Saturation/Valueシフト(White=Full Shift、Black=Original)用のマスクテクスチャ."
+      "tooltip": "Hue/Saturation/Valueシフト(White=Full Shift、Black=Original)用のマスクテクスチャ。"
     },
     "_NormalMapFlipY": {
-      "label": "フリップY (DirectX/OpenGL)",
+      "label": "Flip Y (DirectX / OpenGL)",
       "tooltip": "DirectX/OpenGLフォーマットの互換性のための通常のマップの緑色のチャンネルを変換します."
     },
     "_DetailBlendMode": {
@@ -2871,7 +2889,7 @@
       "tooltip": "MatCap マスクの座標チャンネル (UV0 または UV1) を選択します."
     },
     "_UseDissolveEdgeGradient": {
-      "label": "Edge Contour Gradient を使用する",
+      "label": "端の輪郭の勾配を使用して下さい",
       "tooltip": "溶解エッジ輪郭に沿って多色グラデーションを有効にします."
     },
     "_DissolveEdgeGradientTex": {
@@ -2976,14 +2994,14 @@
     },
     "_MatCap2BlendMode": {
       "label": "ブレンドモード",
-      "tooltip": "MatCap 2 (Add, Multiply, Replace, Lighten, Overlay) 用のブレンドモード."
+      "tooltip": "MatCap 2(追加、マルチプライ、交換、ライトン、オーバーレイ)用のブレンドモード."
     },
     "_MatCap2Intensity": {
       "label": "インテンシティ",
       "tooltip": "MatCap 2 の明るさの乗合器."
     },
     "_MatCap2Mask": {
-      "label": "MatCap 2 マスク (R)",
+      "label": "MatCap 2 Mask (R)",
       "tooltip": "MatCap 2の可視性を制御するマスクテクスチャ(R)."
     },
     "_MatCap2MaskUVSet": {
@@ -3043,7 +3061,7 @@
       "tooltip": "影の鋳造のためのアルファ カットオフのしきい値."
     },
     "_UseShadowCutoffOverride": {
-      "label": "Shadow Cutoff オーバーライドを使用する",
+      "label": "影カットオフオーバーライドを使用",
       "tooltip": "アルファカットオフのしきい値をシャドウキャスティングパス用に特別にオーバーライドします."
     },
     "_AL_DecalBand": {
@@ -3051,7 +3069,7 @@
       "tooltip": ""
     },
     "_AL_DecalStrength": {
-      "label": "AudioLinkの決定力1",
+      "label": "AudioLink 決断 1 強さ",
       "tooltip": ""
     },
     "_AL_Decal2Band": {
@@ -3188,11 +3206,15 @@
     },
     "_OutlineLightingMix": {
       "label": "照明ミックス",
-      "tooltip": "輪郭に光るシーン(0 = unlit, 1 = シーンライトで完全にシェード)をブレンドします."
+      "tooltip": "輪郭にシーン照明を混ぜる(0 = unlit, 1 = 照明源で選択した光で完全にシェード)。"
+    },
+    "_OutlineLightingSource": {
+      "label": "照明源",
+      "tooltip": "照明ミックスが0を超えると輪郭をシェードするライト。 すべてのライト:メインと追加のライト(ビルトイン:メイン方向ライトと頂点ライト)、影なし。 包囲されただけ:ちょうど包囲された軽い調査、前に。"
     },
     "_OutlineZOffset": {
       "label": "Zオフセット(Depth Bias)",
-      "tooltip": "隣接した幾何学をクリップすることから輪郭を防ぐため、カメラ空間のZ深さのバイアスが適用されます."
+      "tooltip": "輪郭の奥行きバイアス: 正の値がカメラに向かってそれを引っ張り、負はそれを離れて押します(すべてのプラットフォームで同じ)。 周囲の幾何学を通してクリップするか、または示す輪郭を止めるためにそれを使用して下さい。"
     },
     "_UseFaceSDF": {
       "label": "SDFフェイスシャドウを有効にする",
@@ -3388,7 +3410,7 @@
     },
     "_UseNetworkTime": {
       "label": "ネットワーク同期時間を有効にする",
-      "tooltip": "AudioLink/Udon chronological Clock 経由でネットワーククライアント間でシェーダーの連続アニメーション時間を同期(VRChat でアニメーションのドリフトを防ぎます)."
+      "tooltip": "ネットワーククライアント間でシェーダー連続アニメーション時間を同期 AudioLink/Udon chronological Clock (アニメーションの漂流を発明する) VRChat)。"
     },
     "_NetworkTimeScale": {
       "label": "ネットワークタイムスケール",
@@ -3484,7 +3506,7 @@
     },
     "_ThemeTargetMask": {
       "label": "テーマターゲットマスク",
-      "tooltip": "影響の重量: R=Base 色、G=Outlines、B=Rim、A=Emission."
+      "tooltip": "影響の重量: R=Base 色、G=Outlines、B=Rim、A=Emission。"
     },
     "_UseCustomCubemap": {
       "label": "カスタムキューブマップを有効にする",
@@ -3536,7 +3558,7 @@
     },
     "_AL_ChronoBand": {
       "label": "クロノ時間バンド",
-      "tooltip": "お問い合わせ AudioLink 周波数帯域は、ビート同期クロック(Bass、Low Mid、High Mid、 Treble)を駆動します。"
+      "tooltip": "AudioLink周波数帯域は、ビート同期クロック(低音、中高音、高音)を駆動します."
     },
     "_UseALThemeColor": {
       "label": "世界テーマカラーの使用",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "スキャンライン AudioLink ターゲット",
-      "tooltip": "スキャンラインパラメータを選択する AudioLink modulates (厚さ、密度、アルファ)。"
+      "tooltip": "スキャンラインパラメータを選択する AudioLink modulates (厚さ、密度、アルファ)。 Alpha では、Scanline Color の alpha までのバンドでフェードする行が、その alpha を下げて、フラッシュの強度を制限します。"
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "カラーシフトビートシンク",
-      "tooltip": "カラーシフトアニメーションのスピードを音楽に合わせる AudioLink クロノテーション。"
+      "tooltip": "カラーシフトアニメーションのスピードを音楽に合わせる AudioLink クロノテーション。 'Enable Beat-Sync Time' を有効化 AudioLink Visualizersセクション。"
     },
     "_AL_ProceduralUsesChrono": {
       "label": "強制的なビートシンク",
-      "tooltip": "速度を音楽にスクロールする先進的なテクスチャを同期 AudioLink クロノテーション。"
+      "tooltip": "速度を音楽にスクロールする先進的なテクスチャを同期 AudioLink クロノテーション。 'Enable Beat-Sync Time' を有効化 AudioLink Visualizersセクション。"
     },
     "_AL_GlitterUsesChrono": {
       "label": "グリッター ビート・シンク",
-      "tooltip": "きらめきの輝きを音楽に加速させる AudioLink クロノテーション。"
+      "tooltip": "きらめきの輝きを音楽に加速させる AudioLink クロノテーション。 'Enable Beat-Sync Time' を有効化 AudioLink Visualizersセクション。"
     },
     "_AL_GridUsesChrono": {
       "label": "グリッドビートシンク",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "LTCGI を有効にする",
-      "tooltip": "対応するVRChatの世界では、LTCGIの多角的なエリアライトやビデオ画面に反応します."
+      "tooltip": "LTCGI エリアライトやビデオ画面を LTCGI を使用する世界で受信します。 プロジェクトのLTCGIパッケージ(at.pimaker.ltcgi)が必要です。これなしで何も追加しません。"
     },
     "_LTCGI_Intensity": {
       "label": "インテンシティ",
@@ -3652,7 +3674,7 @@
     },
     "_FurLayers": {
       "label": "シェルレイヤー",
-      "tooltip": "貝の層の数 突き出される(1から8)。 より高い層のカウントはより完全な毛皮を作り出すがより多くのGPUの幾何学のrasterizationを要します."
+      "tooltip": "シェルの層の数 突き出される(1から16)。 より多くの層はより滑らかに、より完全なストランドを与えますが層ごとの表面を一度引きます。"
     },
     "_FurLength": {
       "label": "長さ",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "ファーストランドノイズマップ",
-      "tooltip": "繊維の配分および密度を制御する騒音の質の."
+      "tooltip": "赤いチャネルがストランド(右=ストランド)を置いたオプションのテクスチャ。 ビルトインのプロシージャルストランドのために空に置いて下さい:円形、テーピング、任意長さを使って。"
     },
     "_FurDensity": {
       "label": "繊維密度",
@@ -3735,8 +3757,8 @@
       "tooltip": "概要のステンシル失敗Op"
     },
     "_OutlineStencilZFail": {
-      "label": "概要 Stencil ZFail Op",
-      "tooltip": "概要 Stencil ZFail Op"
+      "label": "概要 stencil ZFail 反対",
+      "tooltip": "概要 stencil ZFail 反対"
     },
     "_UseProximityEffect": {
       "label": "近接効果を有効にする",
@@ -3780,7 +3802,7 @@
     },
     "_DetailNormalBicubic": {
       "label": "Bicubic の正常なろ過",
-      "tooltip": "5 tap Catmull-Rom の bicubic のサンプリングを可能にし、VR の繊維境界アーティファクトを除去します."
+      "tooltip": "5 tap Catmull-Rom の bicubic のサンプリングを可能にし、VR の繊維境界アーティファクトを除去します。"
     },
     "_DetailNormalCount": {
       "label": "細部 正常な層",
@@ -3848,7 +3870,7 @@
     },
     "_UseOKLabBlending": {
       "label": "OKLabカラーブレンド",
-      "tooltip": "Björn OttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOtossonのOttossonのOttossonのOttossonのOttossonのOtossonのOtossonのOttosのOtossonのOtossonのOtosのOtossonのOtossonのOtossonのOのOtossonのOtosのOtossonのOtossonのOのOtossonのO."
+      "tooltip": "Björn OttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOttossonのOtossonのOttossonのOttossonのOttossonのOttossonのOtossonのOtossonのOttosのOtossonのOtossonのOtosのOtossonのOtossonのOtossonのOのOtossonのOtosのOtossonのOtossonのOのOtossonのO"
     },
     "_MatCapGlobalMaskChannel": {
       "label": "MatCapグローバルマスクチャネル",
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "VRSL受信を有効にする",
-      "tooltip": "リアルタイムのDMXステージフィクスチャ、レーザー、およびサポートされたVRChatの世界におけるボリュームトリクラブ照明に反応します."
+      "tooltip": "VRSL GI アドオン(VR ステージ照明)を使用する世界のステージライトを受け取る。 他の世界では、これは何も追加しません。"
     },
     "_VRSLIntensity": {
       "label": "GIの強度",
-      "tooltip": "GIおよび包囲された洗浄の受信の強度."
+      "tooltip": "拡散の強さは表面で投げられるVRSLの据え付け品をつけます。"
     },
     "_VRSLDirectIntensity": {
       "label": "直接強度",
-      "tooltip": "直接据え付け品の軽い受信の強度."
+      "tooltip": "VRSLの据え付け品のスペクトルハイライトの強さ(Specularの受信によって倍増)。"
     },
     "_VRSLSpecular": {
       "label": "特別レセプション",
-      "tooltip": "備品の反射受信を強調表示します."
+      "tooltip": "VRSLの据え付け品のどの位は表面ショーを強調します。"
     },
     "_UseDebugMode": {
       "label": "Debug Viewを有効にする",
@@ -3982,7 +4004,7 @@
     },
     "Enable Effect Distance Fade (LOD)": {
       "label": "効果の間隔 フェードを有効にして下さい(LOD)",
-      "tooltip": "VRの性能を改善するためにセットの間隔を越えるフェードの頑丈なprocedural効果(Glitter、Fractals、格子、Psychedelic)."
+      "tooltip": "VRの性能を改善するためにセットの間隔を越えるフェードの頑丈なprocedural効果(glitter、fractals、格子、精神医学)."
     },
     "Enable Emission": {
       "label": "排出可能",
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "LTCGIを有効にする(エリアライトGI)",
-      "tooltip": "対応するVRChatの世界では、LTCGIの多角的なエリアライトやビデオ画面に反応します."
+      "tooltip": "LTCGI エリアライトやビデオ画面を LTCGI を使用する世界で受信します。 プロジェクトのLTCGIパッケージ(at.pimaker.ltcgi)が必要です。これなしで何も追加しません。"
     },
     "Enable MatCap 2": {
       "label": "MatCap 2を有効にする",
@@ -4074,7 +4096,7 @@
     },
     "Enable Network-Synced Time": {
       "label": "ネットワーク同期時間を有効にする",
-      "tooltip": "AudioLink/Udon chronological Clock 経由でネットワーククライアント間でシェーダーの連続アニメーション時間を同期(VRChat でアニメーションのドリフトを防ぎます)."
+      "tooltip": "ネットワーククライアント間でシェーダー連続アニメーション時間を同期 AudioLink/Udon chronological Clock (アニメーションの漂流を発明する) VRChat)。"
     },
     "Enable Noise/Grain": {
       "label": "騒音・排出が可能",
@@ -4157,7 +4179,7 @@
       "tooltip": "2番目のスクロールエミッションレイヤーを追加します."
     },
     "Enable Shader Debug View": {
-      "label": "Shader Debug Viewを有効にする",
+      "label": "シェーダーデバッグビューを有効にする",
       "tooltip": "中間の陰影の緩衝およびビューポートの診断を点検して下さい."
     },
     "Enable Shell Fur": {
@@ -4225,8 +4247,8 @@
       "tooltip": "ビデオプレーヤーのデータを受信するためのテクスチャを設定します."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "VRSL (VRC Studio Lighting) を有効にする",
-      "tooltip": "リアルタイムのDMXステージフィクスチャ、レーザー、およびサポートされたVRChatの世界におけるボリュームトリクラブ照明に反応します."
+      "label": "VRSLを有効にします(VRステージ照明)",
+      "tooltip": "VRSL GI アドオン(VR ステージ照明)を使用する世界のステージライトを受け取る。 他の世界では、これは何も追加しません。"
     },
     "Enable Wetness": {
       "label": "湿潤を有効にする",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "排出マスクの使用",
-      "tooltip": "表面が発光する部分を制御するためにテクスチャを使用します."
+      "tooltip": "排出の地図:RGBは発光(放出色および他の放出の源)を、制御し、そして表面がどのような色で下げます。"
     },
     "Use Grid Mask": {
       "label": "グリッドマスクを使用する",

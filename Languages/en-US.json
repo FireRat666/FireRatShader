@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "World Space (Triplanar)",
     "Local Space (Triplanar)": "Local Space (Triplanar)",
     "Screen Space": "Screen Space",
+    "All Lights": "All Lights",
+    "Ambient Only": "Ambient Only",
     "Planar (Local XY)": "Planar (Local XY)",
     "Spherical (Local)": "Spherical (Local)",
     "Cylindrical (Local)": "Cylindrical (Local)",
@@ -333,6 +335,10 @@
     "_Cutoff": {
       "label": "Alpha Cutoff",
       "tooltip": "The alpha threshold for the cutout effect."
+    },
+    "_OpaqueCutHoles": {
+      "label": "Cut Holes In Opaque",
+      "tooltip": "Lets Dissolve, Clipping Mask and Chroma Key cut holes in an Opaque material (and its shadow and depth). Turn off to keep the surface whole and skip alpha testing in the opaque passes, which some mobile GPUs (such as Quest) prefer."
     },
     "_UseUVTileDiscard": {
       "label": "UV Tile Discard",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "Enable Subsurface Scattering",
       "tooltip": "Simulates light scattering through thin objects like skin or leaves."
+    },
+    "_SSSModel": {
+      "label": "SSS Model",
+      "tooltip": "Classic: the cheapest look, a blend towards the tinted colour that does not depend on the lights (it glows slightly in the dark). Lit: the tint is lit by every light with a soft wrap-around falloff, following each light's colour and fading to nothing without light."
     },
     "_SSS_Scale": {
       "label": "Scale",
@@ -1650,6 +1660,10 @@
       "label": "Repeat Tile Size",
       "tooltip": "Size of each domain-repetition tile (world-space at Scale = 1). Smaller = denser tiling. Replaces the former hardcoded 4.0."
     },
+    "_FractalDistanceFadeMode": {
+      "label": "Distance Fade",
+      "tooltip": "What the fractal becomes beyond the Effect Distance LOD fade: Hide dithers it out and skips the raymarch (cheapest); Show Base Color fades to the plain base colour."
+    },
     "_RefractionNoiseMap": {
       "label": "Refraction Noise Map",
       "tooltip": "A noise texture to control the shifting distortion."
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "Blend Sharpness",
       "tooltip": "Controls the sharpness of the blend between the three texture projections."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "Projected Texture Filtering",
+      "tooltip": "How textures using a non-UV projection (world, local, screen, planar, spherical, cylindrical, biplanar, panosphere, polar) are filtered. Mipmapped is smooth at a distance; Full Resolution always reads the full-size texture (sharper up close, but shimmers far away and costs more bandwidth)."
     },
     "_UseTriplanarNormalMap": {
       "label": "Enable Triplanar Normal Map",
@@ -3188,11 +3206,15 @@
     },
     "_OutlineLightingMix": {
       "label": "Lighting Mix",
-      "tooltip": "Blends scene lighting onto the outline (0 = unlit, 1 = fully shaded by scene lights)."
+      "tooltip": "Blends scene lighting onto the outline (0 = unlit, 1 = fully shaded by the lights chosen in Lighting Source)."
+    },
+    "_OutlineLightingSource": {
+      "label": "Lighting Source",
+      "tooltip": "Lights that shade the outline when Lighting Mix is above 0. All Lights: ambient plus the main and additional lights (Built-in: the main directional light and vertex lights), without shadows. Ambient Only: just the ambient light probes, as before."
     },
     "_OutlineZOffset": {
       "label": "Z-Offset (Depth Bias)",
-      "tooltip": "Applies a camera-space Z-depth bias to prevent outlines from clipping adjacent geometry."
+      "tooltip": "Depth bias for the outline: positive values pull it towards the camera, negative push it away (the same on every platform). Use it to stop outlines clipping into or showing through nearby geometry."
     },
     "_UseFaceSDF": {
       "label": "Enable SDF Face Shadows",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "Enable LTCGI",
-      "tooltip": "Reacts to real-time LTCGI polygonal area lights and video screens in supported VRChat worlds."
+      "tooltip": "Receives LTCGI area lights and video screens in worlds that use LTCGI. Needs the LTCGI package (at.pimaker.ltcgi) in the project; without it this adds nothing."
     },
     "_LTCGI_Intensity": {
       "label": "Intensity",
@@ -3652,7 +3674,7 @@
     },
     "_FurLayers": {
       "label": "Shell Layers",
-      "tooltip": "Number of shell layers extruded (1 to 8). Higher layer counts produce fuller fur but cost more GPU geometry rasterization."
+      "tooltip": "Number of shell layers extruded (1 to 16). More layers give smoother, fuller strands but draw the surface once more per layer."
     },
     "_FurLength": {
       "label": "Length",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "Fur Strand Noise Map",
-      "tooltip": "Noise texture controlling strand distribution and density."
+      "tooltip": "Optional texture whose red channel places the strands (bright = strand). Leave empty for the built-in procedural strands: round, tapering, with random lengths."
     },
     "_FurDensity": {
       "label": "Strand Density",
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "Enable VRSL Reception",
-      "tooltip": "Reacts to real-time DMX stage fixtures, lasers, and volumetric club lighting in supported VRChat worlds."
+      "tooltip": "Receives the stage lights of worlds that use the VRSL GI add-on (VR Stage Lighting). In other worlds this adds nothing."
     },
     "_VRSLIntensity": {
       "label": "GI Intensity",
-      "tooltip": "GI and ambient wash reception intensity."
+      "tooltip": "Strength of the diffuse light the VRSL fixtures cast on the surface."
     },
     "_VRSLDirectIntensity": {
       "label": "Direct Intensity",
-      "tooltip": "Direct fixture light reception intensity."
+      "tooltip": "Strength of the VRSL fixtures' specular highlights (multiplied by Specular Reception)."
     },
     "_VRSLSpecular": {
       "label": "Specular Reception",
-      "tooltip": "Specular highlight reflection reception from fixtures."
+      "tooltip": "How much of the VRSL fixtures' specular highlight the surface shows."
     },
     "_UseDebugMode": {
       "label": "Enable Debug View",
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "Enable LTCGI (Area Light GI)",
-      "tooltip": "Reacts to real-time LTCGI polygonal area lights and video screens in supported VRChat worlds."
+      "tooltip": "Receives LTCGI area lights and video screens in worlds that use LTCGI. Needs the LTCGI package (at.pimaker.ltcgi) in the project; without it this adds nothing."
     },
     "Enable MatCap 2": {
       "label": "Enable MatCap 2",
@@ -4225,8 +4247,8 @@
       "tooltip": "Configures the texture to receive video player data."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "Enable VRSL (VRC Studio Lighting)",
-      "tooltip": "Reacts to real-time DMX stage fixtures, lasers, and volumetric club lighting in supported VRChat worlds."
+      "label": "Enable VRSL (VR Stage Lighting)",
+      "tooltip": "Receives the stage lights of worlds that use the VRSL GI add-on (VR Stage Lighting). In other worlds this adds nothing."
     },
     "Enable Wetness": {
       "label": "Enable Wetness",

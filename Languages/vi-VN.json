@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "Không gian thế giới (Triplanar)",
     "Local Space (Triplanar)": "Không gian cục bộ (Triplanar)",
     "Screen Space": "Không gian màn hình",
+    "All Lights": "Mọi đèn",
+    "Ambient Only": "Chỉ người thân",
     "Planar (Local XY)": "Planar (Local XY)",
     "Spherical (Local)": "Hình cầu (Local)",
     "Cylindrical (Local)": "Hình trụ (Local)",
@@ -334,6 +336,10 @@
       "label": "Cắt ngưỡng Alpha",
       "tooltip": "Ngưỡng alpha cho hiệu ứng cắt giảm."
     },
+    "_OpaqueCutHoles": {
+      "label": "Cắt lỗ ở Opaque",
+      "tooltip": "Cho phép phân tán, mặt nạ tự lột đồ và chìa khóa Chroma đã đục lỗ trong một vật liệu Opaque (và bóng và độ sâu). Tắt để giữ cho bề mặt nguyên vẹn và bỏ qua thử nghiệm alpha trong các thông số mờ nhạt, mà một số di động GPUs (như tìm kiếm) thích hơn."
+    },
     "_UseUVTileDiscard": {
       "label": "Comment",
       "tooltip": "Bỏ đi những mảnh tia cực tím đặc biệt. Rất hữu ích cho việc thay quần áo."
@@ -527,7 +533,7 @@
       "tooltip": ""
     },
     "_ProceduralColor1": {
-      "label": "Màu",
+      "label": "Color 1",
       "tooltip": "Màu đầu tiên của mô hình thủ tục."
     },
     "_UseProceduralColor1Shift": {
@@ -539,7 +545,7 @@
       "tooltip": ""
     },
     "_ProceduralColor2": {
-      "label": "Màu",
+      "label": "Color 2",
       "tooltip": "Màu thứ hai của mô hình thủ tục."
     },
     "_UseProceduralColor2Shift": {
@@ -584,7 +590,7 @@
     },
     "_ProceduralRotation": {
       "label": "Xoay",
-      "tooltip": "Xoay toàn bộ khuôn mẫu theo thủ tục. Một giá trị của 0.25 là 45 độ."
+      "tooltip": "Xoay toàn bộ mẫu thủ tục. Giá trị 0.125 là 45 độ."
     },
     "_ProceduralSpaceMode": {
       "label": "Vùng",
@@ -799,8 +805,8 @@
       "tooltip": "Giá trị thô lỗ."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "Độ hỗn độn chuẩn PBR",
+      "tooltip": "Độ hỗn độn chuẩn PBR"
     },
     "_OcclusionMap": {
       "label": "Sơ đồ tích phân (G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "Bật phân tán khuôn mặt con",
       "tooltip": "Mô phỏng ánh sáng phân tán qua các vật mỏng như da hoặc lá cây."
+    },
+    "_SSSModel": {
+      "label": "Mô hình SSS",
+      "tooltip": "Cổ điển: cái nhìn rẻ nhất, một sự pha trộn về màu sắc màu sắc màu sắc không phụ thuộc vào ánh sáng (nó phát sáng nhẹ trong bóng tối). Lit: Cái đèn được thắp sáng bởi mọi ánh sáng với một cú ngã cuộn tròn mềm mại, theo màu sắc của mỗi ánh sáng và mờ đi mà không có ánh sáng."
     },
     "_SSS_Scale": {
       "label": "Tỷ lệ",
@@ -984,7 +994,7 @@
     },
     "_GridRotation": {
       "label": "Xoay",
-      "tooltip": "Xoay toàn bộ lưới. Một giá trị của 0.25 là 45 độ."
+      "tooltip": "Xoay toàn bộ mẫu lưới. Giá trị 0.125 là 45 độ."
     },
     "_GridScrollSpeedY": {
       "label": "Tốc độ",
@@ -1650,6 +1660,10 @@
       "label": "Cỡ miếng lặp lại",
       "tooltip": "Kích cỡ của mỗi ô vuông miền lặp đi lặp lại (không gian thế giới tại tỷ lệ = 1). Nhỏ hơn = nét đặc hơn. Thay thế các mã số cũ 4.0."
     },
+    "_FractalDistanceFadeMode": {
+      "label": "Khoảng cách:",
+      "tooltip": "Những gì phân dạng trở thành vượt ra ngoài khoảng cách hiệu ứng đa chiều mờ nhạt: Ẩn dithers nó ra và bỏ qua tia (chepest); Hiển thị màu cơ bản giảm dần thành màu cơ bản."
+    },
     "_RefractionNoiseMap": {
       "label": "Sơ đồ nhiễu từ xa",
       "tooltip": "Một kết cấu nhiễu để kiểm soát sự biến dạng."
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "Sắc hỗn hợp",
       "tooltip": "Điều khiển độ sắc của sự pha trộn giữa ba hình chiếu."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "Lọc hoạ tiết đã tạo",
+      "tooltip": "Làm thế nào các kết cấu sử dụng một hình chiếu không phải là UV (thế giới, địa phương, màn hình, phẳng, hình cầu, hình trụ, hai tầng, tầng khí quyển, cực) được lọc. Mipmaped là mịn ở một khoảng cách; độ phân giải đầy đủ luôn luôn đọc các kết cấu kích cỡ đầy đủ ( mẻ hơn gần hơn, nhưng shmmers xa xa và chi phí băng thông)."
     },
     "_UseTriplanarNormalMap": {
       "label": "Bật sơ đồ ba tầng bình thường",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "Cỡ khối",
-      "tooltip": "Kích thước của trục trặc chặn."
+      "tooltip": "Kích thước của các khối trục trặc (pixel trong không gian Màn hình, 1/512 m trong không gian Đối tượng: 32 là khoảng 6 cm)."
     },
     "_FlickerDirection": {
       "label": "Hướng",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "Mật độ",
-      "tooltip": "Số lần quét trục trặc."
+      "tooltip": "Số đường quét trục trặc (thường là chiều cao màn hình trong không gian màn hình, mỗi mét trong không gian đối tượng)."
     },
     "_FlickerLineThickness": {
       "label": "Độ dầy",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "Vết lặp lại",
-      "tooltip": "Vẽ các đỉnh núi nổi trên các thanh EQ, hoặc bao gồm một đường thẳng thứ hai sống nhanh chóng trên đường cong mịn."
+      "tooltip": "Vẽ các đỉnh núi nổi trên các thanh EQ, hoặc một đường cao nhất trên đường cong mịn. Trong chế độ Timeoral Buffer họ giữ và sau đó giảm chậm (Peak Hold / Đỉnh Fall trên vật liệu mịn của CNT), nếu không họ theo mức sống, kể từ khi AudioLink Không giữ được lịch sử mức bình quân. Họ không bao giờ ngồi dưới những dấu vết trơn tru."
     },
     "_AudioSpectrumPeakThickness": {
       "label": "Độ dầy Đỉnh",
@@ -2332,7 +2350,7 @@
     },
     "_AudioSmoothingMode": {
       "label": "Chế độ làm mịn âm thanh",
-      "tooltip": "Phương pháp làm mịn thời gian cho quang phổ/ sóng: thô (không có), khung trộn (- khung EMA), hay Timeoral Buffer (Lịch sử CTTT)."
+      "tooltip": "Phương pháp làm mịn theo thời gian cho phổ/dạng sóng: Thô (không), Hòa trộn khung (EMA 2 khung hình) hoặc Bộ đệm thời gian (lịch sử CRT)."
     },
     "_AudioSampleInterpolation": {
       "label": "Name",
@@ -2415,7 +2433,7 @@
       "tooltip": "Màu sóng chính."
     },
     "_AudioWaveformColor2": {
-      "label": "Màu",
+      "label": "Color 2",
       "tooltip": "Màu thứ hai (được tô sáng hay sáng bóng)."
     },
     "_AudioWaveformColorMode": {
@@ -2468,7 +2486,7 @@
     },
     "_AudioWaveformTemporal": {
       "label": "Độ mịn Sóng",
-      "tooltip": "Sức mạnh làm mịn thời gian được áp dụng cho dạng sóng ( Chế độ dự phòng)."
+      "tooltip": "Kết hợp giữa dạng sóng trực tiếp và dạng sóng CT- smoothed (0 = trực tiếp, 1 = đầy đủ đệm). Cả hai đều được xếp hàng trên cùng một đường băng không, do đó, giá trị thấp cung cấp một xác định ổn định kích hoạt (temporal buffer mode)."
     },
     "_FRSmoothedAudio": {
       "label": "Âm thanh mịn",
@@ -2711,7 +2729,7 @@
       "tooltip": "Phủ lên một kết cấu decal/sticker."
     },
     "_Decal3Tex": {
-      "label": "Name",
+      "label": "Decal 3 Texture",
       "tooltip": "Kết cấu thứ ba."
     },
     "_Decal3BlendMode": {
@@ -2847,7 +2865,7 @@
       "tooltip": "Điều khiển chế độ thế hệ màu cho các đường nét lấp lánh. AudioLink Sắc thái: AudioLink Chord)."
     },
     "_GlitterColor2": {
-      "label": "Màu",
+      "label": "Color 2",
       "tooltip": "Màu phụ cho biến thể ngẫu nhiên."
     },
     "_GlitterColor2_Shift": {
@@ -2984,7 +3002,7 @@
     },
     "_MatCap2Mask": {
       "label": "Mặt nạ MatCap 2 (R)",
-      "tooltip": "Hiệu ứng Quét Trang trình diễn."
+      "tooltip": "Kết cấu mặt nạ (R) kiểm soát khả năng hiển thị của MatCap 2."
     },
     "_MatCap2MaskUVSet": {
       "label": "Name",
@@ -3047,15 +3065,15 @@
       "tooltip": "Ghi đè ngưỡng cắt ra đặc biệt là cho bóng vượt qua."
     },
     "_AL_DecalBand": {
-      "label": "Comment",
+      "label": "AudioLink Băng 1",
       "tooltip": ""
     },
     "_AL_DecalStrength": {
-      "label": "Chọn",
+      "label": "AudioLink Sức mạnh suy yếu 1",
       "tooltip": ""
     },
     "_AL_Decal2Band": {
-      "label": "Comment",
+      "label": "AudioLink Dây mỏng 2",
       "tooltip": ""
     },
     "_AL_Decal2Strength": {
@@ -3063,11 +3081,11 @@
       "tooltip": ""
     },
     "_AL_Decal3Band": {
-      "label": "Comment",
+      "label": "AudioLink Dây chia 3",
       "tooltip": ""
     },
     "_AL_Decal3Strength": {
-      "label": "Hiệu ứng Quét Trang trình diễn",
+      "label": "AudioLink Sức mạnh suy yếu 3",
       "tooltip": ""
     },
     "_UseNearCameraFade": {
@@ -3164,7 +3182,7 @@
     },
     "_ShadowReceiveStrength": {
       "label": "Bóng tối nhận sức mạnh",
-      "tooltip": "Điều khiển bóng tối hiện ra trên vật liệu (1. 0 = bóng, 0.0 = không có bóng)."
+      "tooltip": "Điều khiển bóng tối hiện ra trên vật liệu (1.0 = bóng, 0.0 = không có bóng)."
     },
     "_DecalClamp": {
       "label": "Kết nối Lưới",
@@ -3188,11 +3206,15 @@
     },
     "_OutlineLightingMix": {
       "label": "Pha trộn ánh sáng",
-      "tooltip": "Kết hợp ánh sáng cảnh trên đường nét (0 = unlit, 1 = bóng đầy đủ bởi đèn cảnh)."
+      "tooltip": "Pha trộn ánh sáng cảnh trên đường nét (0 = unlit, 1 = bóng hoàn toàn bởi ánh sáng được chọn trong Nguồn ánh sáng)."
+    },
+    "_OutlineLightingSource": {
+      "label": "Nguồn ánh sáng",
+      "tooltip": "Ánh sáng làm mờ nét vẽ khi hỗn hợp ánh sáng ở trên 0. Mọi ánh sáng: môi trường chung quanh cộng với ánh sáng chính và bổ sung (Built-in: ánh sáng hướng chính và đỉnh) không bóng. Chỉ tương đối: chỉ là các vệ tinh dò ánh sáng xung quanh như trước."
     },
     "_OutlineZOffset": {
       "label": "Bộ tách Z (Depth Bias)",
-      "tooltip": "Ứng dụng một định kiến không gian máy ảnh Z-depth để ngăn chặn các đường nét của hình học kế cận."
+      "tooltip": "Độ sâu cho đường nét: giá trị tích cực kéo nó về phía máy ảnh, tiêu cực đẩy nó ra (cũng trên mỗi nền tảng). Sử dụng nó để ngăn chặn các đường nét cắt vào hoặc hiển thị thông qua hình học gần đó."
     },
     "_UseFaceSDF": {
       "label": "Kích hoạt Bóng Mặt SDF",
@@ -3240,7 +3262,7 @@
     },
     "_EnvRimMix": {
       "label": "Pha trộn môi trường",
-      "tooltip": "Kết hợp giữa màu vành tinh khiết ( 1) và vành tròn môi trường (1)."
+      "tooltip": "Pha trộn giữa màu viền thuần túy (0) và viền điều chế môi trường (1)."
     },
     "_MonochromeLighting": {
       "label": "Ánh sáng đơn sắc",
@@ -3324,7 +3346,7 @@
     },
     "_FlowMap": {
       "label": "Ánh xạ chảy (RG- véc- tơ)",
-      "tooltip": "Ánh xạ chảy (các véc- tơ hướng RG, 0. 5 = trung lập)"
+      "tooltip": "Ánh xạ chảy (các véc- tơ hướng RG, 0.5 = trung lập)"
     },
     "_FlowMapUVSet": {
       "label": "Name",
@@ -3348,7 +3370,7 @@
     },
     "_RGBAColorMask": {
       "label": "Lọc màu (RGBA)",
-      "tooltip": "Mặt nạ màu"
+      "tooltip": "Mặt nạ màu (các kênh RGBA cô lập 4 vùng có thể tô màu lại)"
     },
     "_RGBAColorMaskUVSet": {
       "label": "Đèn cực tím",
@@ -3452,7 +3474,7 @@
     },
     "_ThemeColor1": {
       "label": "Màu sắc thái 1",
-      "tooltip": "Màu nền:."
+      "tooltip": "Màu sắc thái số 1."
     },
     "_ThemeColor2": {
       "label": "Màu sắc thái 2",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "Trục AudioLink Mục tiêu",
-      "tooltip": "Chọn tham số scanline AudioLink Điều chỉnh (Tickness, Density, Alpha)."
+      "tooltip": "Chọn tham số scanline AudioLink Điều chỉnh (Tickness, Density, Alpha). Với Alpha, các đường thẳng giảm dần với ban nhạc xuống alpha của Scanline, thấp hơn alpha để hạn chế độ sáng của chúng."
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "Comment",
-      "tooltip": "Đồng bộ hoá tốc độ chuyển đổi màu sang âm nhạc qua AudioLink Bình tĩnh."
+      "tooltip": "Đồng bộ hoá tốc độ chuyển đổi màu sang âm nhạc qua AudioLink Bình tĩnh. Name AudioLink Phần hình ảnh."
     },
     "_AL_ProceduralUsesChrono": {
       "label": "Name",
-      "tooltip": "Đồng bộ hoá họa tiết thủ tục chuyển tốc độ âm nhạc qua AudioLink Bình tĩnh."
+      "tooltip": "Đồng bộ hoá họa tiết thủ tục chuyển tốc độ âm nhạc qua AudioLink Bình tĩnh. Name AudioLink Phần hình ảnh."
     },
     "_AL_GlitterUsesChrono": {
       "label": "Name",
-      "tooltip": "Đồng bộ hoá tốc độ lấp lánh của nhạc qua AudioLink Bình tĩnh."
+      "tooltip": "Đồng bộ hoá tốc độ lấp lánh của nhạc qua AudioLink Bình tĩnh. Name AudioLink Phần hình ảnh."
     },
     "_AL_GridUsesChrono": {
       "label": "Name",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "Bật LTRI",
-      "tooltip": "Phản ứng với hiện tại vùng đa giác LTCGI ánh sáng và màn hình video trong thế giới VRChat hỗ trợ."
+      "tooltip": "Nhận được ánh sáng khu vực LTCGI và màn hình video trong thế giới sử dụng LTCGI. Cần gói LTCGI (at.pimaker.ltcgi) trong dự án; nếu không có nó thì không thêm gì."
     },
     "_LTCGI_Intensity": {
       "label": "Cường độ",
@@ -3652,7 +3674,7 @@
     },
     "_FurLayers": {
       "label": "Lớp vỏ",
-      "tooltip": "Số lớp vỏ phóng ra (1 đến 8). Lượng lớp cao hơn sản sinh ra lông đầy đủ hơn nhưng tốn nhiều hơn số lượng hình học GPU."
+      "tooltip": "Số lớp vỏ phóng ra (1 đến 16). Nhiều lớp tạo ra lớp làm mịn hơn, nhiều sợi hơn, nhưng kéo bề mặt một lần nữa."
     },
     "_FurLength": {
       "label": "Chiều dài",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "Sơ đồ nhiễu điện tử Fur",
-      "tooltip": "Kết cấu nhiễu kiểm soát sự phân phối và mật độ."
+      "tooltip": "Kết cấu tùy chọn mà kênh màu đỏ đặt các sợi (bright = chuỗi). Để trống cho các chuỗi có sẵn theo thủ tục: tròn, cuộn, với độ dài ngẫu nhiên."
     },
     "_FurDensity": {
       "label": "Mật độ",
@@ -3795,7 +3817,7 @@
       "tooltip": "Điều khiển sức mạnh của chi tiết bình thường lớp 2."
     },
     "_DetailNormal2UVSet": {
-      "label": "Chi tiết thường",
+      "label": "Chi tiết chuẩn 2 bộ UV",
       "tooltip": ""
     },
     "_DetailNormal2ScrollX": {
@@ -3815,7 +3837,7 @@
       "tooltip": "Điều khiển sức mạnh của chi tiết bình thường tầng 3."
     },
     "_DetailNormal3UVSet": {
-      "label": "Chi tiết thường",
+      "label": "Chi tiết chuẩn 3 tia UV",
       "tooltip": ""
     },
     "_DetailNormal3ScrollX": {
@@ -3839,11 +3861,11 @@
       "tooltip": ""
     },
     "_DetailNormal4ScrollX": {
-      "label": "Công cụ & xoá",
+      "label": "Tốc độ cuộn Lớp 4 X",
       "tooltip": "Tốc độ X cho chi tiết lớp 4."
     },
     "_DetailNormal4ScrollY": {
-      "label": "Công cụ & xoá",
+      "label": "Tốc độ cuộn Lớp 4 Y",
       "tooltip": "Tốc độ Y cho lớp 4."
     },
     "_UseOKLabBlending": {
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "Bật tiếp nhận VRSL",
-      "tooltip": "Phản ứng với thiết bị sửa chữa giai đoạn DMX, laser và câu lạc bộ âm lượng trong thế giới VRChat hỗ trợ."
+      "tooltip": "Nhận được ánh sáng sân khấu của thế giới sử dụng VRSL GI phụ (VR Stage Lighting). Trong những thế giới khác, điều này không thêm gì."
     },
     "_VRSLIntensity": {
       "label": "Tình trạng GI",
-      "tooltip": "GI và sức mạnh nhận tín hiệu từ môi trường xung quanh."
+      "tooltip": "Sức mạnh của ánh sáng khuếch tán mà VRSL gắn lên bề mặt."
     },
     "_VRSLDirectIntensity": {
       "label": "Sức mạnh trực tiếp",
-      "tooltip": "Sức mạnh nhận ánh sáng trực tiếp."
+      "tooltip": "Sức mạnh của những điểm nổi bật của VRSL."
     },
     "_VRSLSpecular": {
       "label": "Nhận thức quang phổ",
-      "tooltip": "Tín hiệu phản ánh ngoạn mục từ sự cố định."
+      "tooltip": "Bao nhiêu của VRSL fixtures tô sáng bề mặt."
     },
     "_UseDebugMode": {
       "label": "Bật ô xem gỡ lỗi",
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "Bật LTCGI (Area Light GI)",
-      "tooltip": "Phản ứng với hiện tại vùng đa giác LTCGI ánh sáng và màn hình video trong thế giới VRChat hỗ trợ."
+      "tooltip": "Nhận được ánh sáng khu vực LTCGI và màn hình video trong thế giới sử dụng LTCGI. Cần gói LTCGI (at.pimaker.ltcgi) trong dự án; nếu không có nó thì không thêm gì."
     },
     "Enable MatCap 2": {
       "label": "Bật MatCap 2",
@@ -4225,8 +4247,8 @@
       "tooltip": "Cấu hình các thiết lập cache ở đây."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "Bật đèn VRSL (VRC Studio)",
-      "tooltip": "Phản ứng với thiết bị sửa chữa giai đoạn DMX, laser và câu lạc bộ âm lượng trong thế giới VRChat hỗ trợ."
+      "label": "Bật VRSL (VR Stage Lighting)",
+      "tooltip": "Nhận được ánh sáng sân khấu của thế giới sử dụng VRSL GI phụ (VR Stage Lighting). Trong những thế giới khác, điều này không thêm gì."
     },
     "Enable Wetness": {
       "label": "Kích hoạt Độ ướt",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "Dùng mặt nạ tiết ra",
-      "tooltip": "Sử dụng một kết cấu để điều khiển những phần trên bề mặt phát ra ánh sáng."
+      "tooltip": "Bản đồ phát ra: RGB tăng cường màu sắc và các nguồn phát ra khác, điều khiển màu nào và ở đâu bề mặt phát sáng."
     },
     "Use Grid Mask": {
       "label": "Dùng mặt nạ lưới",

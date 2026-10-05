@@ -23,7 +23,7 @@
     "performanceTip": "QQ性能提示:此材料已解锁. 对于最佳运行时间性能(特别是在Quest/VR上),使用上面的\"Lock & 优化\". 这条带子是未使用的荫影通道,死码分支,并烤制零头渲染的关键词.",
     "lockedWarning": "材料为LOCKED(只读). 通过工具栏解锁以修改属性 .",
     "Global UV Controls": "全球紫外线控制",
-    "UV Tile Grid (4×4)": "紫外线拖网网(4x4)",
+    "UV Tile Grid (4×4)": "UV图块网格 (4×4)",
     "Uncheck tiles to discard those UV regions.": "取消检查以丢弃这些紫外线区域.",
     "Global Color Animation": "全局色彩动画",
     "Color Adjustments": "颜色调整",
@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "世界空间 (三平面)",
     "Local Space (Triplanar)": "局部空间 (三平面)",
     "Screen Space": "屏幕空间",
+    "All Lights": "所有灯光",
+    "Ambient Only": "只有环境",
     "Planar (Local XY)": "计划(当地XY)",
     "Spherical (Local)": "球形(当地)",
     "Cylindrical (Local)": "圆柱形(当地)",
@@ -174,7 +176,7 @@
     "Apollonian Gasket": "阿波罗尼亚气垫",
     "Burning Ship": "烧船",
     "Tricorn": "三角兽",
-    "Mandelbulb Power 2": "曼德尔布尔",
+    "Mandelbulb Power 2": "Mandelbulb Power 2",
     "Mandelbulb Power 8": "曼德尔布尔8型电力机车",
     "Quaternion Julia": "奎特尼翁·朱莉娅",
     "IFS Tetrahedron": "IFS Tetrahedron 综合筹资框架",
@@ -333,6 +335,10 @@
     "_Cutoff": {
       "label": "Alpha裁剪",
       "tooltip": "切除效果的α阈值."
+    },
+    "_OpaqueCutHoles": {
+      "label": "不透明地切入洞口",
+      "tooltip": "让我们溶解,剪除面具和铬键在不透明材料(及其阴影和深度)中切开孔. 关闭以保持表面整体,并跳过不透明通道中的α测试,一些移动GPU(如Quest)更喜欢."
     },
     "_UseUVTileDiscard": {
       "label": "UV 砖块丢弃",
@@ -712,11 +718,11 @@
     },
     "_Metallic": {
       "label": "金属度",
-      "tooltip": "控制表面的金属(0=二电/塑料,1=纯金属)."
+      "tooltip": "控制表面的金属(0=二电/塑料,1=纯金属)。"
     },
     "_Glossiness": {
       "label": "平滑度",
-      "tooltip": "控制表面的平滑度和反射度(0=粗糙/平滑,1=镜面平滑)."
+      "tooltip": "控制表面的平滑度和反射度(0=粗糙/平滑,1=镜面平滑)。"
     },
     "_UseAmbientLighting": {
       "label": "使用环境照明",
@@ -783,7 +789,7 @@
       "tooltip": "光谱反射色."
     },
     "_SpecGlossMap": {
-      "label": "光谱 (RGB) Gloss (A)",
+      "label": "Specular (RGB) Gloss (A)",
       "tooltip": "光谱颜色(RGB)和光滑度(A)映射."
     },
     "_ShadowmaskFallbackMode": {
@@ -799,8 +805,8 @@
       "tooltip": "粗糙价值."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "标准 PBR 粗略",
+      "tooltip": "标准 PBR 粗略"
     },
     "_OcclusionMap": {
       "label": "地图(G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "启用地表线",
       "tooltip": "模拟光散射于皮肤或叶子等细小物体."
+    },
+    "_SSSModel": {
+      "label": "SSS 模型",
+      "tooltip": "经典:最便宜的外观,一种向着不依赖于灯光(在黑暗中略微发光)的彩色的混合物. 立特:锡被每盏灯点亮,用软包状的掉落,跟随每盏灯的颜色而淡出,无光无光."
     },
     "_SSS_Scale": {
       "label": "缩放",
@@ -940,7 +950,7 @@
     },
     "_GridMode": {
       "label": "网格图案",
-      "tooltip": "程序网格样式(Square, Hexagonal, Radial, Wireframe)."
+      "tooltip": "程序网格样式(平方,六边形,光圈,线框)."
     },
     "_GridColor": {
       "label": "颜色",
@@ -1004,7 +1014,7 @@
     },
     "_GridPulseMode": {
       "label": "网格脉冲模式",
-      "tooltip": "网格动画脉冲波形(Sine, Triangle, AudioLink)."
+      "tooltip": "网格动画脉冲波形(Sine, Triangle, AudioLink) (中文(简体) )."
     },
     "_GridPulseSpeed": {
       "label": "脉冲速度",
@@ -1116,7 +1126,7 @@
     },
     "_FlapMode": {
       "label": "襟翼模式",
-      "tooltip": "顶点扇动画(Wings, Flags, Foliage)的方向和风格."
+      "tooltip": "顶点扇动动画(翼,旗,叶)的方向和风格."
     },
     "_FlapPivot": {
       "label": "飞跃支点",
@@ -1650,6 +1660,10 @@
       "label": "重复拼图大小",
       "tooltip": "每个域-重复瓦片的大小(大小=1的世界空间). 较小的 = 密集的 t 。 替换以前的4.0硬码。"
     },
+    "_FractalDistanceFadeMode": {
+      "label": "距离缩小",
+      "tooltip": "分形变成效果距离 LOD 以外的内容 : 隐藏它并跳过射线( 便宜); 显示底色淡化到平底色 。"
+    },
     "_RefractionNoiseMap": {
       "label": "折射噪声映射",
       "tooltip": "用于控制变化扭曲的噪音纹理."
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "混合锐度",
       "tooltip": "控制三个纹理预测之间混合的锐度."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "预计纹理过滤",
+      "tooltip": "如何过滤使用非UV投影的纹理(世界,局部,屏幕,平面,球形,圆柱形,双层,泛层,极地). Mipmapped在一定距离上是光滑的;Full Resolution总是读取全尺寸的纹理(sharper up close,但闪烁远处并花费更多的带宽)."
     },
     "_UseTriplanarNormalMap": {
       "label": "启用 Triplanar 正常映射",
@@ -2068,7 +2086,7 @@
     },
     "_UseEffectDistanceLOD": {
       "label": "启用效果距离淡出",
-      "tooltip": "花序重程序效应(Glitter,Fractals,Grid,Physedelic)超出设定距离以提高VR性能."
+      "tooltip": "浮层重程序效应(滑翔器,分形器,网格器,迷幻器)超出设定距离以提高VR性能."
     },
     "_EffectFadeStart": {
       "label": "淡出开始距离",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "块大小",
-      "tooltip": "滑块大小."
+      "tooltip": "闪烁块的大小(屏幕空间中的像素,对象空间的1/512米:32是大约6厘米)."
     },
     "_FlickerDirection": {
       "label": "方向",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "密度",
-      "tooltip": "故障扫描线的数量."
+      "tooltip": "闪烁扫描线的数量(屏幕空间的每个屏幕高度,对象空间的每米)."
     },
     "_FlickerLineThickness": {
       "label": "厚度",
@@ -2220,7 +2238,7 @@
     },
     "_ScanlineDirection": {
       "label": "方向",
-      "tooltip": "扫描线的方向(0=Vertical,1=Horizontal)."
+      "tooltip": "扫描线的方向(0=垂直,1=横向)."
     },
     "_AL_ScanlineBand": {
       "label": "音频链接带",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "双轨( Peak + 平滑)",
-      "tooltip": "伦德尔斯漂浮在EQ栏上方的峰顶盖,或者在平滑曲线上覆盖一条二级快生瞬间峰线."
+      "tooltip": "renders在EQ栏上方浮动峰顶盖,或平滑曲线上方的高峰线. 在临时缓冲模式下,它们会保持并缓慢下降(Peak Hold/Peak Fall在平滑的CRT材料上);否则它们会跟随直播水平,因为 AudioLink 没有每频率历史。 他们从来不坐在平滑的痕迹之下。"
     },
     "_AudioSpectrumPeakThickness": {
       "label": "峰头厚度",
@@ -2340,7 +2358,7 @@
     },
     "_AudioSpectrumTemporal": {
       "label": "光谱时间平滑",
-      "tooltip": "对光谱应用的时间平滑强度(Frame Blend / Tempolar 缓冲模式)."
+      "tooltip": "适用于频谱的时间平滑强度(帧混合/时间缓冲模式)."
     },
     "_AudioSpectrumIntensity": {
       "label": "强度",
@@ -2468,7 +2486,7 @@
     },
     "_AudioWaveformTemporal": {
       "label": "波形时态平滑",
-      "tooltip": "时间平滑的强度应用到波形上(临时缓冲模式)."
+      "tooltip": "将活波形和CRT-smoothed波形(0=活,1=全缓冲)混合. 两者都排在相同的零横线上,因此低值给出了稳定的触发跟踪(Temperal Buffer模式)."
     },
     "_FRSmoothedAudio": {
       "label": "平滑音频 CRT",
@@ -2532,7 +2550,7 @@
     },
     "_Cull": {
       "label": "剔除",
-      "tooltip": "多边形凸起模式(Off, Front, Back)."
+      "tooltip": "多边形 culling 模式(关闭,前,后)."
     },
     "_CullShadow": {
       "label": "阴影库模式",
@@ -2676,7 +2694,7 @@
     },
     "_Decal2Strength": {
       "label": "强度",
-      "tooltip": "总体不透明度/强度为二级."
+      "tooltip": "整体不透明/强度2级."
     },
     "_Decal2Normal": {
       "label": "法线贴图",
@@ -2796,7 +2814,7 @@
     },
     "_SaturationAdjust": {
       "label": "饱和度",
-      "tooltip": "乘色饱和度(0=Grayscale,1=default,2=Vibrant)."
+      "tooltip": "乘色饱和度(0=grayscale,1=默认,2=活力)."
     },
     "_ValueAdjust": {
       "label": "数值( 亮度)",
@@ -2808,10 +2826,10 @@
     },
     "_HSVMask": {
       "label": "HSV 遮罩( R)",
-      "tooltip": "Hue/饱和/Value shift的遮罩纹理(White=Full Shift,黑=原件)."
+      "tooltip": "遮盖纹理用于hue/饱和度/值移(白=全移,黑=原)."
     },
     "_NormalMapFlipY": {
-      "label": "翻转 Y( DirectX / OpenGL)",
+      "label": "Flip Y (DirectX / OpenGL)",
       "tooltip": "为 DirectX/OpenGL 格式兼容性反转普通地图的绿色通道."
     },
     "_DetailBlendMode": {
@@ -2976,7 +2994,7 @@
     },
     "_MatCap2BlendMode": {
       "label": "混合模式",
-      "tooltip": "MatCap 2 的混合模式(Add, multiply, 替换, Lighten, Overlay)."
+      "tooltip": "MatCap 2 的混合模式(添加,乘法,替换,淡化,覆盖)."
     },
     "_MatCap2Intensity": {
       "label": "强度",
@@ -3008,7 +3026,7 @@
     },
     "_OutlineNormalSource": {
       "label": "大纲普通源",
-      "tooltip": "用于外观轮廓的Vertex流(Mesh Normals,Vertex Colors,UV2,UV3)."
+      "tooltip": "用于轮廓挤压的Vertex流(平面正常,顶点颜色,UV2,UV3)."
     },
     "_OutlineMinWidth": {
       "label": "最小宽度",
@@ -3188,11 +3206,15 @@
     },
     "_OutlineLightingMix": {
       "label": "点燃混合",
-      "tooltip": "混合场景照明到轮廓上(0 = 未亮, 1 = 完全遮蔽着场景灯)."
+      "tooltip": "混合场景照明到轮廓上(0=未亮,1=被照明源选择的灯光完全遮蔽)."
+    },
+    "_OutlineLightingSource": {
+      "label": "照明源",
+      "tooltip": "照明混合器高于0时遮蔽轮廓的灯光. 所有灯光:环境加主灯和附加灯光(Built-in:主要方向灯和顶点灯),没有阴影. 只有环境:只有环境光探测器,和以前一样。"
     },
     "_OutlineZOffset": {
       "label": "Z-Offset( 深度比亚斯)",
-      "tooltip": "应用相机-空格Z-深度偏差来防止大纲剪切相邻几何."
+      "tooltip": "大纲的深度偏差:正值将其拉向镜头,负推离(每个平台相同). 使用它来停止将大纲剪切成或通过附近的几何来显示."
     },
     "_UseFaceSDF": {
       "label": "启用 SDF 面部阴影",
@@ -3312,7 +3334,7 @@
     },
     "_LookAtMode": {
       "label": "广告牌模式",
-      "tooltip": "Billboarding方向轴(Full 3D球形 Billboard vs Y-Axis 圆柱形 Billboard)."
+      "tooltip": "告示牌定向轴(全3D球形告示牌对Y轴式圆柱形告示牌)."
     },
     "_LookAtStrength": {
       "label": "强度",
@@ -3320,7 +3342,7 @@
     },
     "_UseUVFlow": {
       "label": "启用紫外线流动",
-      "tooltip": "利用无缝的二相循环,沿矢量流图路径进行动画纹理."
+      "tooltip": "使用无缝2相位循环沿矢量流图路径对纹理进行动画处理。"
     },
     "_FlowMap": {
       "label": "流程图( RG 矢量)",
@@ -3468,7 +3490,7 @@
     },
     "_ThemeMode": {
       "label": "模式",
-      "tooltip": "选择调制模式(Direct, AudioLink Reactive, 或连续的Hue Shift)."
+      "tooltip": "选择调制模式(Direct, AudioLink 反应,或连续的Hue Shift)."
     },
     "_AL_ThemeBand": {
       "label": "音频链接带",
@@ -3516,11 +3538,11 @@
     },
     "_AL_DelayLowMid": {
       "label": "中低延迟",
-      "tooltip": "Low Mid 历史缓冲器的延迟抵消 ."
+      "tooltip": "沿历史缓冲线向中低处抵消延迟."
     },
     "_AL_DelayHighMid": {
       "label": "高中延时",
-      "tooltip": "High Mid 历史缓冲器的延迟抵消 ."
+      "tooltip": "沿历史缓冲线向中高处缓冲."
     },
     "_AL_DelayTreble": {
       "label": "三重延迟",
@@ -3532,11 +3554,11 @@
     },
     "_AL_ChronoIndex": {
       "label": "Chrono 时间模式",
-      "tooltip": "节拍时钟如何推进:连续(音速),连续(慢),Beat Trigger,Beat Trigger + hold,Beat Pulse(各种速度)."
+      "tooltip": "击动时钟如何推进:连续(标点),连续(慢),击动扳机,击动扳机+握住,击动脉冲(各种速度)."
     },
     "_AL_ChronoBand": {
       "label": "克罗诺时间段",
-      "tooltip": "哪个 AudioLink 频段驱动节拍同步时钟(Bass,Low Mid,High Mid,Treble)."
+      "tooltip": "哪个AudioLink频带驱动节拍同步时钟(bass,低中,高中,三联)."
     },
     "_UseALThemeColor": {
       "label": "使用世界主题颜色",
@@ -3556,7 +3578,7 @@
     },
     "_AL_GlitterTarget": {
       "label": "闪烁 AudioLink 目标",
-      "tooltip": "哪个闪光参数响应音频:亮度,闪光大小,Sparsity(Beat = Denser),或者Sparsity逆变(Beat = Sparser)."
+      "tooltip": "哪个闪光参数响应音频:亮度,闪光大小,闪光度(beat = 密集度),或sparsity反向(beat = 稀释度)."
     },
     "_AL_GridTarget": {
       "label": "网格 AudioLink 目标",
@@ -3568,23 +3590,23 @@
     },
     "_AL_RippleTarget": {
       "label": "连线 AudioLink 目标",
-      "tooltip": "选择哪个连线参数 AudioLink 调制(Strength, Radius, speed)."
+      "tooltip": "选择哪个波纹参数 AudioLink 调制(强度、半径、速度) ."
     },
     "_AL_ScanlineTarget": {
       "label": "扫描线 AudioLink 目标",
-      "tooltip": "选择哪个扫描线参数 AudioLink 调性(Thickness, Density, Alpha)."
+      "tooltip": "选择哪个扫描线参数 AudioLink 调性(Thickness, Density, Alpha). 随着Alpha的出现,线条随带向Scanline Color的alpha逐渐淡化,因此降低alpha以限制其闪烁的强度."
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "颜色 Shift 跳动同步",
-      "tooltip": "将色彩转换动画速度同步到音乐 AudioLink 染色质."
+      "tooltip": "将色彩转换动画速度同步到音乐 AudioLink 染色质. 需要在 AudioLink 视觉器部分."
     },
     "_AL_ProceduralUsesChrono": {
       "label": "程序同步",
-      "tooltip": "将程序纹理滚动速度同步到音乐 AudioLink 染色质."
+      "tooltip": "将程序纹理滚动速度同步到音乐 AudioLink 染色质. 需要在 AudioLink 视觉器部分."
     },
     "_AL_GlitterUsesChrono": {
       "label": "闪烁闪烁的同步",
-      "tooltip": "将闪光闪闪的闪光速度同步到音乐中 AudioLink 染色质."
+      "tooltip": "将闪光闪闪的闪光速度同步到音乐中 AudioLink 染色质. 需要在 AudioLink 视觉器部分."
     },
     "_AL_GridUsesChrono": {
       "label": "网格跳动同步",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "启用 LTCGI",
-      "tooltip": "在支持的VRChat世界中实时对LTCGI多边形区域灯光和视频屏幕的反应."
+      "tooltip": "在使用LTCGI的世界中接收LTCGI区域灯光和视频屏幕. 在工程中需要 LTCGI 软件包( at.pimaker.ltcgi) ; 没有它, 此软件包将不添加任何内容 。"
     },
     "_LTCGI_Intensity": {
       "label": "强度",
@@ -3647,20 +3669,20 @@
       "tooltip": "Hz允许的最大闪烁/振荡频率."
     },
     "_UseFur": {
-      "label": "启用 Shell 富尔",
+      "label": "启用 Shell 毛发",
       "tooltip": "挤出多层外壳沿顶点正常向外穿行,并有线条噪声遮挡."
     },
     "_FurLayers": {
-      "label": "贝壳层",
-      "tooltip": "挤压壳层数量(1至8). 高一层的计数产生更完整的毛皮,但花费更多的GPU几何光栅化."
+      "label": "壳层层",
+      "tooltip": "外壳层数量(1至16)。 更多的地层会给平滑的,更完整的线条,但每层再次绘制表面."
     },
     "_FurLength": {
       "label": "长度",
       "tooltip": "物体/世界空间中毛线的物理长度."
     },
     "_FurMaskTex": {
-      "label": "Fur Strand 噪音地图",
-      "tooltip": "噪音纹理控制线条分布和密度."
+      "label": "毛线噪声图",
+      "tooltip": "可选纹理, 其红色通道放置线条( Bright = 线条) 。 留空用于内置的程序线:圆形,带带,随机长度."
     },
     "_FurDensity": {
       "label": "密度",
@@ -3699,8 +3721,8 @@
       "tooltip": "线根厚度的底α剪切阈值."
     },
     "_UseEmissionLuminanceClamp": {
-      "label": "启用释放 Bloom Clamp",
-      "tooltip": "启用释放 Bloom Clamp"
+      "label": "启用盛开的排放夹",
+      "tooltip": "启用盛开的排放夹"
     },
     "_MaxEmissionLuminance": {
       "label": "最大排放水平",
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "启用 VRSL 接收",
-      "tooltip": "对支持的VRChat世界的DMX舞台固定装置、激光和体积俱乐部照明的实时反应."
+      "tooltip": "接收使用VRSL GI加装(VR Stage Lighting)的世界的舞台灯光. 在别的世界里,这没什么增加。"
     },
     "_VRSLIntensity": {
       "label": "GI 强度",
-      "tooltip": "GI和环境洗涤接收强度."
+      "tooltip": "表面投射的VRSL装置的散射光的强度。"
     },
     "_VRSLDirectIntensity": {
       "label": "直接强度",
-      "tooltip": "直接固定光接收强度."
+      "tooltip": "VRSL定型器的光谱亮度的强度(由光谱接收器倍增)."
     },
     "_VRSLSpecular": {
       "label": "光谱接收",
-      "tooltip": "光谱突出来自固定装置的反射信号."
+      "tooltip": "VRSL定着的光谱有多少突出显示表面."
     },
     "_UseDebugMode": {
       "label": "启用调试视图",
@@ -3982,14 +4004,14 @@
     },
     "Enable Effect Distance Fade (LOD)": {
       "label": "启用效果距离淡出( LOD)",
-      "tooltip": "花序重程序效应(Glitter,Fractals,Grid,Physedelic)超出设定距离以提高VR性能."
+      "tooltip": "浮层重程序效应(滑翔器,分形器,网格器,迷幻器)超出设定距离以提高VR性能."
     },
     "Enable Emission": {
       "label": "启用排放",
       "tooltip": "使物体发光。 需要现场的Bloom处理后效果才能看到光芒."
     },
     "Enable Emission Bloom Clamp": {
-      "label": "启用释放 Bloom Clamp",
+      "label": "启用盛开的排放夹",
       "tooltip": "将HDR的最大排放亮度标注在内,以防止开花白化."
     },
     "Enable Emission Pulse": {
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "启用 LTCGI( 区域 Light GI)",
-      "tooltip": "在支持的VRChat世界中实时对LTCGI多边形区域灯光和视频屏幕的反应."
+      "tooltip": "在使用LTCGI的世界中接收LTCGI区域灯光和视频屏幕. 在工程中需要 LTCGI 软件包( at.pimaker.ltcgi) ; 没有它, 此软件包将不添加任何内容 。"
     },
     "Enable MatCap 2": {
       "label": "启用 MatCap 2",
@@ -4161,7 +4183,7 @@
       "tooltip": "在景点中检查中间阴影缓冲和诊断."
     },
     "Enable Shell Fur": {
-      "label": "启用 Shell 富尔",
+      "label": "启用 Shell 毛发",
       "tooltip": "挤出多层外壳沿顶点正常向外穿行,并有线条噪声遮挡."
     },
     "Enable Skin Diffuse Wrap": {
@@ -4206,7 +4228,7 @@
     },
     "Enable UV Flow (Pathing)": {
       "label": "启用紫外线流动( 路径)",
-      "tooltip": "利用无缝的二相循环,沿矢量流图路径进行动画纹理."
+      "tooltip": "使用无缝2相位循环沿矢量流图路径对纹理进行动画处理。"
     },
     "Enable UV Tile Discard": {
       "label": "启用紫外线砖丢弃",
@@ -4225,8 +4247,8 @@
       "tooltip": "配置纹理以接收视频播放器数据."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "启用 VRSL( VRC 工作室照明)",
-      "tooltip": "对支持的VRChat世界的DMX舞台固定装置、激光和体积俱乐部照明的实时反应."
+      "label": "启用 VRSL( VR 阶段照明)",
+      "tooltip": "接收使用VRSL GI加装(VR Stage Lighting)的世界的舞台灯光. 在别的世界里,这没什么增加。"
     },
     "Enable Wetness": {
       "label": "启用湿度",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "使用排放罩",
-      "tooltip": "使用纹理来控制表面的哪些部分发光."
+      "tooltip": "排放图:其RGB将排放(排放色和其他排放源)乘以倍数,控制表面发光的地点和颜色。"
     },
     "Use Grid Mask": {
       "label": "使用网格遮盖",

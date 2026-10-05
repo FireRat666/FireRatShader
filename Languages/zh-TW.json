@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "世界空間 (三平面)",
     "Local Space (Triplanar)": "局部空間 (三平面)",
     "Screen Space": "螢幕空間",
+    "All Lights": "所有燈光",
+    "Ambient Only": "只有地質",
     "Planar (Local XY)": "平面( 本地 XY )",
     "Spherical (Local)": "球形( 本地)",
     "Cylindrical (Local)": "圓柱形( 本地)",
@@ -333,6 +335,10 @@
     "_Cutoff": {
       "label": "Alpha裁剪",
       "tooltip": "切除效果的α阈值 ."
+    },
+    "_OpaqueCutHoles": {
+      "label": "不透明地剪切洞口",
+      "tooltip": "讓溶解、 抹面與克羅馬金鑰在不透明材料( 及其影子與深度) 中切入孔口 。 關閉以保持表面整體並跳過不透明通道中的α測試, 有些可動的GPU( 如 Quest) 更喜歡 。"
     },
     "_UseUVTileDiscard": {
       "label": "UV 磁碟丟棄",
@@ -716,7 +722,7 @@
     },
     "_Glossiness": {
       "label": "平滑度",
-      "tooltip": "控制表面的平滑度和反射度(0=粗糙/表面,1=鏡頭平滑)."
+      "tooltip": "控制表面的平滑度和反射度(0=粗糙/表面,1=鏡頭平滑)。"
     },
     "_UseAmbientLighting": {
       "label": "使用安徽照明",
@@ -776,14 +782,14 @@
     },
     "_SpecularMode": {
       "label": "工作流程",
-      "tooltip": "在 Metalic- Smoothnity 和 Specular- Color PBR 照明工作流程中選擇 ."
+      "tooltip": "在 Metalic- Smoothnity 和 Specular- Color PBR 照明工作流程中選擇 。"
     },
     "_SpecColor": {
       "label": "外觀顏色",
       "tooltip": "光谱反射色."
     },
     "_SpecGlossMap": {
-      "label": "光谱 (RGB) Gloss (A)",
+      "label": "Specular (RGB) Gloss (A)",
       "tooltip": "分色( RGB) 和平滑( A) 映射 ."
     },
     "_ShadowmaskFallbackMode": {
@@ -799,8 +805,8 @@
       "tooltip": "粗糙值."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "標準 PBR 粗糙度",
+      "tooltip": "標準 PBR 粗糙度"
     },
     "_OcclusionMap": {
       "label": "占星圖 (G)",
@@ -818,6 +824,10 @@
       "label": "開啟地表下打擊",
       "tooltip": "模擬光散射到皮膚或葉子等稀薄的物体."
     },
+    "_SSSModel": {
+      "label": "SSS 模型",
+      "tooltip": "經典:最便宜的外表, 依據各種光的顏色,"
+    },
     "_SSS_Scale": {
       "label": "比例",
       "tooltip": "SSS效果的整体強度."
@@ -832,7 +842,7 @@
     },
     "_USE_THICKNESS_MAP_ON": {
       "label": "開啟厚度映射",
-      "tooltip": "透過稀疏的區域( ears, leades, etc. ) 使用纹理來模拟光傳射 ."
+      "tooltip": "透過稀疏的區域( ears, leades, etc. ) 使用纹理來模拟光傳射 。"
     },
     "_ThicknessMap": {
       "label": "厚度地圖 (R)",
@@ -887,7 +897,7 @@
       "tooltip": "粗糙的第二清衣層."
     },
     "_USE_EYE_REFRACTION_ON": {
-      "label": "開啟眼 Iris parallax",
+      "label": "啟用眼虹參數",
       "tooltip": "模拟角膜下瞳孔和虹膜的深度/折射."
     },
     "_IrisTiling": {
@@ -940,7 +950,7 @@
     },
     "_GridMode": {
       "label": "网格樣式",
-      "tooltip": "程序网格樣式( Square, 六角形, Radial, Wireframe) ."
+      "tooltip": "程序格(平方,六角形,光圈形,線框形)."
     },
     "_GridColor": {
       "label": "顏色",
@@ -968,7 +978,7 @@
     },
     "_GridSpace": {
       "label": "座標空間",
-      "tooltip": "程序網格映射( Object UV, Local Mesh, World Space) 的坐標空間 ."
+      "tooltip": "程序網格映射( Object UV, Local Mesh, World Space) 的坐標空間 。"
     },
     "_GridThickness": {
       "label": "网格線厚度",
@@ -1116,7 +1126,7 @@
     },
     "_FlapMode": {
       "label": "火焰模式",
-      "tooltip": "旋轉動畫( Wings, Flags, Foliage) 的方向與风格 ."
+      "tooltip": "反拍動畫(翼、旗、叶)的方向和風格."
     },
     "_FlapPivot": {
       "label": "旋轉",
@@ -1648,7 +1658,11 @@
     },
     "_FractalRepeatSize": {
       "label": "重覆卷片大小",
-      "tooltip": "每個域- 重複的瓦片的大小( 大小為 1 的世界空间 ) 。 更小 = 密度更小 。 取代以前的硬碼 4. 0 。"
+      "tooltip": "每個域- 重複的瓦片的大小( 大小為 1 的世界空间 ) 。 更小 = 密度更小 。 取代以前的硬碼 4.0 。"
+    },
+    "_FractalDistanceFadeMode": {
+      "label": "距離",
+      "tooltip": "分形變更於效果距離 LOD 的淡化: 隱藏它並跳過射線( 最便宜的); 顯示底色淡化到平底色 。"
     },
     "_RefractionNoiseMap": {
       "label": "折射噪音地圖",
@@ -1706,9 +1720,13 @@
       "label": "混合亮度",
       "tooltip": "控制了三個紋理投影之間的混亂度."
     },
+    "_ProjectedTextureFiltering": {
+      "label": "預期的纹理滤鏡",
+      "tooltip": "使用非UV投影的纹理(世界、地方、屏幕、平面、球形、圆柱形、雙層、泛層、极地)如何过滤。 Mipmapped在距離上是光滑的; Full Volution 總是讀取全尺寸的纹理( 收縮很近,"
+    },
     "_UseTriplanarNormalMap": {
       "label": "啟用三角平面正常映射",
-      "tooltip": "投射三轴的普通地圖 ."
+      "tooltip": "在3個軸上投影法線貼圖。"
     },
     "_TriplanarNormalMap": {
       "label": "三聚一般映射",
@@ -1916,7 +1934,7 @@
     },
     "_RippleCount": {
       "label": "撕裂數量",
-      "tooltip": "一個UV單位的同心連環."
+      "tooltip": "跨越1個UV單位的同心波紋環數量。"
     },
     "_RippleMaxRadius": {
       "label": "淡出半徑",
@@ -2004,7 +2022,7 @@
     },
     "_Desaturation": {
       "label": "消沉",
-      "tooltip": "將最后的顏色混合到灰階( 0 = Full Color, 1 = Grayscale) ."
+      "tooltip": "將最后的顏色向灰階(0=全色,1=灰階)混合."
     },
     "_UseInvert": {
       "label": "反轉顏色",
@@ -2068,7 +2086,7 @@
     },
     "_UseEffectDistanceLOD": {
       "label": "開啟效果距離",
-      "tooltip": "浮點數重的程序性效果( Glitter, Fractals, Grid, Psyedelic) 超出设定的距离以提高 VR 性能 ."
+      "tooltip": "超過定距的浮點數( 滑翔器、 分形器、 网格、 迷幻劑) , 以提高 VR 的性能 ."
     },
     "_EffectFadeStart": {
       "label": "淡出起始距離",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "區塊大小",
-      "tooltip": "滑石的大小."
+      "tooltip": "空白區塊的大小( 屏幕空間中的像素, 天体空間的 1/ 512 公尺: 32 公尺約 6 公尺) ."
     },
     "_FlickerDirection": {
       "label": "方向",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "密度",
-      "tooltip": "故障掃瞄線的數量 ."
+      "tooltip": "閃光掃瞄線的數量( 屏幕空間每屏高, 物件空間每公尺) 。"
     },
     "_FlickerLineThickness": {
       "label": "厚度",
@@ -2220,7 +2238,7 @@
     },
     "_ScanlineDirection": {
       "label": "方向",
-      "tooltip": "掃瞄線的方向 (0=Vertical, 1=Horizontal)."
+      "tooltip": "掃描線的方向 (0=垂直, 1=横向)."
     },
     "_AL_ScanlineBand": {
       "label": "音效串",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "雙追蹤 (Peak + 平滑)",
-      "tooltip": "在 EQ 條上方漂浮的峰頂, 或者在平滑曲線上覆蓋一個次速生的瞬間峰線。"
+      "tooltip": "在 EQ 條上方漂浮的峰頂, 或是平滑曲線上的峰頂 。 在時空缓冲模式下, 它們會持續慢慢下降( Peak Hold / Peak Fall 在平滑的 CRT 材料上); 否則它們會跟隨直播關卡, 因為 AudioLink 沒有每一次的歷史。 他們從不坐在平滑的痕跡下"
     },
     "_AudioSpectrumPeakThickness": {
       "label": "峰高",
@@ -2332,7 +2350,7 @@
     },
     "_AudioSmoothingMode": {
       "label": "音效平滑模式",
-      "tooltip": "光谱/波形的溫度平滑法: Raw (無), Frame Blend (2- frame EMA), 或 Temperal Buffer (CRT 歷史) ."
+      "tooltip": "光谱/波形的溫度平滑法: Raw(無),帧混合(2-帧 EMA),或時空缓冲(CRT歷史)."
     },
     "_AudioSampleInterpolation": {
       "label": "樣本內嵌",
@@ -2340,7 +2358,7 @@
     },
     "_AudioSpectrumTemporal": {
       "label": "光谱時序平滑",
-      "tooltip": "用於光谱的時光平滑力( Frame Blend / Temperal Buffer 模式) ."
+      "tooltip": "套用於光谱的時光平滑的強度( 框架混合/ 時空缓冲模式) ."
     },
     "_AudioSpectrumIntensity": {
       "label": "密度",
@@ -2468,7 +2486,7 @@
     },
     "_AudioWaveformTemporal": {
       "label": "波形時序平滑",
-      "tooltip": "時光平滑的強度應用於波形( 即時缓冲模式) ."
+      "tooltip": "實體波形和 CRT- smoothed 波形( 0 = live, 1 = 完全缓冲) 的混合 。 兩者都排在相同的零過界點上, 所以低值會提供一個穩定的被觸發的痕跡( Temperal Buffer 模式) 。"
     },
     "_FRSmoothedAudio": {
       "label": "平滑音效 CRT",
@@ -2532,7 +2550,7 @@
     },
     "_Cull": {
       "label": "剔除",
-      "tooltip": "多边形 culling 模式( Off, Front, Back) ."
+      "tooltip": "多边形 culling 模式( 關, 前, 后) ."
     },
     "_CullShadow": {
       "label": "影庫模式",
@@ -2684,7 +2702,7 @@
     },
     "_Decal2NormalStrength": {
       "label": "正常強度",
-      "tooltip": "二號地圖的強度."
+      "tooltip": "2號地圖的強度."
     },
     "_Decal2Metallic": {
       "label": "金屬度",
@@ -2796,7 +2814,7 @@
     },
     "_SaturationAdjust": {
       "label": "饱和度",
-      "tooltip": "乘色饱和度(0=Grayscale,1=default,2=Vibrant)."
+      "tooltip": "乘以顏色饱和度( 0 = grayscale, 1 = default, 2 = 活力)."
     },
     "_ValueAdjust": {
       "label": "值 (亮度)",
@@ -2808,10 +2826,10 @@
     },
     "_HSVMask": {
       "label": "HSV 遮罩( R)",
-      "tooltip": "Hue/ 饱和度/ 值移的遮罩紋理( White=Full Shift, Black= robin) ."
+      "tooltip": "色素/饱和度/值移的遮罩纹理(白色=全移,黑色=原色)."
     },
     "_NormalMapFlipY": {
-      "label": "翻轉 Y (DirectX / OpenGL)",
+      "label": "Flip Y (DirectX / OpenGL)",
       "tooltip": "反轉普通地圖的綠色通道, 以讓 DirectX/ OpenGL 格式相容 ."
     },
     "_DetailBlendMode": {
@@ -2983,7 +3001,7 @@
       "tooltip": "MatCap 2 的亮度乘數."
     },
     "_MatCap2Mask": {
-      "label": "MatCap 2 遮罩( R)",
+      "label": "MatCap 2 Mask (R)",
       "tooltip": "遮罩纹理( R) 控制 MatCap 2 的知名度 ."
     },
     "_MatCap2MaskUVSet": {
@@ -3008,7 +3026,7 @@
     },
     "_OutlineNormalSource": {
       "label": "大纲正常來源",
-      "tooltip": "用于外觀圖的 Vertex 流 (Mesh Normals, Vertex Colors, UV2, UV3) ."
+      "tooltip": "用于外觀圖的 Vertex 流( 平面正常, 頂點顏色, UV2, UV3) ."
     },
     "_OutlineMinWidth": {
       "label": "最小寬度",
@@ -3051,11 +3069,11 @@
       "tooltip": ""
     },
     "_AL_DecalStrength": {
-      "label": "AudioLink 解密 1 強度",
+      "label": "AudioLink 大小 1",
       "tooltip": ""
     },
     "_AL_Decal2Band": {
-      "label": "AudioLink 解密 2 樂團",
+      "label": "AudioLink 解碼 2 帶",
       "tooltip": ""
     },
     "_AL_Decal2Strength": {
@@ -3063,7 +3081,7 @@
       "tooltip": ""
     },
     "_AL_Decal3Band": {
-      "label": "AudioLink 解密 3 樂團",
+      "label": "AudioLink 解碼 3 帶",
       "tooltip": ""
     },
     "_AL_Decal3Strength": {
@@ -3112,7 +3130,7 @@
     },
     "_DistanceFade_LOD": {
       "label": "距離 LOD 啟動",
-      "tooltip": "距攝影機的距離 :."
+      "tooltip": "開始簡化著色細節以進行LOD最佳化的攝影機距離（0 = 停用）。"
     },
     "_AL_AvatarParamFallback": {
       "label": "Avatar 參數模式",
@@ -3155,7 +3173,7 @@
       "tooltip": "自訂氣雾的顏色 ."
     },
     "_AlphaToCoverage": {
-      "label": "Alpha 到覆盖范围( MSAA )",
+      "label": "Alpha 到覆盖范围 (MSAA)",
       "tooltip": "使硬體 Alpha 在剪切邊緣上被覆盖( MSAA), 平滑叶片和頭髮 ."
     },
     "_AlphaToCoverageSharpen": {
@@ -3172,11 +3190,11 @@
     },
     "_Decal2Clamp": {
       "label": "套接字",
-      "tooltip": "Clamps decal UV 座標 所以 Decal 2 不重复在 [0, 1] 外面 ."
+      "tooltip": "Clamps decal UV 座標 所以 Decal 2 不重复在 [0, 1] 外面 。"
     },
     "_Decal3Clamp": {
       "label": "套接字",
-      "tooltip": "Clamps decal UV座標 因此 Decal 3 不重复在 [0, 1] 外面 ."
+      "tooltip": "Clamps decal UV座標 因此 Decal 3 不重复在 [0, 1] 外面 。"
     },
     "_RimMask": {
       "label": "外罩",
@@ -3188,18 +3206,22 @@
     },
     "_OutlineLightingMix": {
       "label": "點亮混音",
-      "tooltip": "混合外景照明到外觀( 0 = 未啟動 , 1 = 完全遮蔽 ) ."
+      "tooltip": "套用圖示( 0 = unlit, 1 = 完全遮蔽在照明源選取的燈光下) 。"
+    },
+    "_OutlineLightingSource": {
+      "label": "點亮來源",
+      "tooltip": "點亮混音在 0 以上時遮蔽輪廓的燈 所有燈光:環境加主燈和附加燈光(Built-in:主要方向燈和頂點燈),沒有陰影. 只有環境光探測器 和以前一樣"
     },
     "_OutlineZOffset": {
       "label": "Z- Offset (深度比亞斯)",
-      "tooltip": "使用相機空間 Z 深度偏差, 防止圖片剪切相邻几何 ."
+      "tooltip": "大纲的深度偏差:正值拉近相機,負面推開(每個平台都一樣) 。 使用它來停止圖示剪接到附近几何或顯示。"
     },
     "_UseFaceSDF": {
       "label": "開啟 SDF 面影",
       "tooltip": "已簽署的距離字段會面臨對動畫人物的影子映射 ."
     },
     "_FaceShadowMap": {
-      "label": "Face Shadow 地圖 (SDF)",
+      "label": "面部陰影映射 (SDF)",
       "tooltip": "SDF 面影纹理編碼光線梯度 ."
     },
     "_FaceShadowOffset": {
@@ -3304,7 +3326,7 @@
     },
     "_PS1SnapSpace": {
       "label": "同步空格",
-      "tooltip": "Screen-space jitter vs Object- space vertex quantize) 的坐标空格 ."
+      "tooltip": "對齊坐標空間（螢幕空間抖動與物件空間頂點量化）。"
     },
     "_UseLookAt": {
       "label": "啟用登記",
@@ -3320,11 +3342,11 @@
     },
     "_UseUVFlow": {
       "label": "開啟紫外線流",
-      "tooltip": "使用无缝的二相串流圖路徑動畫纹理 ."
+      "tooltip": "使用無縫2相位循環沿向量流動圖路徑為紋理製作動畫。"
     },
     "_FlowMap": {
       "label": "流程映射( RG 矢量)",
-      "tooltip": "流程映射( RG 方向向量, 0. 5 = 中性)"
+      "tooltip": "流程映射( RG 方向向量, 0.5 = 中性)"
     },
     "_FlowMapUVSet": {
       "label": "流程映射UV集",
@@ -3388,7 +3410,7 @@
     },
     "_UseNetworkTime": {
       "label": "開啟網路同步時間",
-      "tooltip": "透過 AudioLink/Udon 時鐘(在 VRChat 中防止動畫漂移)."
+      "tooltip": "通过網路客戶端同步陰影持續動畫時間 AudioLink/ Udon 時鐘( 防止動畫在 VRChat)."
     },
     "_NetworkTimeScale": {
       "label": "網路時間調整",
@@ -3468,7 +3490,7 @@
     },
     "_ThemeMode": {
       "label": "模擬模式",
-      "tooltip": "選擇調制模式( Direct, AudioLink Reactive, 或 Continent Hue Shift) ."
+      "tooltip": "選擇調制模式( Direct, AudioLink reactive, 或 Continent Hue Shift) 。"
     },
     "_AL_ThemeBand": {
       "label": "音效串",
@@ -3516,11 +3538,11 @@
     },
     "_AL_DelayLowMid": {
       "label": "低中延遲",
-      "tooltip": "Low Mid 的歷史缓冲器."
+      "tooltip": "低中位數的歷史缓冲器."
     },
     "_AL_DelayHighMid": {
       "label": "高中延遲",
-      "tooltip": "High Mid 的歷史缓冲器."
+      "tooltip": "高中度的歷史缓冲器."
     },
     "_AL_DelayTreble": {
       "label": "三次延遲",
@@ -3536,7 +3558,7 @@
     },
     "_AL_ChronoBand": {
       "label": "克羅諾時間帶",
-      "tooltip": "哪個 AudioLink 頻率樂團驱动節拍同步鐘( Bass, Low Mid, High Mid, Treble) 。"
+      "tooltip": "哪個 AudioLink 頻率樂團會開拍同步鐘( bass, 低中間, 高中間, 三倍) ."
     },
     "_UseALThemeColor": {
       "label": "使用世界主題顏色",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "掃描 AudioLink 目標",
-      "tooltip": "選擇哪個掃描參數 AudioLink 調整( Thickness, Density, Alpha) 。"
+      "tooltip": "選擇哪個掃瞄線參數 AudioLink 調整( 厚度、 密度、 α ) 。 使用α, 直線會與波段一同淡化到掃瞄線顏色的α, 所以降低α以限制它們的閃光強度 ."
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "彩色 Shift 跳動同步",
-      "tooltip": "將顏色轉移動畫速度同步到音樂 AudioLink 色素"
+      "tooltip": "將顏色轉移動畫速度同步到音樂 AudioLink 色素 在 AudioLink 視覺器區域"
     },
     "_AL_ProceduralUsesChrono": {
       "label": "程序同步",
-      "tooltip": "同步程序紋理滚动速度至音樂 AudioLink 色素"
+      "tooltip": "同步程序紋理滚动速度至音樂 AudioLink 色素 在 AudioLink 視覺器區域"
     },
     "_AL_GlitterUsesChrono": {
       "label": "閃光同步",
-      "tooltip": "同步閃光閃光的閃光速度到音樂 AudioLink 色素"
+      "tooltip": "同步閃光閃光的閃光速度到音樂 AudioLink 色素 在 AudioLink 視覺器區域"
     },
     "_AL_GridUsesChrono": {
       "label": "格擊同步",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "開啟 LTCGI",
-      "tooltip": "在支援的VRChat世界中."
+      "tooltip": "在使用 LTCGI 的世界中接收 LTCGI 區域燈光和影像螢幕 。 在專案中需要 LTCGI 套件( at. pimaker.ltcgi ) ; 沒有此套件, 此套件將不增加 。"
     },
     "_LTCGI_Intensity": {
       "label": "密度",
@@ -3652,15 +3674,15 @@
     },
     "_FurLayers": {
       "label": "Shell 層",
-      "tooltip": "外接的外壳層數(1至8) 。 高層數量產生更完整的皮毛."
+      "tooltip": "切除的外殼層數(1至16) 更多層面會提供更光滑更完整的線 但每層再畫一次表面"
     },
     "_FurLength": {
       "label": "長度",
       "tooltip": "物体/世界空間毛線的物理长度 ."
     },
     "_FurMaskTex": {
-      "label": "Fur Strand 噪音地圖",
-      "tooltip": "噪音纹理控制線的分布和密度 ."
+      "label": "毛線噪音映射",
+      "tooltip": "可選擇的紋理, 其紅色通道會放置線( Bright = 線) 。 留空給內置的程序線: 圓形、 膠帶、 隨機长度 。"
     },
     "_FurDensity": {
       "label": "密度",
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "開啟 VRSL 接收",
-      "tooltip": "在支援的VRChat世界中."
+      "tooltip": "接收使用 VRSL GI 加亮( VR Stage Lighting) 的舞台燈 。 在其他世界中,"
     },
     "_VRSLIntensity": {
       "label": "GI 密度",
-      "tooltip": "GI和環境洗涤接收強度."
+      "tooltip": "表面投放的 VRSL 定型的散射光的強度"
     },
     "_VRSLDirectIntensity": {
       "label": "直接強度",
-      "tooltip": "直接固定光接收强度."
+      "tooltip": "VRSL 定型器的光谱亮度的強度( 乘以光谱接收) 。"
     },
     "_VRSLSpecular": {
       "label": "光谱接收",
-      "tooltip": "光圈突出反射接收器."
+      "tooltip": "有多少 VRSL 定點器的光谱顯示表面 。"
     },
     "_UseDebugMode": {
       "label": "開啟除錯檢視",
@@ -3982,7 +4004,7 @@
     },
     "Enable Effect Distance Fade (LOD)": {
       "label": "開啟效果距離( LOD)",
-      "tooltip": "浮點數重的程序性效果( Glitter, Fractals, Grid, Psyedelic) 超出设定的距离以提高 VR 性能 ."
+      "tooltip": "超過定距的浮點數( 滑翔器、 分形器、 网格、 迷幻劑) , 以提高 VR 的性能 ."
     },
     "Enable Emission": {
       "label": "開啟排放",
@@ -4001,7 +4023,7 @@
       "tooltip": "樣本反射探測器以加入環境反射, 甚至在 Basic/ Toon 模式中也是如此 ."
     },
     "Enable Eye Iris Parallax": {
-      "label": "開啟眼 Iris parallax",
+      "label": "啟用眼虹參數",
       "tooltip": "模拟角膜下瞳孔和虹膜的深度/折射."
     },
     "Enable Flipbook Animation": {
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "開啟 LTCGI( 亮度 GI )",
-      "tooltip": "在支援的VRChat世界中."
+      "tooltip": "在使用 LTCGI 的世界中接收 LTCGI 區域燈光和影像螢幕 。 在專案中需要 LTCGI 套件( at. pimaker.ltcgi ) ; 沒有此套件, 此套件將不增加 。"
     },
     "Enable MatCap 2": {
       "label": "開啟 MatCap 2",
@@ -4074,7 +4096,7 @@
     },
     "Enable Network-Synced Time": {
       "label": "開啟網路同步時間",
-      "tooltip": "透過 AudioLink/Udon 時鐘(在 VRChat 中防止動畫漂移)."
+      "tooltip": "通过網路客戶端同步陰影持續動畫時間 AudioLink/ Udon 時鐘( 防止動畫在 VRChat)."
     },
     "Enable Noise/Grain": {
       "label": "開啟噪音/ 顏色",
@@ -4182,7 +4204,7 @@
     },
     "Enable Thickness Map": {
       "label": "開啟厚度映射",
-      "tooltip": "透過稀疏的區域( ears, leades, etc. ) 使用纹理來模拟光傳射 ."
+      "tooltip": "透過稀疏的區域( ears, leades, etc. ) 使用纹理來模拟光傳射 。"
     },
     "Enable Third Emission": {
       "label": "開啟第三次排放",
@@ -4198,7 +4220,7 @@
     },
     "Enable Triplanar Normal Map": {
       "label": "啟用三角平面正常映射",
-      "tooltip": "投射三轴的普通地圖 ."
+      "tooltip": "在3個軸上投影法線貼圖。"
     },
     "Enable UV Distortion": {
       "label": "開啟 UV 扭曲",
@@ -4206,7 +4228,7 @@
     },
     "Enable UV Flow (Pathing)": {
       "label": "開啟 UV 流動( 部份 )",
-      "tooltip": "使用无缝的二相串流圖路徑動畫纹理 ."
+      "tooltip": "使用無縫2相位循環沿向量流動圖路徑為紋理製作動畫。"
     },
     "Enable UV Tile Discard": {
       "label": "開啟 UV 磁碟丟棄",
@@ -4225,8 +4247,8 @@
       "tooltip": "設定接收影像播放器資料的纹理 ."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "開啟 VRSL (VRC 工作室照明)",
-      "tooltip": "在支援的VRChat世界中."
+      "label": "啟用 VRSL (VR 舞台照明)",
+      "tooltip": "接收使用 VRSL GI 加亮( VR Stage Lighting) 的舞台燈 。 在其他世界中,"
     },
     "Enable Wetness": {
       "label": "開啟濕度",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "使用排放遮罩",
-      "tooltip": "用紋理來控制表面的哪些部分會發光."
+      "tooltip": "排放地圖:其RGB乘以排放源(排放色和其他排放源),控制表面的發光位置和顏色。"
     },
     "Use Grid Mask": {
       "label": "使用网格遮罩",

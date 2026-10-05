@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "Przestrzeń świata (Triplanar)",
     "Local Space (Triplanar)": "Przestrzeń lokalna (Triplanar)",
     "Screen Space": "Przestrzeń ekranu",
+    "All Lights": "Wszystkie światła",
+    "Ambient Only": "Tylko otoczenie",
     "Planar (Local XY)": "Planar (lokalny XY)",
     "Spherical (Local)": "Sferyczne (lokalne)",
     "Cylindrical (Local)": "Cylindryczne (lokalne)",
@@ -293,7 +295,7 @@
     "Visibility Mode": "Tryb widoczności",
     "Mirror Detection Method": "Metoda wykrywania luster",
     "VRCFallback": "VRCFALLBACK",
-    "VRChat Fallback Tag": "VRChat Fallback Tag",
+    "VRChat Fallback Tag": "VRChat Znacznik fallback",
     "ToonStandard": "ToonStandard",
     "Standard": "Standardowy",
     "Hidden": "Ukryte",
@@ -320,34 +322,38 @@
   "properties": {
     "_RenderMode": {
       "label": "Tryb renderowania",
-      "tooltip": "Kontroluje jak cieniowiec jest renderowany. Nieprzezroczystość jest najszybsza. Wycinanie jest dla twardej przejrzystości. Przezroczysty jest dla miękkich, mieszanych efektów."
+      "tooltip": "Kontroluje jak shader jest renderowany. Nieprzezroczystość jest najszybsza. Wycinanie jest dla twardej przejrzystości. Przezroczysty jest dla miękkich, mieszanych efektów."
     },
     "_PerformanceLevel": {
       "label": "Poziom skuteczności działania",
       "tooltip": "Ustawia punkt odniesienia wydajności, wyłączając kosztowne funkcje na niższych poziomach."
     },
     "_ZWrite": {
-      "label": "Force Depth Write (ZWrite)",
+      "label": "Zapis głębokości siły (ZWrite)",
       "tooltip": "Ręczna kontrola, jeśli ten materiał pisze do bufora głębokości. Włącz to dla przezroczystych obiektów, które powinny nadal zamykać obiekty za nimi."
     },
     "_Cutoff": {
       "label": "Odcięcie alfa",
       "tooltip": "Próg alfa dla efektu wycięcia."
     },
+    "_OpaqueCutHoles": {
+      "label": "Wytnij otwory w nieprzezroczystości",
+      "tooltip": "Pozwala rozpuścić, przycinać maskę i klucz chromowy wyciąć otwory w nieprzezroczystym materiale (oraz jego cień i głębokość). Wyłącz, aby utrzymać powierzchnię w całości i pomiń badania alfa w nieprzezroczystych przejść, które niektóre mobilne GPU (takich jak Quest) preferuje."
+    },
     "_UseUVTileDiscard": {
       "label": "UV Płytka wyrzucić",
       "tooltip": "Wyrzucić specyficzne płytki UV. Przydatne do przełączania części odzieżowych."
     },
     "_UVTileDiscardRow3": {
-      "label": "UV Tile Row 3 (Top)",
+      "label": "Płytki UV rząd 3 (górny)",
       "tooltip": ""
     },
     "_UVTileDiscardRow2": {
-      "label": "UV Tile Row 2",
+      "label": "Płytki UV rząd 2",
       "tooltip": ""
     },
     "_UVTileDiscardRow1": {
-      "label": "UV Tile Row 1",
+      "label": "Płytki UV rząd 1",
       "tooltip": ""
     },
     "_UVTileDiscardRow0": {
@@ -368,7 +374,7 @@
     },
     "_UseVertexColors": {
       "label": "Użyj kolorów Vertex",
-      "tooltip": "Przyciemnia cień kolorami malowanymi na wierzchołkach modelu. Wymaga modelu z kolorami wierzchołkowymi."
+      "tooltip": "Przyciemnia shader kolorami malowanymi na wierzchołkach modelu. Wymaga modelu z kolorami wierzchołkowymi."
     },
     "_VertexColorAlphaAsOpacity": {
       "label": "Alfa jako nieprzezroczystość",
@@ -612,11 +618,11 @@
     },
     "_UseAdvancedAnim": {
       "label": "Włącz zaawansowane sterowanie animacją",
-      "tooltip": "Wyświetla główne sterowanie skalowaniem czasu, tryb odtwarzania i przesunięcie czasu dla wszystkich animacji cieni."
+      "tooltip": "Wyświetla główne sterowanie skalowaniem czasu, tryb odtwarzania i przesunięcie czasu dla wszystkich animacji shaderów."
     },
     "_AnimTimeScale": {
       "label": "Skala czasu",
-      "tooltip": "Kontroluje ogólną prędkość wszystkich animacji cieni. Może być stosowany do spowolnienia lub przyspieszenia efektów."
+      "tooltip": "Kontroluje ogólną prędkość wszystkich animacji shaderów. Może być stosowany do spowolnienia lub przyspieszenia efektów."
     },
     "_AnimPlayMode": {
       "label": "Tryb odtwarzania",
@@ -799,8 +805,8 @@
       "tooltip": "Wartość bezwzględna."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "Standardowa chropowatość PBR migrowana",
+      "tooltip": "Standardowa chropowatość PBR migrowana"
     },
     "_OcclusionMap": {
       "label": "Mapa okluzji (G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "Włącz rozpraszanie podpowierzchniowe",
       "tooltip": "Symuluje rozpraszanie światła przez cienkie przedmioty, takie jak skóra czy liście."
+    },
+    "_SSSModel": {
+      "label": "Model SSS",
+      "tooltip": "Klasyczny: najtańszy wygląd, mieszanka w kierunku barwy przyciemnianej, która nie zależy od światła (świeci lekko w ciemności). Lit: odcienie jest oświetlane przez każde światło miękkim wrap- wokół falloff, po kolorze każdego światła i słabnie do niczego bez światła."
     },
     "_SSS_Scale": {
       "label": "Skala",
@@ -1615,7 +1625,7 @@
       "tooltip": "Kątowniki do rotacji kalejdoskopowej IFS."
     },
     "_FractalColorShift": {
-      "label": "Fractal Depth Hue Shift",
+      "label": "Fractal głębokości przesunięcie barwy",
       "tooltip": "Mnożnik zmiany barwy fraktalu w oparciu o głębokość."
     },
     "_FractalUseAutoShift": {
@@ -1649,6 +1659,10 @@
     "_FractalRepeatSize": {
       "label": "Powtórz rozmiar kafelki",
       "tooltip": "Rozmiar każdej płytki powtarzania domain- (world- space at Scale = 1). Mniejsze = gęstsze płytki. Zastępuje poprzednie zakodowane 4.0."
+    },
+    "_FractalDistanceFadeMode": {
+      "label": "Odleglosc Fade",
+      "tooltip": "Co fraktal staje się poza efektem odległości LOD blakną: Ukryj dithers to out i pomija raymarch (najtańszy); Pokaż Base Color zanika do zwykłego koloru bazowego."
     },
     "_RefractionNoiseMap": {
       "label": "Refrakcja Hałas Mapa",
@@ -1706,9 +1720,13 @@
       "label": "Mieszanie ostrości",
       "tooltip": "Kontroluje ostrość mieszanki pomiędzy trzema projekcjami tekstury."
     },
+    "_ProjectedTextureFiltering": {
+      "label": "Przewidywane filtrowanie tekstury",
+      "tooltip": "Jak tekstury przy użyciu projekcji nieUV (świat, lokalny, ekran, planar, sferyczny, cylindryczny, dwuplanarny, panosfera, polarny) są filtrowane. Mipmapped jest gładka na odległość; Pełna rozdzielczość zawsze czyta pełną teksturę (ostrzejsze z bliska, ale migocze daleko i kosztuje więcej przepustowości)."
+    },
     "_UseTriplanarNormalMap": {
       "label": "Włącz normalną mapę Triplanar",
-      "tooltip": "Projektuje normalną mapę w trzech osiach."
+      "tooltip": "Rzutuje mapę normalnych wzdłuż 3 osi."
     },
     "_TriplanarNormalMap": {
       "label": "Triplanar Normalna mapa",
@@ -1871,8 +1889,8 @@
       "tooltip": "Ogólna mapa tekstury kolorów."
     },
     "_OutlineWorldSpace": {
-      "label": "Legacy Outline World Space",
-      "tooltip": "Legacy Outline World Space"
+      "label": "Legacy szkic przestrzeni światowej",
+      "tooltip": "Legacy szkic przestrzeni światowej"
     },
     "_OutlineSpace": {
       "label": "Zarys przestrzeni",
@@ -2008,7 +2026,7 @@
     },
     "_UseInvert": {
       "label": "Odwróć kolor",
-      "tooltip": "Odwraca ostateczny kolor cieniowca."
+      "tooltip": "Odwraca ostateczny kolor shadera."
     },
     "_ColorTint": {
       "label": "Ostateczny odcień koloru",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "Rozmiar bloku",
-      "tooltip": "Rozmiar bloków."
+      "tooltip": "Rozmiar bloków awaryjnych (piksele w przestrzeni ekranu, 1 / 512 m w przestrzeni obiektu: 32 to około 6 cm)."
     },
     "_FlickerDirection": {
       "label": "Kierunek",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "Gęstość",
-      "tooltip": "Liczba usterek."
+      "tooltip": "Liczba szumów (na wysokość ekranu w przestrzeni ekranu, na metr w przestrzeni obiektu)."
     },
     "_FlickerLineThickness": {
       "label": "Grubość",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "Podwójny ślad (szczyt + gładki)",
-      "tooltip": "Wypożyczalnie pływające szczyty powyżej prętów EQ lub nakładają drugorzędną, szybko surową, przejściową linię szczytową nad wygładzoną krzywą."
+      "tooltip": "Wypożyczalnie pływające szczyty powyżej prętów EQ lub linia szczytowa powyżej wygładzonej krzywej. W trybie Temporal Buffer trzymają się i spadają powoli (Peak Hold / Peak Fall na wygładzającym materiału CRT); w przeciwnym razie podążają za poziomem życia, ponieważ AudioLink nie utrzymuje żadnej historii częstotliwości. Nigdy nie siedzą poniżej wygładzonego śladu."
     },
     "_AudioSpectrumPeakThickness": {
       "label": "Grubość szczytowa",
@@ -2468,7 +2486,7 @@
     },
     "_AudioWaveformTemporal": {
       "label": "Waveform Temporal Smoothing",
-      "tooltip": "Wytrzymałość wygładzania czasowego zastosowanego do formy fali (tryb bufora czasowego)."
+      "tooltip": "Mieszać między live waveform a CRT- smootheed waveform (0 = live, 1 = full buffered). Oba są ustawione na tym samym zerowym skrzyżowaniu, więc niskie wartości dają stały ślad (Temporal Buffer Tryb)."
     },
     "_FRSmoothedAudio": {
       "label": "Wygładzony CRT audio",
@@ -2559,7 +2577,7 @@
       "tooltip": "Tryb mieszania miejsca przeznaczenia dla mieszania przejrzystości."
     },
     "_Stencil": {
-      "label": "Stencil Ref",
+      "label": "Stencil Ref.",
       "tooltip": "Wartość odniesienia Stencil."
     },
     "_StencilReadMask": {
@@ -2891,7 +2909,7 @@
       "tooltip": "Globalna reakcja wygładza pasmy częstotliwości AudioLink."
     },
     "_AL_GlobalMin": {
-      "label": "Global Floor / Min",
+      "label": "Podłoga globalna / min",
       "tooltip": "Próg podłogi hałasu dla reaktywności AudioLink."
     },
     "_AL_GlobalMax": {
@@ -3047,7 +3065,7 @@
       "tooltip": "Wyprzedza próg odcięcia alfa specjalnie dla przepustek do odlewania cieni."
     },
     "_AL_DecalBand": {
-      "label": "AudioLink Decal 1 Band",
+      "label": "AudioLink decal 1 band",
       "tooltip": ""
     },
     "_AL_DecalStrength": {
@@ -3055,7 +3073,7 @@
       "tooltip": ""
     },
     "_AL_Decal2Band": {
-      "label": "AudioLink Decal 2 Band",
+      "label": "AudioLink decal 2 band",
       "tooltip": ""
     },
     "_AL_Decal2Strength": {
@@ -3063,7 +3081,7 @@
       "tooltip": ""
     },
     "_AL_Decal3Band": {
-      "label": "AudioLink Decal 3 Band",
+      "label": "AudioLink decal 3 band",
       "tooltip": ""
     },
     "_AL_Decal3Strength": {
@@ -3155,7 +3173,7 @@
       "tooltip": "Niestandardowy kolor odcieni dla mgły atmosferycznej."
     },
     "_AlphaToCoverage": {
-      "label": "Alpha to Coverage (MSAA)",
+      "label": "Alfa do pokrycia (MSAA)",
       "tooltip": "Umożliwia sprzętowanie Alpha do Coverage (MSAA antyaliasing) na krawędziach cięcia, wygładzanie liści i włosów."
     },
     "_AlphaToCoverageSharpen": {
@@ -3188,11 +3206,15 @@
     },
     "_OutlineLightingMix": {
       "label": "Mieszanina oświetleniowa",
-      "tooltip": "Miesza oświetlenie sceny na obrysie (0 = nieoświetlone, 1 = całkowicie zacienione przez światła sceny)."
+      "tooltip": "Miesza oświetlenie sceny na obrysie (0 = nieoświetlone, 1 = całkowicie zacienione przez światła wybrane w Oświetleniu Source)."
+    },
+    "_OutlineLightingSource": {
+      "label": "Źródło światła",
+      "tooltip": "Światła, które cieniują obrys, gdy Mix Oświetlenia jest powyżej 0. Wszystkie światła: otoczenia plus główne i dodatkowe światła (Built- in: główne światła kierunkowe i światła wierzchołkowe), bez cienia. Tylko w otoczeniu: tylko sondy światła otoczenia, jak wcześniej."
     },
     "_OutlineZOffset": {
       "label": "Z- Offset (Depth Bias)",
-      "tooltip": "Stosuje krzywą obiektywu Z- głębokości kamery, aby zapobiec obcinaniu przyległej geometrii."
+      "tooltip": "Głębokość odchylenia dla zarysu: wartości dodatnie przyciągają go w kierunku kamery, negatywne odpychają go (to samo na każdej platformie). Użyj go, aby zatrzymać zarysy klipping do lub wyświetlanie przez pobliską geometrię."
     },
     "_UseFaceSDF": {
       "label": "Włącz cienie twarzy SDF",
@@ -3320,7 +3342,7 @@
     },
     "_UseUVFlow": {
       "label": "Włącz przepływ UV",
-      "tooltip": "Animuje tekstury wzdłuż wektorowych ścieżek map przepływu za pomocą bezszwowego dwufazowego cyklu."
+      "tooltip": "Animuje tekstury wzdłuż ścieżek wektorowej mapy przepływu za pomocą bezszwowego cyklu 2-fazowego."
     },
     "_FlowMap": {
       "label": "Mapa przepływu (RG Vector)",
@@ -3452,19 +3474,19 @@
     },
     "_ThemeColor1": {
       "label": "Kolor motywu 1",
-      "tooltip": "Master Theme Color 1."
+      "tooltip": "Master Theme color 1."
     },
     "_ThemeColor2": {
       "label": "Kolor motywu 2",
-      "tooltip": "Master Theme Color 2."
+      "tooltip": "Master kolor motywu 2."
     },
     "_ThemeColor3": {
       "label": "Kolor motywu 3",
-      "tooltip": "Master Theme Color 3."
+      "tooltip": "Master motyw kolor 3."
     },
     "_ThemeColor4": {
       "label": "Kolor motywu 4",
-      "tooltip": "Master Theme Color 4."
+      "tooltip": "Główny kolor motywu 4."
     },
     "_ThemeMode": {
       "label": "Tryb modulacji",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "Scanline AudioLink Cel",
-      "tooltip": "Wybór parametru scanline AudioLink moduluje (Grubość, Gęstość, Alfa)."
+      "tooltip": "Wybór parametru scanline AudioLink moduluje (Grubość, Gęstość, Alfa). Z Alpha, linie zanikają wraz z zespołem aż do Alpha Scanline Color, tak niższe, że alfa, aby ograniczyć jak mocno błyszczą."
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "Color Shift Beat- Sync",
-      "tooltip": "Synchronizacja prędkości animacji zmiany kolorów do muzyki poprzez AudioLink chronotensity."
+      "tooltip": "Synchronizacja prędkości animacji zmiany kolorów do muzyki poprzez AudioLink chronotensity. Wymaga 'Włącz czas Beat- Sync' w AudioLink Sekcja wizualizacji."
     },
     "_AL_ProceduralUsesChrono": {
       "label": "Tłumaczenie:",
-      "tooltip": "Synchronizacja procesowej tekstury przewijania prędkości do muzyki poprzez AudioLink chronotensity."
+      "tooltip": "Synchronizacja procesowej tekstury przewijania prędkości do muzyki poprzez AudioLink chronotensity. Wymaga 'Włącz czas Beat- Sync' w AudioLink Sekcja wizualizacji."
     },
     "_AL_GlitterUsesChrono": {
       "label": "Glitter Beat- Sync",
-      "tooltip": "Syncs błyszczący błysk prędkości do muzyki poprzez AudioLink chronotensity."
+      "tooltip": "Syncs błyszczący błysk prędkości do muzyki poprzez AudioLink chronotensity. Wymaga 'Włącz czas Beat- Sync' w AudioLink Sekcja wizualizacji."
     },
     "_AL_GridUsesChrono": {
       "label": "Siatka Beat- Sync",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "Włącz LTCGI",
-      "tooltip": "Reakcja na światła poligonalne LTCGI w czasie rzeczywistym i ekrany wideo w obsługiwanych światach VRChat."
+      "tooltip": "Otrzymuje światła obszaru LTCGI i ekrany wideo w światach wykorzystujących LTCGI. Potrzebuje pakietu LTCGI (at.pimaker.tcgi) w projekcie; bez niego nic nie dodaje."
     },
     "_LTCGI_Intensity": {
       "label": "Intensywność",
@@ -3652,7 +3674,7 @@
     },
     "_FurLayers": {
       "label": "Warstwy powłoki",
-      "tooltip": "Liczba wytłaczanych warstw powłoki (od 1 do 8). Wyższa liczba warstw produkuje pełniejsze futro, ale kosztuje więcej rasteryzacji geometrii GPU."
+      "tooltip": "Liczba wytłaczanych warstw powłoki (od 1 do 16). Więcej warstw daje gładsze, pełniejsze pasma, ale rysować powierzchnię jeszcze raz na warstwę."
     },
     "_FurLength": {
       "label": "Długość",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "Mapa hałasu Fur Strand",
-      "tooltip": "Tektura hałasu kontrolująca rozkład i gęstość pasma."
+      "tooltip": "Fakultatywna tekstura, której czerwony kanał umieszcza nitki (jasne = nitka). Pozostawić puste dla built- w łańcuchach proceduralnych: okrągłe, zwężające, o losowych długościach."
     },
     "_FurDensity": {
       "label": "Strand Density",
@@ -3851,15 +3873,15 @@
       "tooltip": "Umożliwia Björn Ottosson 's OKLab' s color space mieszania dla odcieni i motywów, aby wyeliminować błotnistą desaturację."
     },
     "_MatCapGlobalMaskChannel": {
-      "label": "MatCap Global Mask Channel",
+      "label": "MatCap globalny kanał maskujący",
       "tooltip": ""
     },
     "_RimGlobalMaskChannel": {
-      "label": "Rim Global Mask Channel",
+      "label": "Rim globalny kanał maskujący",
       "tooltip": ""
     },
     "_GlitterGlobalMaskChannel": {
-      "label": "Glitter Global Mask Channel",
+      "label": "Glitter globalny kanał maskujący",
       "tooltip": ""
     },
     "_DissolveGlobalMaskChannel": {
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "Włącz odbiór VRSL",
-      "tooltip": "Reaguje na real- time Oprawy na etapie DMX, lasery i oświetlenie klubowe objętościowe w obsługiwanych światach VRChat."
+      "tooltip": "Odbiera światła sceniczne światów, które używają add- on VRSL GI (VR Stage Lighting). W innych światach to nic nie dodaje."
     },
     "_VRSLIntensity": {
       "label": "GI Intensywność",
-      "tooltip": "Natężenie odbioru przewodu pokarmowego i płynu atmosferycznego."
+      "tooltip": "Wytrzymałość rozproszonego światła VRSL osadza się na powierzchni."
     },
     "_VRSLDirectIntensity": {
       "label": "Intensywność bezpośrednia",
-      "tooltip": "Bezpośrednie natężenie odbioru światła."
+      "tooltip": "Wytrzymałość elementów spekulacyjnych VRSL (pomnożona przez Specular Reception)."
     },
     "_VRSLSpecular": {
       "label": "Recepcja spekulacyjna",
-      "tooltip": "Spektakularne odbicie odbicia z uchwytów."
+      "tooltip": "Jak wiele spekulacyjnych elementów VRSL pokazuje powierzchnia."
     },
     "_UseDebugMode": {
       "label": "Włącz widok debugowania",
@@ -3906,7 +3928,7 @@
     },
     "Enable Advanced Animation Controls": {
       "label": "Włącz zaawansowane sterowanie animacją",
-      "tooltip": "Wyświetla główne sterowanie skalowaniem czasu, tryb odtwarzania i przesunięcie czasu dla wszystkich animacji cieni."
+      "tooltip": "Wyświetla główne sterowanie skalowaniem czasu, tryb odtwarzania i przesunięcie czasu dla wszystkich animacji shaderów."
     },
     "Enable Anisotropic Reflection": {
       "label": "Włącz odbijanie anizotropowe",
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "Włącz LTCGI (Oświetlenie przestrzenne GI)",
-      "tooltip": "Reakcja na światła poligonalne LTCGI w czasie rzeczywistym i ekrany wideo w obsługiwanych światach VRChat."
+      "tooltip": "Otrzymuje światła obszaru LTCGI i ekrany wideo w światach wykorzystujących LTCGI. Potrzebuje pakietu LTCGI (at.pimaker.tcgi) w projekcie; bez niego nic nie dodaje."
     },
     "Enable MatCap 2": {
       "label": "Włącz MatCap 2",
@@ -4157,7 +4179,7 @@
       "tooltip": "Dodaje drugą warstwę emisji przewijania."
     },
     "Enable Shader Debug View": {
-      "label": "Włącz widok debugowania cieni",
+      "label": "Włącz widok debugowania shaderów",
       "tooltip": "Sprawdź pośrednie zacieniowanie buforów i diagnostykę w widoku."
     },
     "Enable Shell Fur": {
@@ -4198,7 +4220,7 @@
     },
     "Enable Triplanar Normal Map": {
       "label": "Włącz normalną mapę Triplanar",
-      "tooltip": "Projektuje normalną mapę w trzech osiach."
+      "tooltip": "Rzutuje mapę normalnych wzdłuż 3 osi."
     },
     "Enable UV Distortion": {
       "label": "Włącz zakłócenie UV",
@@ -4206,7 +4228,7 @@
     },
     "Enable UV Flow (Pathing)": {
       "label": "Włącz przepływ UV (Ścieżka)",
-      "tooltip": "Animuje tekstury wzdłuż wektorowych ścieżek map przepływu za pomocą bezszwowego dwufazowego cyklu."
+      "tooltip": "Animuje tekstury wzdłuż ścieżek wektorowej mapy przepływu za pomocą bezszwowego cyklu 2-fazowego."
     },
     "Enable UV Tile Discard": {
       "label": "Włącz wygaszanie płytek UV",
@@ -4225,8 +4247,8 @@
       "tooltip": "Konfiguracja tekstury do odbioru danych odtwarzacza wideo."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "Włącz VRSL (VRC Studio Lighting)",
-      "tooltip": "Reaguje na real- time Oprawy na etapie DMX, lasery i oświetlenie klubowe objętościowe w obsługiwanych światach VRChat."
+      "label": "Włącz VRSL (VR Stage Lighting)",
+      "tooltip": "Odbiera światła sceniczne światów, które używają add- on VRSL GI (VR Stage Lighting). W innych światach to nic nie dodaje."
     },
     "Enable Wetness": {
       "label": "Włącz wilgotność",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "Użyj maski emisji",
-      "tooltip": "Używa tekstury do kontrolowania, które części powierzchni emitują światło."
+      "tooltip": "Mapa emisji: jego RGB mnoży emisję (Emission Color i inne źródła emisji), kontrolując gdzie i w jakim kolorze powierzchnia świeci."
     },
     "Use Grid Mask": {
       "label": "Użyj maski siatki",

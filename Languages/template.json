@@ -1651,6 +1651,10 @@
       "label": "Repeat Tile Size",
       "tooltip": "Size of each domain-repetition tile (world-space at Scale = 1). Smaller = denser tiling. Replaces the former hardcoded 4.0."
     },
+    "_FractalDistanceFadeMode": {
+      "label": "Distance Fade",
+      "tooltip": "What the fractal becomes beyond the Effect Distance LOD fade: Hide dithers it out and skips the raymarch (cheapest); Show Base Color fades to the plain base colour."
+    },
     "_RefractionNoiseMap": {
       "label": "Refraction Noise Map",
       "tooltip": "A noise texture to control the shifting distortion."
@@ -1706,6 +1710,10 @@
     "_TriplanarBlend": {
       "label": "Blend Sharpness",
       "tooltip": "Controls the sharpness of the blend between the three texture projections."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "Projected Texture Filtering",
+      "tooltip": "How textures using a non-UV projection (world, local, screen, planar, spherical, cylindrical, biplanar, panosphere, polar) are filtered. Mipmapped is smooth at a distance; Full Resolution always reads the full-size texture (sharper up close, but shimmers far away and costs more bandwidth)."
     },
     "_UseTriplanarNormalMap": {
       "label": "Enable Triplanar Normal Map",
@@ -4226,7 +4234,7 @@
       "tooltip": "Configures the texture to receive video player data."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "Enable VRSL (VRC Studio Lighting)",
+      "label": "Enable VRSL (VR Stage Lighting)",
       "tooltip": "Reacts to real-time DMX stage fixtures, lasers, and volumetric club lighting in supported VRChat worlds."
     },
     "Enable Wetness": {

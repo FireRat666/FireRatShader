@@ -37,7 +37,7 @@
     "Camera & Mirror Visibility": "카메라 & 미러 가시성",
     "Stencil Buffer Settings": "Stencil 버퍼 설정",
     "Global AudioLink Controls": "Global AudioLink 제어",
-    "Per-Band Delay & Timing (History Buffer)": "Per-Band Delay & Timing (역사 버퍼)",
+    "Per-Band Delay & Timing (History Buffer)": "Per-Band 지연 및 타이밍 (history 버퍼)",
     "Audio Spectrum": "오디오 스펙트럼",
     "Audio Waveform": "오디오 Waveform",
     "Avatar Param Fallback": "Avatar 퍼머 폴백",
@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "월드 공간 (트라이플래너)",
     "Local Space (Triplanar)": "로컬 공간 (트라이플래너)",
     "Screen Space": "스크린 공간",
+    "All Lights": "모든 빛",
+    "Ambient Only": "주위 만",
     "Planar (Local XY)": "플래터 (Local XY)",
     "Spherical (Local)": "둥근 (Local)",
     "Cylindrical (Local)": "원통형 (Local)",
@@ -334,6 +336,10 @@
       "label": "알파 컷오프",
       "tooltip": "컷 아웃 효과의 알파 임계값."
     },
+    "_OpaqueCutHoles": {
+      "label": "Opaque에 있는 커트 구멍",
+      "tooltip": "Opaque 소재의 마스크와 크로마 키 컷 홀을 용해하자 (그리고 그 그림자 및 깊이). opaque 패스에서 표면 전체 및 건너뛰기 알파 테스트를 유지하려면 일부 모바일 GPU (퀘스트와 같은) 선호합니다."
+    },
     "_UseUVTileDiscard": {
       "label": "UV 타일 Discard",
       "tooltip": "Discard 특정 UV 타일. toggling 의류 부품에 대 한 유용한."
@@ -372,7 +378,7 @@
     },
     "_VertexColorAlphaAsOpacity": {
       "label": "Opacity로 알파",
-      "tooltip": "Vertex 색상 알파 채널을 opacity multiplier로 사용합니다."
+      "tooltip": "vertex 색상 알파 채널을 opacity multiplier로 사용합니다."
     },
     "_UseEmission": {
       "label": "사용 약관",
@@ -395,7 +401,7 @@
       "tooltip": "의 RGB 채널을 사용 vertex 색상을 주석 방출 빛을."
     },
     "_UseAlphaToEmission": {
-      "label": "Texture Alpha 사용",
+      "label": "텍스처 알파 사용",
       "tooltip": "주요 질감의 알파 채널을 배출 맵으로 사용합니다. 별도의 텍스처 없이 glow 맵을 만드는 강력한 방법."
     },
     "_AlphaEmissionStrength": {
@@ -404,7 +410,7 @@
     },
     "_EmissionColor": {
       "label": "방출 색깔",
-      "tooltip": "Glow 색깔 (HDR). Black = no base glow; Emission Mask는 방출 맵으로 작동합니다."
+      "tooltip": "Glow 색깔 (HDR). Black = no base glow; 배출 마스크는 배출 맵으로 작동합니다."
     },
     "_EmissionStrength": {
       "label": "방출 힘",
@@ -799,8 +805,8 @@
       "tooltip": "거친 가치."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "표준 PBR 거칠기",
+      "tooltip": "표준 PBR 거칠기"
     },
     "_OcclusionMap": {
       "label": "Occlusion 지도 (G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "Enable Subsurface 스카핑",
       "tooltip": "피부나 잎과 같은 얇은 개체를 통해 빛이 흩어져."
+    },
+    "_SSSModel": {
+      "label": "SSS 모형",
+      "tooltip": "클래식: 가장 싼 모습, 빛에 의존하지 않는 색을 향해 혼합 (그것은 어둠에서 약간 빛). Lit: 주석은 연약한 포장 둥근 낙하로 각 빛에 의해 점화되고, 빛 없이 아무것도에 각 빛의 색깔 그리고 퇴색합니다."
     },
     "_SSS_Scale": {
       "label": "제품정보",
@@ -903,7 +913,7 @@
       "tooltip": "Pupil의 크기 가늠자를 통제하십시오."
     },
     "_USE_SKIN_WRAP_ON": {
-      "label": "Enable Skin Diffuse 랩",
+      "label": "Enable 피부 diffuse 포장",
       "tooltip": "유기 곡선 표면에 연화 그림자."
     },
     "_SkinWrapAmount": {
@@ -968,7 +978,7 @@
     },
     "_GridSpace": {
       "label": "연락처",
-      "tooltip": "Procedural 그리드 매핑을위한 좌표 공간 (Object UV, Local Mesh, World Space)."
+      "tooltip": "Procedural 그리드 매핑을위한 좌표 공간 (UV, 로컬 메쉬, 세계 공간)."
     },
     "_GridThickness": {
       "label": "격자 선 간격",
@@ -1116,7 +1126,7 @@
     },
     "_FlapMode": {
       "label": "플랩 형태",
-      "tooltip": "Vertex flapping 애니메이션의 방향과 스타일 (Wings, Flags, Foliage)."
+      "tooltip": "Vertex flapping 애니메이션의 방향과 스타일 (윙, 깃발, 단풍)."
     },
     "_FlapPivot": {
       "label": "플랩 피벗",
@@ -1132,7 +1142,7 @@
     },
     "_DissolveMode": {
       "label": "Dissolve 형태",
-      "tooltip": "Math 알고리즘(Linear, Radial, Spherical, Voronoi 소음 등)을 선택합니다."
+      "tooltip": "math 알고리즘(Linear, Radial, Spherical, Voronoi 소음 등)을 선택합니다."
     },
     "_DissolveScale": {
       "label": "제품정보",
@@ -1180,7 +1190,7 @@
     },
     "_DissolveEdgeColor_Shift": {
       "label": "가장자리 색깔 교대",
-      "tooltip": "AudioLink 또는 animated color shift for the dissolve 불타는 가장자리."
+      "tooltip": "AudioLink 또는 녹이는 가장자리를 위한 애니메이션 색깔 교대."
     },
     "_UseDissolveGradient": {
       "label": "Gradient 사용",
@@ -1456,7 +1466,7 @@
     },
     "_POMMinSteps": {
       "label": "맨 위로",
-      "tooltip": "Parallax 단계의 최소 수 (glancing 각도에서)."
+      "tooltip": "parallax 단계의 최소 수 (glancing 각도에서)."
     },
     "_USE_ENV_REFLECTION_ON": {
       "label": "환경 반사",
@@ -1528,7 +1538,7 @@
     },
     "_DecalTex": {
       "label": "연락처",
-      "tooltip": "Decal 질감. tiling/offset를 사용하여 위치에."
+      "tooltip": "decal 질감. tiling/offset를 사용하여 위치에."
     },
     "_DecalBlendMode": {
       "label": "혼합 형태",
@@ -1556,7 +1566,7 @@
     },
     "_DecalAffectsPBR": {
       "label": "완전한 PBR",
-      "tooltip": "Decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
+      "tooltip": "decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
     },
     "_SurfaceStyle": {
       "label": "서피스 스타일",
@@ -1650,6 +1660,10 @@
       "label": "반복 타일 크기",
       "tooltip": "각 도메인 반복 타일의 크기 ( Scale = 1)의 세계 공간. 작은 = denser tiling. 이전 하드 코딩 4.0을 대체합니다."
     },
+    "_FractalDistanceFadeMode": {
+      "label": "거리 정면",
+      "tooltip": "사실은 효과 거리 LOD 페이드를 넘어 간다 : 그것을 숨기고 raymarch (cheapest); 기본 색상을 일반 기본 색상으로 표시합니다."
+    },
     "_RefractionNoiseMap": {
       "label": "Refraction 소음 지도",
       "tooltip": "변속기를 제어하는 소음 질감."
@@ -1684,7 +1698,7 @@
     },
     "_GalaxyRotationSpeed": {
       "label": "회전 속도",
-      "tooltip": "Galaxy 질감."
+      "tooltip": "galaxy 질감."
     },
     "_SkyboxMap": {
       "label": "Skybox 큐브 맵",
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "혼합 Sharpness",
       "tooltip": "3개의 질감 투상 사이에서 혼합의 날카로움을 통제합니다."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "Projected Texture 필터링",
+      "tooltip": "비 UV 투상 (세계, 지역, 스크린, 플래터, 구형, 원통형, biplanar, panosphere, polar)을 사용하는 질감은 필터링됩니다. Mipmapped는 거리에서 매끄럽습니다; 가득 차있는 해결책은 항상 가득 차있 크기 짜임새를 읽습니다 (가까운, 그러나 멀리 shimmers 및 더 많은 대역폭)."
     },
     "_UseTriplanarNormalMap": {
       "label": "Enable Triplanar 정상 지도",
@@ -2068,7 +2086,7 @@
     },
     "_UseEffectDistanceLOD": {
       "label": "Enable 효력 거리 정면",
-      "tooltip": "Fractals, Grid, Psychedelic(Glitter, Fractals, Grid, Psychedelic), VR 성능 향상."
+      "tooltip": "Fades 무거운 procedural 효력 (빛나는, fractals, 격자, 심령) VR 성과를 개량하기 위하여 세트 거리를 넘어서."
     },
     "_EffectFadeStart": {
       "label": "Fade 시작 거리",
@@ -2172,19 +2190,19 @@
     },
     "_FlickerBlockSize": {
       "label": "구획 크기",
-      "tooltip": "Glitch 블록의 크기."
+      "tooltip": "글리치 블록의 크기 (화면 공간의 픽셀, 오브젝트 공간에서 1/512 m: 32는 약 6 cm)."
     },
     "_FlickerDirection": {
       "label": "제품정보",
-      "tooltip": "Glitch scanlines의 방향."
+      "tooltip": "glitch scanlines의 방향."
     },
     "_FlickerDensity": {
       "label": "제품정보",
-      "tooltip": "Glitch scanlines의 수."
+      "tooltip": "glitch scanlines의 수 (화면 공간에 스크린 고도 당, 목표 공간에 있는 미터 당)."
     },
     "_FlickerLineThickness": {
       "label": "제품 정보",
-      "tooltip": "Glitch scanlines의 간격."
+      "tooltip": "glitch scanlines의 간격."
     },
     "_UseTransparencyGlitch": {
       "label": "Enable 투명도 Glitch",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "이중 추적기 (Peak + 매끄러운)",
-      "tooltip": "EQ 막대기의 위 뜨 최고봉 모자, 또는 부드럽게 한 곡선에 이차 빠른 익지않는 일시적인 최고봉 선을 상감세하십시오."
+      "tooltip": "EQ 막대기의 위 뜨 최고봉 모자, 또는 부드럽게 한 곡선에 최고봉 선. Temporal 완충기 형태에서 그들은 보류하고 그 후에 천천히 떨어졌다 (Peak Hold / Peak Fall on the smoothing CRT's Material); 그렇지 않으면 그들은 살아있는 수준을 따르기 때문에, AudioLink 빈도 기록을 지키십시오. 그들은 매끄럽게 추적 아래 앉아 있지 않습니다."
     },
     "_AudioSpectrumPeakThickness": {
       "label": "피크 두께",
@@ -2268,7 +2286,7 @@
     },
     "_AudioSpectrumPeakColorMode": {
       "label": "최고봉 색깔",
-      "tooltip": "듀얼 트레이스 피크의 색상 : 고주파 색상 (Color 2), Hue Shift (lights through the rainbow at Hue Shift Speed, spread along the Spectrum), 또는 매치 스펙트럼 (각 주파수에서 스펙트럼의 자신의 색상)."
+      "tooltip": "이중 추적 피크의 색상 : 고주파 색상 (색 2), hue shift (hue shift speed에서 무지개를 통해 사이클, 스펙트럼을 따라 확산), 또는 스펙트럼 일치 (각 주파수에서 스펙트럼의 자신의 색상)."
     },
     "_AudioSpectrumLogScale": {
       "label": "Logarithmic 규모",
@@ -2340,7 +2358,7 @@
     },
     "_AudioSpectrumTemporal": {
       "label": "스펙트럼 Temporal 매끈함",
-      "tooltip": "스펙트럼 (Frame Blend / Temporal buffer modes)에 적용된 temporal smoothing의 힘."
+      "tooltip": "스펙트럼 (프레임 블렌드 / temporal 버퍼 모드)에 적용된 temporal smoothing의 힘."
     },
     "_AudioSpectrumIntensity": {
       "label": "관련 기사",
@@ -2468,11 +2486,11 @@
     },
     "_AudioWaveformTemporal": {
       "label": "파형 Temporal 매끈함",
-      "tooltip": "파형(Temporal buffer mode)에 적용된 temporal smoothing의 힘."
+      "tooltip": "살아있는 파형과 CRT-smoothed 파형 사이 혼합 (0 = 라이브, 1 = 완전 완충). 둘 다 동일한 0 교차로에 일렬로 세웁니다, 그래서 낮은 가치는 꾸준한 방아쇠를 박아 (Temporal 완충기 형태)를 줍니다."
     },
     "_FRSmoothedAudio": {
       "label": "부드럽게 한 오디오 CRT",
-      "tooltip": "사용자 정의 렌더링 질서 (FireRat AudioSmoothingCRT 자산) temporally-smoothed 오디오를 보유. Temporal 완충기 형태를 위해 필수."
+      "tooltip": "Custom Render Texture (주)FireRat AudioSmoothingCRT 자산) temporally-smoothed 오디오 유지. Temporal 완충기 형태를 위해 필수."
     },
     "_AudioWaveformIntensity": {
       "label": "관련 기사",
@@ -2536,7 +2554,7 @@
     },
     "_CullShadow": {
       "label": "Shadow Cull 모드",
-      "tooltip": "Shadow Casting pass에 특히 사용되는 Polygon culling 모드."
+      "tooltip": "shadow Casting pass에 특히 사용되는 Polygon culling 모드."
     },
     "_ZTest": {
       "label": "ZTest",
@@ -2552,7 +2570,7 @@
     },
     "_SrcBlend": {
       "label": "Src 혼합 형태",
-      "tooltip": "Transparency Blending를 위한 근원 혼합 형태."
+      "tooltip": "transparency Blending를 위한 근원 혼합 형태."
     },
     "_DstBlend": {
       "label": "Dst 혼합 형태",
@@ -2652,7 +2670,7 @@
     },
     "_GridTilingX": {
       "label": "격자 Tiling X",
-      "tooltip": "Procedural 격자 선을 위한 수평한 tiling."
+      "tooltip": "procedural 격자 선을 위한 수평한 tiling."
     },
     "_GridTilingY": {
       "label": "격자 Tiling Y",
@@ -2696,7 +2714,7 @@
     },
     "_Decal2AffectsPBR": {
       "label": "완전한 PBR",
-      "tooltip": "Decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
+      "tooltip": "decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
     },
     "_Decal2TexUVSet": {
       "label": "12월 2 UV 세트",
@@ -2704,11 +2722,11 @@
     },
     "_Decal2Rotation": {
       "label": "회전 속도",
-      "tooltip": "회전 각도 (0-360도)."
+      "tooltip": "회전 각도 (0-360도) decal 2."
     },
     "_USE_DECAL3_ON": {
       "label": "사용 가능한 3",
-      "tooltip": "Tertiary decal/sticker 짜임새를 극복하십시오."
+      "tooltip": "tertiary decal/sticker 짜임새를 극복하십시오."
     },
     "_Decal3Tex": {
       "label": "12월 3일",
@@ -2740,7 +2758,7 @@
     },
     "_Decal3AffectsPBR": {
       "label": "완전한 PBR",
-      "tooltip": "Decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
+      "tooltip": "decal을 통해 Normal, Metallic 및 Smoothness를 수정할 수 있습니다."
     },
     "_Decal3TexUVSet": {
       "label": "3 UV 세트",
@@ -2760,7 +2778,7 @@
     },
     "_AL_EmissionBlinkStrength": {
       "label": "Blink 힘",
-      "tooltip": "AudioLink 방출 blink 효력의 힘."
+      "tooltip": "힘의 AudioLink 방출 blink 효력."
     },
     "_UseBackFaceColor": {
       "label": "뒤 얼굴 색깔을 가능하게 하십시오",
@@ -2808,15 +2826,15 @@
     },
     "_HSVMask": {
       "label": "HSV 마스크 (R)",
-      "tooltip": "Hue/Saturation/Value shift(White=Full Shift, Black=Original)의 마스크 질감."
+      "tooltip": "색조/채도/명도 시프트용 마스크 텍스처 (White=Full Shift, Black=Original)."
     },
     "_NormalMapFlipY": {
-      "label": "플립 Y (DirectX / OpenGL)",
+      "label": "Flip Y (DirectX / OpenGL)",
       "tooltip": "DirectX/OpenGL 형식의 호환성을 위한 정상적인 지도의 녹색 수로를 Inverts."
     },
     "_DetailBlendMode": {
       "label": "혼합 형태",
-      "tooltip": "텍스처용 블렌드 모드(Overlay, Multiply, 첨가제, SoftLight)."
+      "tooltip": "텍스처용 블렌드 모드(Overlay, Multiply, 첨가제, SoftLight)"
     },
     "_VertexColorMode": {
       "label": "Vertex 색깔 형태",
@@ -2871,7 +2889,7 @@
       "tooltip": "매트캡 마스크를 위한 좌표(UV0 또는 UV1)를 선택합니다."
     },
     "_UseDissolveEdgeGradient": {
-      "label": "Edge Contour Gradient 사용",
+      "label": "사용 가장자리 contour gradient",
       "tooltip": "녹은 가장자리 contour에 따라 다색 기온변화도를 가능하게 합니다."
     },
     "_DissolveEdgeGradientTex": {
@@ -2983,7 +3001,7 @@
       "tooltip": "밝기 멀티 플라이어 MatCap 2."
     },
     "_MatCap2Mask": {
-      "label": "MatCap 2 마스크 (R)",
+      "label": "MatCap 2 Mask (R)",
       "tooltip": "MatCap 2 가시성을 제어하는 마스크 질감 (R)."
     },
     "_MatCap2MaskUVSet": {
@@ -3008,7 +3026,7 @@
     },
     "_OutlineNormalSource": {
       "label": "개요 정상적인 소스",
-      "tooltip": "개요 압출에 사용되는 Vertex 스트림 (Mesh Normals, Vertex Colors, UV2, UV3)."
+      "tooltip": "개요 압출에 사용되는 Vertex 스트림 (메시 정상적인, vertex 색상, UV2, UV3)."
     },
     "_OutlineMinWidth": {
       "label": "최소한도 폭",
@@ -3043,7 +3061,7 @@
       "tooltip": "그림자 주물을 위한 알파 커트오프 문턱."
     },
     "_UseShadowCutoffOverride": {
-      "label": "Shadow Cutoff 사용",
+      "label": "사용 그림자 cutoff override",
       "tooltip": "그림자 주조 패스에 특별히 알파 컷오프 임계 값을 부여합니다."
     },
     "_AL_DecalBand": {
@@ -3051,23 +3069,23 @@
       "tooltip": ""
     },
     "_AL_DecalStrength": {
-      "label": "AudioLink 결정 1 힘",
+      "label": "AudioLink Decal 1 힘",
       "tooltip": ""
     },
     "_AL_Decal2Band": {
-      "label": "AudioLink Decal 2 밴드",
+      "label": "AudioLink 2 밴드",
       "tooltip": ""
     },
     "_AL_Decal2Strength": {
-      "label": "AudioLink 결정 2 힘",
+      "label": "AudioLink Decal 2 힘",
       "tooltip": ""
     },
     "_AL_Decal3Band": {
-      "label": "AudioLink 결정 3 밴드",
+      "label": "AudioLink 3 밴드",
       "tooltip": ""
     },
     "_AL_Decal3Strength": {
-      "label": "AudioLink 결정 3 힘",
+      "label": "AudioLink Decal 3 힘",
       "tooltip": ""
     },
     "_UseNearCameraFade": {
@@ -3188,18 +3206,22 @@
     },
     "_OutlineLightingMix": {
       "label": "점화 혼합",
-      "tooltip": "윤곽에 혼합 장면 조명 (0 = unlit, 1 = 장면 조명으로 완전히 그늘)."
+      "tooltip": "윤곽에 혼합 장면 조명 (0 = unlit, 1 = 광원에서 선택된 빛에 의해 완전히 그늘)."
+    },
+    "_OutlineLightingSource": {
+      "label": "공급 업체",
+      "tooltip": "점화 혼합이 0의 위 있을 때 개요를 그늘 빛. 모든 조명 : 그림자없이 주요 및 추가 조명 (Built-in : 주요 방향 조명 및 베텍스 조명). 주위: 다만 주위 빛 조사, 전에."
     },
     "_OutlineZOffset": {
       "label": "Z-Offset (깊은 Bias)",
-      "tooltip": "Camera-space Z-depth bias를 적용하여 클립핑 지오메인에서 윤곽을 방지합니다."
+      "tooltip": "윤곽선을 위한 깊이 bias: 긍정 가치는 사진기에 그것을 당기고, 부정은 멀리 밀어냅니다 (모든 플랫폼에 동일). 내구의 기하학을 통해 클립을 멈출 수 있습니다."
     },
     "_UseFaceSDF": {
       "label": "SDF 얼굴 그림자 사용",
       "tooltip": "표시된 거리 필드 얼굴 그림자 mapping 애니메이션 문자."
     },
     "_FaceShadowMap": {
-      "label": "Face Shadow 지도(SDF)",
+      "label": "얼굴 그림자 지도 (SDF)",
       "tooltip": "SDF 얼굴 그림자 질 기호화 빛 문자 gradients."
     },
     "_FaceShadowOffset": {
@@ -3300,11 +3322,11 @@
     },
     "_PS1SnapResolution": {
       "label": "Snap 해상도",
-      "tooltip": "Vertex snapping를 위한 격자 해결책/정밀 (e.g. 240p)."
+      "tooltip": "vertex snapping를 위한 격자 해결책/정밀 (e.g. 240p)."
     },
     "_PS1SnapSpace": {
       "label": "스냅 스페이스",
-      "tooltip": "스냅 용 좌표 공간 (Screen-space jitter vs Object-space vertex quantize)."
+      "tooltip": "스냅을 위한 좌표 공간 (화면 공간 지터 대 오브젝트 공간 정점 양자화)."
     },
     "_UseLookAt": {
       "label": "Enable LookAt 게시판",
@@ -3468,7 +3490,7 @@
     },
     "_ThemeMode": {
       "label": "Modulation 형태",
-      "tooltip": "Modulation 모드 선택 (Direct, AudioLink Reactive, 또는 연속 Hue Shift)."
+      "tooltip": "수정 모드 선택 (Direct, AudioLink 민감하거나 연속 Hue Shift)."
     },
     "_AL_ThemeBand": {
       "label": "AudioLink 밴드",
@@ -3504,7 +3526,7 @@
     },
     "_CustomCubemapMode": {
       "label": "혼합 형태",
-      "tooltip": "모드(Override Probes, Fallback when Probes Dark, 또는 첨가제)."
+      "tooltip": "형태 (확대 조사, 암흑, 또는 첨가물 때 fallback)."
     },
     "_CustomCubemapIntensity": {
       "label": "관련 기사",
@@ -3532,11 +3554,11 @@
     },
     "_AL_ChronoIndex": {
       "label": "Chrono 시간 형태",
-      "tooltip": "비트 동기화 된 시계 발전 방법 : 연속 (Amplitude), 연속 (Slow), Beat Trigger, Beat Trigger + Hold, Beat Pulse (various speeds)."
+      "tooltip": "비트 동기화 된 시계 전진 방법 : 연속 (amplitude), 연속 (slow), 비트 트리거, 비트 트리거 + 파악, 비트 펄스 (various speeds)."
     },
     "_AL_ChronoBand": {
       "label": "Chrono 시간 밴드",
-      "tooltip": "이름 * AudioLink 주파수 대역은 Beat-sync 시계 (Bass, Low Mid, High Mid, Treble)를 구동합니다."
+      "tooltip": "어느 AudioLink 주파수 대역은 비트 동기화 시계 (베이스, 낮은 중간, 높은 중간, treble)를 구동한다."
     },
     "_UseALThemeColor": {
       "label": "세계 테마 색상 사용",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "스탬프 AudioLink 제품정보",
-      "tooltip": "scanline 매개 변수 선택 AudioLink (간격, 밀도, 알파)를 조절합니다."
+      "tooltip": "scanline 매개 변수 선택 AudioLink (간격, 밀도, 알파)를 조절합니다. 알파로, 스플라인 컬러의 알파까지 밴드에 있는 선 퇴색은, 그래서 그 알파가 얼마나 강하게 저속하는지."
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "색상 시프트 Beat-Sync",
-      "tooltip": "색상 이동 애니메이션 속도를 통해 음악에 동기화 AudioLink 동기화."
+      "tooltip": "색상 이동 애니메이션 속도를 통해 음악에 동기화 AudioLink 동기화. 'Enable Beat-Sync Time'을 요구합니다. AudioLink Visualizers 단면도."
     },
     "_AL_ProceduralUsesChrono": {
       "label": "직업 Beat-Sync",
-      "tooltip": "Syncs procedural 짜임새 스크롤 속도 음악을 통해 AudioLink 동기화."
+      "tooltip": "Syncs procedural 짜임새 스크롤 속도 음악을 통해 AudioLink 동기화. 'Enable Beat-Sync Time'을 요구합니다. AudioLink Visualizers 단면도."
     },
     "_AL_GlitterUsesChrono": {
       "label": "Glitter 비트 동기화",
-      "tooltip": "Syncs glitter sparkle twinkle speed 에 음악 via AudioLink 동기화."
+      "tooltip": "AudioLink 크로노텐시티를 통해 반짝임 속도를 음악에 동기화합니다. AudioLink Visualizers 섹션의 'Enable Beat-Sync Time'이 필요합니다."
     },
     "_AL_GridUsesChrono": {
       "label": "그리드 Beat-Sync",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "사용 가능한 LTCGI",
-      "tooltip": "지원되는 VRChat 세계에 있는 실시간 LTCGI 다각형 지역 빛 및 영상 스크린에 반응하십시오."
+      "tooltip": "LTCGI 지역 조명과 LTCGI를 사용하는 세계 비디오 화면을 수신합니다. 프로젝트에서 LTCGI 패키지 (at.pimaker.ltcgi)가 필요합니다. 이 추가는 아무것도 없습니다."
     },
     "_LTCGI_Intensity": {
       "label": "관련 기사",
@@ -3648,11 +3670,11 @@
     },
     "_UseFur": {
       "label": "Enable Shell 모피",
-      "tooltip": "Extrudes 다수 층을 꿴 포탄은 좌초 소음 masking를 가진 vertex 정상을 따라 나가."
+      "tooltip": "Extrudes 다수 층을 꿴 셸은 좌초 소음 masking를 가진 vertex 정상을 따라 나가."
     },
     "_FurLayers": {
-      "label": "포탄 층",
-      "tooltip": "쉘 레이어의 수 압출 (1 ~ 8). 더 높은 층은 더 가득 차있는 모피를 생성하고 그러나 더 많은 GPU 기하학 rasterization를 요합니다."
+      "label": "셸 층",
+      "tooltip": "쉘 레이어의 수 압출 (1 ~ 16). 더 많은 층은 더 매끄럽고, 더 넓은 물가 그러나 층 당 표면을 한 번 그립니다."
     },
     "_FurLength": {
       "label": "제품 정보",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "Fur Strand 소음 지도",
-      "tooltip": "소음 질감 통제 물가 배급 및 조밀도."
+      "tooltip": "빨간 수로가 물가를 배치하는 선택적인 짜임새 (bright = 물가). 내장된 경작용 물가에 빈을 두십시오: 둥근, 끈목, 무작위 길이로."
     },
     "_FurDensity": {
       "label": "물가 밀도",
@@ -3715,8 +3737,8 @@
       "tooltip": "개요 스텐실 ID"
     },
     "_OutlineStencilReadMask": {
-      "label": "개요 Stencil Read Mask",
-      "tooltip": "개요 Stencil Read Mask"
+      "label": "개요 stencil 읽기 마스크",
+      "tooltip": "개요 stencil 읽기 마스크"
     },
     "_OutlineStencilWriteMask": {
       "label": "개요 스텐실 글쓰기 마스크",
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "VRSL 접수 가능",
-      "tooltip": "지원되는 VRChat 세계에 있는 순간 DMX 단계 정착물, 레이저 및 부피 측정 클럽 점화에 반응합니다."
+      "tooltip": "VRSL GI add-on (VR Stage Lighting)을 사용하는 세계 무대 조명을받습니다. 다른 세상에서 아무것도 추가합니다."
     },
     "_VRSLIntensity": {
       "label": "GI 강렬",
-      "tooltip": "GI와 주위 세척 접수 강도."
+      "tooltip": "확산의 힘은 표면에 VRSL 정착물 던지기를 점화합니다."
     },
     "_VRSLDirectIntensity": {
       "label": "연락처",
-      "tooltip": "직접적인 정착물 빛 응접 강렬."
+      "tooltip": "VRSL 정착물의 specular 하이라이트의 힘 (관례적인 응접에 의해 배수하는)."
     },
     "_VRSLSpecular": {
       "label": "Specular 접수",
-      "tooltip": "정착물에서 Specular 하이라이트 반사 리셉션."
+      "tooltip": "VRSL 정착물의 specular 하이라이트 표면 쇼의 얼마."
     },
     "_UseDebugMode": {
       "label": "Debug 보기",
@@ -3950,7 +3972,7 @@
     },
     "Enable Decal 3": {
       "label": "사용 가능한 3",
-      "tooltip": "Tertiary decal/sticker 짜임새를 극복하십시오."
+      "tooltip": "tertiary decal/sticker 짜임새를 극복하십시오."
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Enable Depth Fade (소프트 입자)",
@@ -3982,7 +4004,7 @@
     },
     "Enable Effect Distance Fade (LOD)": {
       "label": "Enable 효력 거리 정면 (LOD)",
-      "tooltip": "Fractals, Grid, Psychedelic(Glitter, Fractals, Grid, Psychedelic), VR 성능 향상."
+      "tooltip": "Fades 무거운 procedural 효력 (빛나는, fractals, 격자, 심령) VR 성과를 개량하기 위하여 세트 거리를 넘어서."
     },
     "Enable Emission": {
       "label": "사용 약관",
@@ -4061,8 +4083,8 @@
       "tooltip": "역동적으로 활동적인 사진기를 직면하는 메시 vertices를 자전하십시오."
     },
     "Enable LTCGI (Area Light GI)": {
-      "label": "Enable LTCGI (아rea Light GI)",
-      "tooltip": "지원되는 VRChat 세계에 있는 실시간 LTCGI 다각형 지역 빛 및 영상 스크린에 반응하십시오."
+      "label": "Enable LTCGI (레아 빛 GI)",
+      "tooltip": "LTCGI 지역 조명과 LTCGI를 사용하는 세계 비디오 화면을 수신합니다. 프로젝트에서 LTCGI 패키지 (at.pimaker.ltcgi)가 필요합니다. 이 추가는 아무것도 없습니다."
     },
     "Enable MatCap 2": {
       "label": "매트캡 2",
@@ -4117,7 +4139,7 @@
       "tooltip": "카메라, 객체 피벗, 또는 사용자 정의 세계 위치로 거리를 기반으로 트리거 시각적 효과 (glow, dissolve, dither, or Tint)."
     },
     "Enable PS1 Retro Vertex Snapping": {
-      "label": "PS1 Retro Vertex 스냅",
+      "label": "Enable PS1 복고풍 vertex 스냅",
       "tooltip": "복고풍 PS1 / affine jitter 미학을 위한 저해상 격자에 vertex 위치를 Quantizes."
     },
     "Enable Pulse": {
@@ -4162,10 +4184,10 @@
     },
     "Enable Shell Fur": {
       "label": "Enable Shell 모피",
-      "tooltip": "Extrudes 다수 층을 꿴 포탄은 좌초 소음 masking를 가진 vertex 정상을 따라 나가."
+      "tooltip": "Extrudes 다수 층을 꿴 셸은 좌초 소음 masking를 가진 vertex 정상을 따라 나가."
     },
     "Enable Skin Diffuse Wrap": {
-      "label": "Enable Skin Diffuse 랩",
+      "label": "Enable 피부 diffuse 포장",
       "tooltip": "유기 곡선 표면에 연화 그림자."
     },
     "Enable Step Specular": {
@@ -4205,7 +4227,7 @@
       "tooltip": "UV 좌표를 경고하는 짜임새를 사용해서, 열 안개 또는 물 잔물결 같이 효력을 창조하십시오."
     },
     "Enable UV Flow (Pathing)": {
-      "label": "UV 유량(Pathing)",
+      "label": "Enable UV Flow (Pathing)",
       "tooltip": "벡터 플로우 맵 경로에 따라 Animates 질감은 2 상 사이클을 사용하여."
     },
     "Enable UV Tile Discard": {
@@ -4225,8 +4247,8 @@
       "tooltip": "텍스처를 구성하여 비디오 플레이어 데이터를 수신합니다."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "VRSL (VRC 스튜디오 조명) 사용",
-      "tooltip": "지원되는 VRChat 세계에 있는 순간 DMX 단계 정착물, 레이저 및 부피 측정 클럽 점화에 반응합니다."
+      "label": "VRSL(VR 스테이지 조명) 사용",
+      "tooltip": "VRSL GI add-on (VR Stage Lighting)을 사용하는 세계 무대 조명을받습니다. 다른 세상에서 아무것도 추가합니다."
     },
     "Enable Wetness": {
       "label": "공급 업체",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "Emission Mask 사용",
-      "tooltip": "표면 방출 빛의 부품을 제어하는 질감을 사용합니다."
+      "tooltip": "방출 지도: 그것의 RGB는 방출 (Emission 색깔 및 다른 방출 근원)를 다룹니다, 어디에 통제하고 어떤 색깔 표면 빛을."
     },
     "Use Grid Mask": {
       "label": "사용 Grid Mask",
@@ -4269,7 +4291,7 @@
       "tooltip": "회색 조각을 사용하여 윤곽 두께를 조절합니다."
     },
     "Use Texture Alpha for Emission": {
-      "label": "Texture Alpha 사용",
+      "label": "텍스처 알파 사용",
       "tooltip": "주요 질감의 알파 채널을 배출 맵으로 사용합니다. 별도의 텍스처 없이 glow 맵을 만드는 강력한 방법."
     },
     "Use Transmission Texture": {

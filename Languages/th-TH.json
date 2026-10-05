@@ -56,6 +56,8 @@
     "World Space (Triplanar)": "พื้นที่โลก (Triplanar)",
     "Local Space (Triplanar)": "พื้นที่เฉพาะ (Triplanar)",
     "Screen Space": "พื้นที่หน้าจอ",
+    "All Lights": "ไฟทั้งหมด",
+    "Ambient Only": "แอมเบียนต์เท่านั้น",
     "Planar (Local XY)": "Planar (Local XY)",
     "Spherical (Local)": "เส้นต่อเนื่อง (แนวนอน)",
     "Cylindrical (Local)": "ไซลินโดรคอล (Lolcal)",
@@ -334,24 +336,28 @@
       "label": "การตัดค่าแอลฟา",
       "tooltip": "ขีดจํากัดของผลกระทบที่ถูกตัด."
     },
+    "_OpaqueCutHoles": {
+      "label": "การ ตัด รู จมูก",
+      "tooltip": "ให้ปลดหน้ากาก, คลิบปี้มาสค์ และ คีมา คีย์ เจาะรูในวัสดุโอปาเก (และเงาและความลึก) ปิดเพื่อเก็บพื้นผิวทั้งหมดและข้ามการทดสอบอัลฟาในใบผ่านโอปาคซึ่งบางมือถือ GPUs (เช่น เควสต์) ชอบ"
+    },
     "_UseUVTileDiscard": {
       "label": "แถบชุดลวดลายStencils",
       "tooltip": "แยกกระเบื้อง UV เฉพาะ มีประโยชน์ในการเสกเสื้อผ้า."
     },
     "_UVTileDiscardRow3": {
-      "label": "เพิ่มรูปภาพใหม่..",
+      "label": "สี่เหลี่ยมแบบ UV แถว 3 (บน)",
       "tooltip": ""
     },
     "_UVTileDiscardRow2": {
-      "label": "สี่เหลี่ยม",
+      "label": "UV ไทล์ แถว 2",
       "tooltip": ""
     },
     "_UVTileDiscardRow1": {
-      "label": "สี่เหลี่ยม",
+      "label": "UV ไทล์ แถว 1",
       "tooltip": ""
     },
     "_UVTileDiscardRow0": {
-      "label": "แนวนอน",
+      "label": "สี่เหลี่ยมแบบ UV แถว 0 (ล่าง)",
       "tooltip": ""
     },
     "_UseBaseColor": {
@@ -799,8 +805,8 @@
       "tooltip": "ราคาแย่."
     },
     "_StdRoughnessMigrated": {
-      "label": "Standard PBR Roughness Migrated",
-      "tooltip": "Standard PBR Roughness Migrated"
+      "label": "ความเหลื่อมล้ํามาตรฐาน PBR",
+      "tooltip": "ความเหลื่อมล้ํามาตรฐาน PBR"
     },
     "_OcclusionMap": {
       "label": "แผนที่ (G)",
@@ -817,6 +823,10 @@
     "_UseSSS": {
       "label": "เปิดการใช้พื้นผิวย่อย",
       "tooltip": "จําลองแสงกระจายผ่านวัตถุบาง เช่นผิวหรือใบ."
+    },
+    "_SSSModel": {
+      "label": "รุ่นของ SSS",
+      "tooltip": "คลาสสิก: ลักษณะที่ถูกที่สุด, การผสมกับสีแทนสีที่ ไม่ได้ขึ้นอยู่กับแสง (มันเรืองแสงเล็กน้อยในความมืด) ลิต: จุดเทียนจะสว่างโดยแสงทุก ๆ ที่มีการตกลงรอบอ่อน ตามสีของแสงแต่ละดวง"
     },
     "_SSS_Scale": {
       "label": "ค่า",
@@ -1120,7 +1130,7 @@
     },
     "_FlapPivot": {
       "label": "แฟลป Pivot",
-      "tooltip": "Axonepoint/pivot ตําแหน่งของจุดยอด skippion."
+      "tooltip": "Axonepoint/pivot ตําแหน่งของจุดยอด skippion"
     },
     "_FlapDirection": {
       "label": "ทิศทาง",
@@ -1643,12 +1653,16 @@
       "tooltip": ""
     },
     "_FractalOffset": {
-      "label": "Constep (X Y Z)",
+      "label": "ออฟเซต (X Y Z)",
       "tooltip": "เลื่อนหน้าต่างมุมมองภายในของกระดูกเชิงกราน - กระทะ X/Y/Z เพื่อสํารวจส่วนอื่นของกระดูกเชิงกราน หน่วย: พื้นที่โลกที่สเกล = 1."
     },
     "_FractalRepeatSize": {
       "label": "ทําซ้ําขนาดรูปหลายเหลี่ยม",
       "tooltip": "ขนาดของกระเบื้องโดเมนแต่ละอัน (โลก-อวกาศที่สเกล = 1) เล็กกว่า = tink หนาแน่นขึ้น แทนที่รหัสเดิม 4.0"
+    },
+    "_FractalDistanceFadeMode": {
+      "label": "ความแหลม:",
+      "tooltip": "สิ่ง ที่ รอย แตก จะ มี มาก กว่า ระยะ ห่าง ที่ หด หาย ไป:"
     },
     "_RefractionNoiseMap": {
       "label": "ทําการลดจุดรบกวนบนแผนที่",
@@ -1705,6 +1719,10 @@
     "_TriplanarBlend": {
       "label": "ความแหลม:",
       "tooltip": "ควบคุมความคมชัดของความกลมกลืน ระหว่างสามพื้นผิว."
+    },
+    "_ProjectedTextureFiltering": {
+      "label": "การกรองพื้นผิวแบบมีโครงร่าง",
+      "tooltip": "พื้นผิวที่ใช้ในการฉายภาพแบบไม่ใช่ยูวี (โลก, ท้องถิ่น, หน้าจอ, แผนผัง, อนุภาค, อนุภาค, โครงสร้าง, ไบโอสเฟียร์, แพลนโตสเฟียร์, ขั้วโลก) ถูกกรอง mippapped จะเรียบในระยะทาง; ความละเอียดเต็มอ่านเนื้อผ้าเต็มขนาด (ใกล้ขึ้น แต่ shimmer ไกลและค่าใช้จ่ายมากขึ้น bandwidth)"
     },
     "_UseTriplanarNormalMap": {
       "label": "เปิดใช้งานแผนที่ปกติของทริปลันดาร์",
@@ -2172,7 +2190,7 @@
     },
     "_FlickerBlockSize": {
       "label": "ขนาดบล็อค",
-      "tooltip": "ขนาดของบล็อกที่มีปัญหา."
+      "tooltip": "ขนาดของบล็อกที่บกพร่อง (พิกเซลในพื้นที่จอ 1/512 เมตรในพื้นที่วัตถุ: 32 คือประมาณ 6 ซม."
     },
     "_FlickerDirection": {
       "label": "ทิศทาง",
@@ -2180,7 +2198,7 @@
     },
     "_FlickerDensity": {
       "label": "ความหนาแน่น",
-      "tooltip": "จํานวนของข้อผิดพลาด สแกนไลน์."
+      "tooltip": "จํานวนของข้อผิดพลาดของสแกนไลน์ (ค่าความสูงของหน้าจอในขอบเขตจอ, ต่อเมตรในช่องว่างของวัตถุ)"
     },
     "_FlickerLineThickness": {
       "label": "ความหนา:",
@@ -2260,7 +2278,7 @@
     },
     "_AudioSpectrumDualLine": {
       "label": "แทร็กเสียงแบบดูอัล (พ.ศ.",
-      "tooltip": "การ ทํา ให้ ยอด เขา ลอย อยู่ เหนือ แท่ง อีคิว หรือ ทํา ให้ ยอด เขา ชั่ว คราว ที่ มี ความ เร็ว สูง ขึ้น เป็น อันดับ รอง เหนือ เส้น โค้ง ที่ ราบ เรียบ."
+      "tooltip": "ยอด เขา ลอย อยู่ เหนือ แท่ง อีคิว หรือ เส้น ยอด เหนือ เส้น โค้ง ที่ เรียบ. ในโหมด Temporal Bruffer พวกเขาถือและจากนั้นลดลงช้า (Peak ถือ/ perfall on the founding วัสดุของ CRT'; มิฉะนั้นพวกเขาจะปฏิบัติตามระดับชีวิตตั้งแต่ AudioLink คงประวัติความต่อเนื่องไว้ พวกเขาไม่เคยนั่งใต้ร่องรอยเรียบ"
     },
     "_AudioSpectrumPeakThickness": {
       "label": "ความหนา:",
@@ -2468,11 +2486,11 @@
     },
     "_AudioWaveformTemporal": {
       "label": "การเรียบเรียงแบบคลื่น",
-      "tooltip": "ความ แข็ง แรง ของ การ ทํา ให้ เรียบ เนียน ใน ช่วง เวลา อัน เหมาะ ถูก นํา มา ใช้ กับ แผ่น ดิสก์ (โหมด การ บิน แบบ พอ ดี)."
+      "tooltip": "Bleft from the Lifeflorm and the CRT-smoth florm (0 = Life, 1 = floaded). ทั้ง สอง ข้าง เรียง กัน อยู่ บน เส้น ทาง เดียว กัน ซึ่ง ก็ คือ เส้น ทาง เดิน เรือ ที่ มี ค่า ต่ํา จึง ทํา ให้ มี สัญญาณ กระตุ้น ที่ ติด แน่น (โหมด การ บิน แบบ บัฟ เฟอร์)."
     },
     "_FRSmoothedAudio": {
       "label": "แผ่นเสียงเรียบ",
-      "tooltip": "พื้นผิวแบบ Telegraphy (fore Rat AudioSmotheingCRT) กําหนดเอง ถือเสียงแบบ smothetic ต้องการใช้โหมด Temporal Buffers."
+      "tooltip": "Custom Render Texture (FireRat Audiosmothing CRT สินทรัพย์) ถือเสียงแบบชั่วคราวที่นิ่มนวล ต้องการใช้โหมด Temporal Buffers"
     },
     "_AudioWaveformIntensity": {
       "label": "ความเข้มสี",
@@ -2811,7 +2829,7 @@
       "tooltip": "พื้นผิวผิวสําหรับปรับความเข้ม/ ความเข้มสี/ การจัดสี (ขาว = Shift)."
     },
     "_NormalMapFlipY": {
-      "label": "พลิกค่า Y (DirectX / OpenGL)",
+      "label": "Flip Y (DirectX / OpenGL)",
       "tooltip": "กลับค่าช่องสีเขียวของแผนที่ปกติสําหรับรูปแบบความเข้ากันได้กับรูปแบบ โดยตรงX/ OpenGL."
     },
     "_DetailBlendMode": {
@@ -2828,7 +2846,7 @@
     },
     "_GlitterSize": {
       "label": "ขนาด",
-      "tooltip": "ขนาดของแต่ละรูปทรงประกายภายในเซลล์เสียง 0.35 =ประมาณ 70% ของเซลล์ ช่วง 0.05-1.5."
+      "tooltip": "ขนาดของแต่ละรูปทรงประกายภายในเซลล์เสียง 0.35 =ประมาณ 70% ของเซลล์ ช่วง 0.05 - 0.5."
     },
     "_GlitterSoftness": {
       "label": "ความนุ่ม:",
@@ -2976,7 +2994,7 @@
     },
     "_MatCap2BlendMode": {
       "label": "โหมดลายเส้น",
-      "tooltip": "โหมด blind สําหรับ MatCap 2 (dad, twatch, town, Lighten, Overlay)."
+      "tooltip": "โหมด blind สําหรับ MatCap 2 (เพิ่ม, คูณ, แทนที่, เบา, ทับตัว)."
     },
     "_MatCap2Intensity": {
       "label": "ความเข้มสี",
@@ -3047,11 +3065,11 @@
       "tooltip": "ขัดขวางการตัดตัวอัลฟา โดยเฉพาะอย่างยิ่งการผ่านการหล่อเงา."
     },
     "_AL_DecalBand": {
-      "label": "แผ่น เสียง",
+      "label": "AudioLink วงที่ 1",
       "tooltip": ""
     },
     "_AL_DecalStrength": {
-      "label": "ความเข้มของเสียง",
+      "label": "AudioLink พละ กําลัง 1 สัมบูรณ์",
       "tooltip": ""
     },
     "_AL_Decal2Band": {
@@ -3059,11 +3077,11 @@
       "tooltip": ""
     },
     "_AL_Decal2Strength": {
-      "label": "ความแรงของเสียง",
+      "label": "AudioLink พละ กําลัง ขั้น สุด ท้าย 2",
       "tooltip": ""
     },
     "_AL_Decal3Band": {
-      "label": "แผ่น เสียง",
+      "label": "AudioLink 3 วง วรรค",
       "tooltip": ""
     },
     "_AL_Decal3Strength": {
@@ -3168,15 +3186,15 @@
     },
     "_DecalClamp": {
       "label": "ขอบเขตการหดตัว",
-      "tooltip": "Clamps decal UV พิกัดดังนั้น Decal ไม่ได้ซ้ําด้านนอก [0,1]."
+      "tooltip": "จำกัดพิกัด UV ของดีคอลเพื่อไม่ให้เกิดการทำซ้ำนอกช่วง [0, 1]."
     },
     "_Decal2Clamp": {
       "label": "ขอบเขตการหดตัว",
-      "tooltip": "Clamps decal UV พิกัดดังนั้น Decal 2 ไม่ได้ซ้ํานอก [0,1]."
+      "tooltip": "จำกัดพิกัด UV ของดีคอลเพื่อไม่ให้ Decal 2 ทำซ้ำนอกช่วง [0, 1]."
     },
     "_Decal3Clamp": {
       "label": "ขอบเขตการหดตัว",
-      "tooltip": "Clamps decal UV พิกัดดังนั้น Decal 3 ไม่ได้ซ้ํานอก [0,1]."
+      "tooltip": "จำกัดพิกัด UV ของดีคอลเพื่อไม่ให้ Decal 3 ทำซ้ำนอกช่วง [0, 1]."
     },
     "_RimMask": {
       "label": "แปรงทาสี",
@@ -3188,15 +3206,19 @@
     },
     "_OutlineLightingMix": {
       "label": "ผสมแสง",
-      "tooltip": "ภาพ ที่ จุด ลง บน โครง สร้าง (0 = ไม่ พิมพ์ ออก, 1 = เต็ม ที่ โดย แสง ฉาก)."
+      "tooltip": "ภาพ ที่ พิมพ์ ลง บน โครง เรื่อง (0 = ไม่ พิมพ์ 1 = เงา เต็ม ๆ โดย แสง ที่ เลือก ไว้ ใน แหล่ง แสง สว่าง)."
+    },
+    "_OutlineLightingSource": {
+      "label": "แหล่งแสง",
+      "tooltip": "แสง ที่ บัง ขอบ เมื่อ มี การ ผสม แสง มาก กว่า 0 แสงหลักทั้งหมด: ไฟหลักและแสงเพิ่มเติม (Billit-in: แสงสว่างหลักและแสงจุดยอด) ไม่มีเงา แอมไบท์เท่านั้น: เพียงเครื่องสํารวจแสงที่โดดเด่นเหมือนก่อนหน้านี้"
     },
     "_OutlineZOffset": {
       "label": "เซต Z- offet (Bas ที่ 4)",
-      "tooltip": "กําหนดอคติของกล้อง Z-depth เพื่อป้องกันเส้นกรอบ จากการแยกเรขาคณิตที่อยู่ติดกัน."
+      "tooltip": "อคติเชิงลึกสําหรับกรอบ: ค่าบวกดึงมันไปยังกล้อง, ลบผลักมันออกไป (ในทุกชานชาลา) ใช้มันเพื่อหยุดการแบ่งเส้น หรือแสดงผ่านเรขาคณิตใกล้เคียง"
     },
     "_UseFaceSDF": {
       "label": "เปิดใช้งานเงาหน้าแบบ SDF",
-      "tooltip": "เซ็นในช่องข้อมูลทางไกลDescription face shadow for aime language."
+      "tooltip": "เซ็นในช่องข้อมูลทางไกลDescription face shadow for aime language"
     },
     "_FaceShadowMap": {
       "label": "แผนที่หน้า (SDF)",
@@ -3468,7 +3490,7 @@
     },
     "_ThemeMode": {
       "label": "โหมดปรับตั้ง",
-      "tooltip": "เลือกโหมดการไล่ระดับสี (Direct, AudioLink reactive, หรือ continential Whue Shift)."
+      "tooltip": "การเลือก AudioLink ตอบสนองหรือปรับความเข้มสีต่อเนื่อง)"
     },
     "_AL_ThemeBand": {
       "label": "แถบปรับเสียง",
@@ -3484,7 +3506,7 @@
     },
     "_ThemeTargetMask": {
       "label": "แปรงทาสี",
-      "tooltip": "น้ําหนักอิทธิพล: R=Base สี, G = Outlines, B=Rim, A= Ecutation."
+      "tooltip": "น้ําหนักอิทธิพล: R=Base สี, G = Outlines, B=Rim, A= Ecutation"
     },
     "_UseCustomCubemap": {
       "label": "เปิดใช้การตั้งลูกบาศก์เอง",
@@ -3504,7 +3526,7 @@
     },
     "_CustomCubemapMode": {
       "label": "โหมดลายเส้น",
-      "tooltip": "โหมด (Overid Probes, Realback เมื่อ Probes Dark, หรือ Aditive)."
+      "tooltip": "โหมด (เครื่องตรวจสอบอัตโนมัติ, ถอยกลับเมื่อเครื่องสํารวจมืด, หรือเติมเชื้อเพลิง)."
     },
     "_CustomCubemapIntensity": {
       "label": "ความเข้มสี",
@@ -3572,19 +3594,19 @@
     },
     "_AL_ScanlineTarget": {
       "label": "เส้นสแกน AudioLink เป้าหมาย",
-      "tooltip": "เลือกพารามิเตอร์ต่าง ๆ AudioLink สัมพัทธ์ (Tickness, Denisity, Alpha)."
+      "tooltip": "เลือกพารามิเตอร์ต่าง ๆ AudioLink สัมพัทธ์ (Tickness, Denisity, Alpha). ด้วยอัลฟา เส้นจะค่อยๆจางไปกับแถบ สแกนไลน์สีของอัลฟา ลดลงจนอัลฟาจํากัด"
     },
     "_AL_ColorShiftUsesChrono": {
       "label": "เครื่องมือเลือกสี",
-      "tooltip": "ปรับเทียบความเร็วภาพเคลื่อนไหวของสีกับดนตรีผ่านทาง AudioLink ความซับซ้อน"
+      "tooltip": "ปรับเทียบความเร็วภาพเคลื่อนไหวของสีกับดนตรีผ่านทาง AudioLink ความซับซ้อน ต้องการ 'เวลาบีที-ซิงค์' ใน AudioLink แผนกภาพ"
     },
     "_AL_ProceduralUsesChrono": {
       "label": "ระบบเสียงแบบจังหวะคงที่",
-      "tooltip": "ปรับเทียบความเร็วการเลื่อนเนื้อผ้าไปยังดนตรีผ่านทาง AudioLink ความซับซ้อน"
+      "tooltip": "ปรับเทียบความเร็วการเลื่อนเนื้อผ้าไปยังดนตรีผ่านทาง AudioLink ความซับซ้อน ต้องการ 'เวลาบีที-ซิงค์' ใน AudioLink แผนกภาพ"
     },
     "_AL_GlitterUsesChrono": {
       "label": "แถบชุดลวดลายStencils",
-      "tooltip": "ปรับเทียบความไวแสงของแสงประกาย กับเสียงดนตรีผ่านทาง AudioLink ความซับซ้อน"
+      "tooltip": "ปรับเทียบความไวแสงของแสงประกาย กับเสียงดนตรีผ่านทาง AudioLink ความซับซ้อน ต้องการ 'เวลาบีที-ซิงค์' ใน AudioLink แผนกภาพ"
     },
     "_AL_GridUsesChrono": {
       "label": "เส้นกริด",
@@ -3628,7 +3650,7 @@
     },
     "_UseLTCGI": {
       "label": "เปิดใช้งาน LTCGI",
-      "tooltip": "Recacts to real-time LTCGI Planguage plight and screens agains in รองรับโลกของ VR Chart."
+      "tooltip": "รับแสงพื้นที่ LTCGI และหน้าจอวิดีโอในโลกที่ใช้ LTCGI ต้องการแพ็กเกจ LTCGI (at.pimaker.ltcgi) ในโปรเจกต์นี้ โดยไม่ต้องเพิ่มอะไรเข้าไป"
     },
     "_LTCGI_Intensity": {
       "label": "ความเข้มสี",
@@ -3652,7 +3674,7 @@
     },
     "_FurLayers": {
       "label": "เลเยอร์",
-      "tooltip": "จํานวนชั้นของเชลล์ที่ขยายออกไป (1 ถึง 8) จํานวนชั้นที่สูงขึ้นทําให้เกิดขนฟู แต่ค่าเรขาคณิตของ GPU แพงขึ้น."
+      "tooltip": "จํานวนชั้นของเชลล์ที่ขยายออกไป (1 ถึง 16). หลายชั้นให้สีเรียบขึ้น เป็นเส้นที่เรียบกว่า แต่ให้วาดพื้นผิว อีกครั้งหนึ่งต่อชั้น"
     },
     "_FurLength": {
       "label": "ความยาว",
@@ -3660,7 +3682,7 @@
     },
     "_FurMaskTex": {
       "label": "แปรงทาสี",
-      "tooltip": "พื้นผิวของสัญญาณรบกวน การแพร่กระจายของสายและความหนาแน่น."
+      "tooltip": "เนื้อ เยื่อ ที่ เลือก ได้ ซึ่ง ช่อง สี แดง ทํา ให้ เส้น ด้าย (เส้น ตรง = เส้น) วาง อยู่. ทิ้งว่างไว้สําหรับสายใยที่ฝังอยู่ในกระดูก: รอบ, เรียว, มีความยาวสุ่ม"
     },
     "_FurDensity": {
       "label": "ความแหลม:",
@@ -3804,7 +3826,7 @@
     },
     "_DetailNormal2ScrollY": {
       "label": "เลเยอร์ 2",
-      "tooltip": "ความ เร็ว ของ ม้วน หนังสือ."
+      "tooltip": "ความเร็วในการเลื่อน Y สำหรับเลเยอร์ดีเทลนอร์มอล 2."
     },
     "_DetailNormal3Map": {
       "label": "รายละเอียดภาพ 3 แผนที่",
@@ -3844,7 +3866,7 @@
     },
     "_DetailNormal4ScrollY": {
       "label": "เลเยอร์ 4 เลื่อนความเร็ว Y",
-      "tooltip": "ความ เร็ว ของ ม้วน หนังสือ."
+      "tooltip": "ความเร็วในการเลื่อน Y สำหรับเลเยอร์ดีเทลนอร์มอล 4."
     },
     "_UseOKLabBlending": {
       "label": "ลูกเล่นการไล่ระดับสี",
@@ -3855,7 +3877,7 @@
       "tooltip": ""
     },
     "_RimGlobalMaskChannel": {
-      "label": "ช่อง Rim Global Name",
+      "label": "ช่องสัญญาณหน้ากาก Rim",
       "tooltip": ""
     },
     "_GlitterGlobalMaskChannel": {
@@ -3868,19 +3890,19 @@
     },
     "_UseVRSL": {
       "label": "เปิดใช้งานการจําลอง VRSL",
-      "tooltip": "Recacts to real-time DMX Space finctures, เลเซอร์, และ ปริมาตรสโมสรไฟในการสนับสนุนโลก VR Chaet."
+      "tooltip": "รับแสงเวทีของโลกที่ใช้ VRSL GI เพิ่มบน (VR เวทีแสง). ในโลกอื่น ๆ นี้เพิ่มอะไร"
     },
     "_VRSLIntensity": {
       "label": "เส้นต่อเนื่อง",
-      "tooltip": "จีไอและเครื่องซักผ้า."
+      "tooltip": "ความแข็งแกร่งของแสงที่กระจายออกของ VRSL การแก้ไขที่ถูกหล่อลงบนพื้นผิว"
     },
     "_VRSLDirectIntensity": {
       "label": "ความหนาแน่นโดยตรง",
-      "tooltip": "ความไวแสงที่ตรง."
+      "tooltip": "ความแข็งแกร่งของ VRSL แก้ไข สเปกตรัมของจุดเด่น (อนิเมชั่น)."
     },
     "_VRSLSpecular": {
       "label": "การ เริ่ม ต้น รอบ นอก",
-      "tooltip": "การตอบรับการสะท้อนแสงแบบสเปกตรัม จากการแก้ไข."
+      "tooltip": "สเปกตรัมของ VRSL เน้นพื้นผิวแสดง"
     },
     "_UseDebugMode": {
       "label": "เปิดใช้งานมุมมองดีบั๊ก",
@@ -4062,7 +4084,7 @@
     },
     "Enable LTCGI (Area Light GI)": {
       "label": "เปิดใช้งาน LTCGI (Maya Light GI)",
-      "tooltip": "Recacts to real-time LTCGI Planguage plight and screens agains in รองรับโลกของ VR Chart."
+      "tooltip": "รับแสงพื้นที่ LTCGI และหน้าจอวิดีโอในโลกที่ใช้ LTCGI ต้องการแพ็กเกจ LTCGI (at.pimaker.ltcgi) ในโปรเจกต์นี้ โดยไม่ต้องเพิ่มอะไรเข้าไป"
     },
     "Enable MatCap 2": {
       "label": "เปิดการใช้งานมัตแคป 2",
@@ -4150,7 +4172,7 @@
     },
     "Enable SDF Face Shadows": {
       "label": "เปิดใช้งานเงาหน้าแบบ SDF",
-      "tooltip": "เซ็นในช่องข้อมูลทางไกลDescription face shadow for aime language."
+      "tooltip": "เซ็นในช่องข้อมูลทางไกลDescription face shadow for aime language"
     },
     "Enable Second Emission": {
       "label": "เปิดใช้งานการทํางานครั้งที่สอง",
@@ -4225,8 +4247,8 @@
       "tooltip": "ปรับแต่งพื้นผิวเพื่อรับข้อมูลเครื่องเล่นวิดีโอ."
     },
     "Enable VRSL (VRC Studio Lighting)": {
-      "label": "เปิดใช้งาน VRSL (VRC Studio Lighting)",
-      "tooltip": "Recacts to real-time DMX Space finctures, เลเซอร์, และ ปริมาตรสโมสรไฟในการสนับสนุนโลก VR Chaet."
+      "label": "เปิดการใช้งาน VRSL (โหมดปรับช่องสี)",
+      "tooltip": "รับแสงเวทีของโลกที่ใช้ VRSL GI เพิ่มบน (VR เวทีแสง). ในโลกอื่น ๆ นี้เพิ่มอะไร"
     },
     "Enable Wetness": {
       "label": "เปิดใช้การเปียก",
@@ -4258,7 +4280,7 @@
     },
     "Use Emission Mask": {
       "label": "ใช้การไล่ระดับสี",
-      "tooltip": "ใช้พื้นผิวเพื่อควบคุม ส่วนหนึ่งของพื้นผิวที่ปล่อยแสงออกมา."
+      "tooltip": "แผนที่ การ เดิน ทาง: รถ จีบี อาร์ ของ มัน ทํา ให้ การ ปล่อย ก๊าซ เพิ่ม ขึ้น (สี ที่ ใช้ ใน การ เดิน ทาง และ แหล่ง อื่น ๆ) ควบคุม บริเวณ ที่ และ สี ที่ ผิว ของ มัน เรือง แสง."
     },
     "Use Grid Mask": {
       "label": "ใช้แถบตาราง",
