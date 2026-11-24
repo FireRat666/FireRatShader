@@ -1,6 +1,6 @@
 # FireRatShader — Feature List
 
-> **Version 1.4.0** · Dual-Pipeline Uber Shader for Unity  
+> **Version 1.5.1** · Dual-Pipeline Uber Shader for Unity  
 > BRP (Built-in) · URP (Universal) · VR · Mobile · Desktop
 
 ---
@@ -27,7 +27,7 @@
 | **Two-Pass Transparency** | `FireRat/FireRatShader_TwoPass` | `FireRat/FireRatShader_URP_TwoPass` | Complex alpha meshes (backface depth prepass + frontface) |
 | **Shell Fur Extrusion** | `FireRat/FireRatShader_Fur` | `FireRat/FireRatShader_URP_Fur` | Furry avatars, velvet fabrics, plush toys (1–16 layers) |
 
-All 6 shader variants expose **identical features, properties, and inspector layout** (899 properties) and are maintained in 100% lockstep parity.
+All 6 shader variants expose **identical features, properties, and inspector layout** (1024 properties) and are maintained in 100% lockstep parity.
 
 ---
 
@@ -57,7 +57,7 @@ All 6 shader variants expose **identical features, properties, and inspector lay
 - **Metallic / Smoothness Map**: Standard PBR workflow
 - **Roughness / Occlusion Map**: Alternative PBR workflow
 - **Detail Texture**: Overlay detail with mask and blend modes
-- **Flipbook / Sprite Sheet Animation**: Configurable rows, columns, speed
+- **Flipbook / Sprite Sheet Animation**: Configurable rows, columns, frame count, speed and start frame; Loop, Ping-Pong or Random playback
 - **UV Scrolling & Rotation**: Per-axis speed, ping-pong mode
 - **Parallax Occlusion Mapping (POM)**: Adjustable step count with depth map and linear search interpolation
 - **Vertex Animation Textures (VAT)**: Baked animation playback from texture data
@@ -66,6 +66,22 @@ All 6 shader variants expose **identical features, properties, and inspector lay
 - **Video Player Mode**: AVPro and Unity Video Player support with automatic gamma correction and Y-flip
 - **Texture Mipmap & Quality Tools**: 1-click inspector drawer to batch configure Mipmap Generation (Enabled/Disabled), Mipmap Filter algorithms (Box: smooth vs Kaiser: sharpened), and Anisotropic Filtering (0 to 16) across all assigned textures
 - **Mipmapped Projections**: UV and projected textures (triplanar, planar, screen, spherical, cylindrical, biplanar, panosphere, polar) are mip-filtered with seam-safe gradients, preventing shimmering at a distance; **Projected Texture Filtering** can switch projections to Full Resolution
+
+---
+
+## Fire-V-Player Video
+
+Everything the free Fire-V-Player video kit (Video Wall, Video Screen and Video Reflection shaders) does, inside FireRatShader, plus (in the full version) 16 video effects and an AudioLink pulse. Off by default; when off it compiles to nothing.
+
+- **Video Source**: the global `_FVPVideoTex` that the Fire-V-Player Video Walls graph fills every frame, or the material's own **Video Texture** (for example a Unity Video Player render texture). Sampled at LOD 0 (the video has no mips), one texture read per pixel. Video Player Mode's AVPro Y-flip and gamma correction apply to it
+- **Follow the Fire-V-Player Panel**: use the in-world panel's settings (`_FVPVideoStyle`, `_FVPSize`, `_FVPRotate`, `_FVPDrift`, `_FVPMirror`, `_FVPBrightness`, `_FVPFloors`, `_FVPVignette`, `_FVPCentre` / `_FVPRight` / `_FVPUp` / `_FVPForward`, `_FVPScreenFade`, `_FVPReflectionLevel`, the Picture tab's `_FVPContrast` / `_FVPSaturation` / `_FVPSharpness` / `_FVPGamma` / `_FVPHue` / `_FVPWarmth`, the 3D video `_FVPStereo` / `_FVPStereoSwap` / `_FVPStereoWalls`, the Style tab's `_FVPWedges` / `_FVPWarp` / `_FVPGalleryGap` / `_FVPBorder` / `_FVPBorderColour` / `_FVPBorderHue`, the Screens tab's `_FVPProjection` / `_FVPDomeFit` and colour key `_FVPKey` / `_FVPKeyHue` / `_FVPKeyThreshold` / `_FVPKeySoftness`, and for walls the Video Projector and Reflected Screen), or the material's own values, so a material can sit in a kit-controlled space or stand alone
+- **Walls mapping**: the kit's twelve world-space projections with the same maths, needing no UVs: **Faces** (projection axis from the geometric normal, facing the viewer), **Curved** (mesh normal), **Wrap**, **Sphere** (360, rows ≈ copies × 0.889), **Dome** (planetarium fisheye), **Projector** (perspective from a Centre basis, distance falloff, facing dimming), **Gallery** (gap), **Kaleidoscope** (mirrored wedges, twisted by Warp), **Tunnel** (rings of copies round the Centre's forward axis, rushing along it with Drift), **Swirl** (copies twisted round their middles), **Ripple** (copies rippled by waves and rings round the Centre) and **Prism** (a honeycomb of kaleidoscopes). Picture width, rotation, drift, mirror tiles, floor and ceiling brightness, picture offset, frame width and darkness, base colour, wrap radius, wedges, **warp** and projector falloff, and a **border** round every picture (width; Black, White, Gold, pulsing Neon, Rainbow or a Custom hue; in the Gallery it sits in the gap)
+- **Screen mapping**: the mesh UVs, with repeat (X, Y), mirrored repeats, flip left and right, **Projection** (Screen UVs, 360 and 180 equirectangular, Dome Fisheye with tilt, picture angle and Fill / Fit / Stretch, or Panorama, from a Projection Centre in object space with heading and pitch), soft edge, a **colour key** (Follow the Panel, Off, a Key Colour or the Video Corner, with threshold and softness, and the key colour taken out of half-shown edges), and the panel's Screen Opacity. Following the panel, its Projection and Fisheye fit replace the material's unless **Keep This Projection** is on, and a projection or 3D pinned for one screen on the panel's Screens tab (`_FVPScreenProjection`, `_FVPScreenStereo`, set on that screen's material) wins over both. Render Mode gives the kit's looks: Opaque (solid), Premultiplied (see-through), Additive (glow)
+- **Floor Reflection mapping**: the kit's floor reflection (fade with distance, side fade, reach, 4-tap blur widening with distance, ripple), for the Additive render mode; skips its samples where it has faded out
+- **3D**: Off, Side by Side or Over Under, with Swap Eyes, on every mapping (single-pass instanced and multiview); following the panel, its 3D video setting, on walls and floor reflections only with its **3D on walls** on (otherwise both eyes see the left eye's half, as on the kit's walls)
+- **Walls following the panel** throw the Projector style from the panel's Video Projector, and show the panel's Projector light and screen reflection, as the kit's walls do
+- **Colour controls**: brightness, contrast, saturation, gamma, hue, warmth, sharpness (an unsharp mask, four more samples while above 0), opacity, picture aspect, **Glow** (adds the video as emission so lit materials still show it), and (full version) an **AudioLink** band that pulses the brightness
+- **16 video effects** (full version), each its own keyword with its own strength, so an unused effect costs nothing: CRT / scanlines (phosphor mask and tube curvature), pixelate, posterize, rainbow hue cycle (with spread), colour tint, thermal false colour, halftone dots, wave / ripple, glitch, vignette, chromatic split, edge glow, mirror / kaleido overlay (mirror X, mirror Y, quad, wedges), mono / sepia, invert, film grain. Effects depend only on the picture position and time, never the eye, so both eyes always match (glitch and grain are VR-safe). Chromatic split and edge glow each add two texture samples; the rest add none
 
 ---
 
@@ -90,7 +106,7 @@ All 6 shader variants expose **identical features, properties, and inspector lay
 - **VRSL (VR Stage Lighting) GI**: Receives the point and spot GI lights that VRSL worlds publish for their stage fixtures and moving heads, with diffuse light and GGX highlights (GI Intensity, Direct Intensity, Specular Reception). Outside VRSL worlds it adds nothing
 - **OKLab Color Blending**: Perceptually uniform OKLab color space interpolation for color tints, theme colors, and mask blends to eliminate muddy desaturation
 - **Global Mask Routing Matrix**: Route individual RGBA Color Mask channels (None, R, G, B, A) to selectively scale MatCap, Rim, Glitter, and Dissolve modules, with consistent dissolve clipping evaluated across ShadowCaster, DepthNormals, DepthOnly, MotionVectors, and Outline passes
-- **Shader Diagnostic & Debug View HUD**: 11 in-viewport buffer isolation modes (BaseColor, Normals, World Normals, Smoothness, Metallic, Direct Shading, Roughness/GI, Emission, AudioLink, Texel Density, and Shader Complexity) plus inspector Stats HUD
+- **Shader Diagnostic & Debug View HUD**: 11 in-viewport buffer isolation modes (BaseColor, Normals, World Normals, Smoothness, Metallic, Direct Shading, Roughness, Emission, AudioLink, Texel Density, and Shader Complexity) plus inspector Stats HUD
 - **URP Light Layers Support**: Fragment-level filtering for main and additional lights in URP 14+ / URP 17 / Unity 6, allowing lights to selectively illuminate mesh layers. BRP inspector displays an informative fallback notice.
 - **OpenLit Harmony Mode**: CC0 OpenLit standard half-Lambert diffuse calculation for consistent lighting across avatar crowds in photo worlds
 - **SDF Face Shadows**: Light-following anime face shadow mapping with softness, offset, and invert controls
@@ -115,10 +131,11 @@ All 6 shader variants expose **identical features, properties, and inspector lay
 
 | Style | Description |
 |---|---|
+| **Crystal** | Refractive crystal surface |
 | **MatCap** | Material capture sphere mapping with dual layers |
-| **Skybox Reflection** | Environment reflection with adjustable blur |
-| **Galaxy** | Procedural animated galaxy/nebula effect |
-| **Triplanar** | World-space projected textures with per-axis normal maps |
+| **Skybox Reflection** | Reflects a cubemap of your choice, with optional rotation and blur |
+| **Galaxy** | A galaxy or nebula texture seen through the surface, with parallax depth and rotation |
+| **Triplanar** | World-space projected texture and normal map, blended across the three axes |
 | **Iridescence** | Thin-film interference color shifting |
 | **Glitter / Sparkle** | Procedural glitter particles with organic Random sparkles and geometric shapes (Circle, Square, Star), per-sparkle independent color randomization, size and softness controls, directional 2D scroll vector steering, decoupled twinkle vs. scroll speeds, and 6 color modes (Solid, Two-Color Ramp, Rainbow, Gradient Texture, AudioLink Theme, AudioLink Chord) |
 | **Psychedelic** | Animated color cycling procedural effect |
@@ -269,14 +286,14 @@ Deep integration with VRChat's AudioLink system across almost all visual feature
 | Level | Target | Behavior |
 |---|---|---|
 | **High** | PC VR, Desktop | All features enabled |
-| **Medium** | Quest, Mobile | Disables SSS, Anisotropy, Eye Refraction |
-| **Low** | Low-end Mobile | Disables Distortion, Parallax + all Medium restrictions |
+| **Medium** | Quest, Mobile | Disables SSS, Anisotropy, Parallax, Clear Coat, Environment Reflections, High Quality Ambient (SH) and VRC Light Volumes; fewer fractal raymarching steps |
+| **Low** | Low-end Mobile | All Medium restrictions, plus Basic or Unlit lighting only, no Crystal or Glitter styles, Intersection, Ripple, Distortion, LTCGI or VRSL; locking also removes the Built-in point and spot light pass (ForwardAdd) and, unless Keep Depth Passes When Locked is on, the depth passes |
 
 ### Zero-Overhead Architecture
 
-- **Zero Cost for Disabled Features**: Every feature is disabled by default. When off, it incurs zero GPU time, zero dummy math, and zero texture lookups.
+- **Zero Cost for Disabled Features**: Every optional effect starts switched off and is compiled out entirely while it is off, so it adds no GPU instructions or texture lookups. New materials use Basic lighting with ambient light. The global colour adjustments (Hue, Saturation, Value, Brightness, Contrast, Gamma, Desaturation) have no on/off toggle; at their neutral values they skip their maths with a single check. In URP a disabled outline also skips its draw call; in Built-in its pass is removed when the material is locked.
 - **Disabled Pass Culling**: Multi-pass effects that are switched off (e.g., Outline, fur shells) are culled before rasterization, so they never consume GPU time.
-- **Keyword-Driven Compilation**: Only the shader code for enabled features is compiled into the final GPU program — disabled features are never present.
+- **Keyword-Driven Compilation**: Features switch on through shader keywords, so a material compiles only the code its enabled features need, and locking bakes that set in as a single variant.
 - **Mobile Interpolator Budgeting**: The shader is engineered to stay within mobile GPU limits, keeping it lightweight on Meta Quest and low-end hardware.
 - **Decal Layer Boundary Optimization**: Eliminates redundant texture sampling and processing outside active decal boundaries, maximizing efficiency on mobile and standalone VR.
 - **Driver-Safe Area Lighting**: Enhanced LTCGI area lighting loop safety for robust performance across mobile and standalone GPU drivers.
@@ -308,14 +325,14 @@ The project-wide **Shader Model** setting (4.5 for PC / Quest / Metal, 3.5 to ad
 - **Material Preset System**: One-click JSON preset saving and loading — export the full material state (floats, colors, vectors, textures with tiling and offset) to JSON and re-import it onto other materials
 - **Scene & Hierarchy Material Locking**: Quickly batch lock or unlock all FireRat materials across active scenes or selected GameObject hierarchies in the Multi-Material Batch Editor
 - **Texture Mipmap & Quality Tools**: 1-click batch tool directly in the material inspector to configure Mipmap Generation (Enabled/Disabled), Mipmap Filter algorithms (Box: smooth averaging vs Kaiser: edge-sharpened downscaling), and Anisotropic Filtering levels (0 to 16) across all assigned textures via Unity's TextureImporter
-- **VRChat Avatar Setup Wizard**: Automated tool (`Tools > FireRat Shader > Avatar Setup`) to generate VRChat Expressions Menus, radial puppets, toggles, submenus, FX Animator Controller layers, and parameter assets for controlling shader features in-game with built-in 256-bit parameter budget tracking
+- **VRChat Avatar Setup Wizard**: Automated tool (`Tools > FireRat Shader > Avatar Setup`) to generate VRChat Expressions Menus, radial puppets, toggles, submenus, FX Animator Controller layers, and parameter assets for controlling shader features in-game with built-in 256-bit parameter budget tracking. Toggled features stay compiled into the avatar's materials, so every toggle works whether or not the feature is enabled in the editor
 - **Safe Optional VRChat SDK Integration**: Built with a dedicated editor assembly and a zero-error fallback window ensuring clean compilation in standard non-VRChat Unity projects
 - **Multi-Material Batch Editor**: Scan avatar hierarchies, tick the materials to change, batch-edit common properties or any property, copy inspector sections from a source material, switch pipeline variants, and batch lock/optimize materials with automatic keyword re-syncing (`Tools > FireRat Shader > Multi-Material Batch Editor`)
-- **Sprite Sheet & Flipbook Importer (with Animated GIF Converter)**: Automatically configure flipbook grid layouts, pack loose image frames into power-of-two atlases, and decode multi-frame Animated GIFs with 1-click atlas generation (`Tools > FireRat Shader > Sprite Sheet & Flipbook Importer`)
+- **Sprite Sheet & Flipbook Importer (with Animated GIF Converter)**: Apply sprite sheets to a material, pack loose image frames into an atlas, and decode Animated GIFs (with transparency, frame disposal and interlacing) into an atlas with 1-click material setup (`Tools > FireRat Shader > Sprite Sheet & Flipbook Importer`)
 - **VRChat Quest Fallback Baker**: Render each avatar material in UV space with the FireRat shader and bake it (plus HDR emission) into mobile albedo maps and generate Quest-compatible avatar materials with automatic keyword synchronization (`Tools > FireRat Shader > VRChat Quest Fallback Baker`)
 - **Re-sync All Material Keywords**: Project-wide utility to clean up stale keywords and ensure 100% synchronization between material properties and shader variants
 - **Automated Keyword Synchronization**: The Material Converter, Multi-Material Batch Editor, and VRChat Quest Fallback Baker re-sync shader keywords automatically, so converted, batch-edited, and baked materials render correctly immediately
-- **Texture Channel Packer & Baker**: In-editor tool to bake HSV shifts, RGBA color masks, and decals into unified albedo textures, plus 4-channel linear packing
+- **Texture Channel Packer & Baker**: In-editor tool to bake the base color, Hue / Saturation / Value adjustments and RGBA Color Mask tints into one albedo texture, plus 4-channel linear packing
 - **Smoothed Normal Baker**: Averages vertex normals across split UV seams to eliminate anime outline gaps
 - **Material Migration Converter**: 1-click automated converter from Poiyomi, lilToon, Standard, and UTS shaders to FireRatShader, with automatic keyword synchronization
 - **Inspector Localization**: Community-driven UI translation packs in 14 languages with real-time hot-reloading and English fallback (`Languages/`)
@@ -328,13 +345,13 @@ The project-wide **Shader Model** setting (4.5 for PC / Quest / Metal, 3.5 to ad
 
 | Spec | Value |
 |---|---|
-| Total Properties | 899 |
-| Shader Keywords | 170+ `shader_feature_local` |
+| Total Properties | 1024 |
+| Shader Keywords | 180+ `shader_feature_local` |
 | Render Passes (BRP) | ForwardBase (Two-Pass: back and front), ForwardAdd, Outline, ShadowCaster, DepthNormals, MotionVectors, Meta; Fur draws its shells from a geometry stage in ForwardBase and ForwardAdd |
 | Render Passes (URP) | UniversalForward (Two-Pass: back and front), Outline, ShadowCaster, DepthOnly, DepthNormals, MotionVectors, Meta; Fur draws its shells from a geometry stage in UniversalForward |
 | Supported Graphics APIs | DirectX 11/12, OpenGL ES 3.0+, Vulkan, Metal |
 | Unity Version | Unity 2022.3 LTS (VRChat official), 2023.x, Unity 6 (6000.x) |
-| Dependencies | None (fully self-contained, no runtime scripts) |
+| Dependencies | None (fully self-contained; materials need no scripts. The one runtime script, the optional AudioLink Editor Companion, lets you preview AudioLink effects without the AudioLink package and removes itself from player builds other than WebGL) |
 
 ---
 

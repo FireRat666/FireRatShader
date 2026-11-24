@@ -2069,7 +2069,7 @@
     },
     "_UseDepthFade": {
       "label": "Enable Depth Fade (Soft Particles)",
-      "tooltip": "Softens polygon intersections against scene geometry for transparent and additive surfaces."
+      "tooltip": "Softens polygon intersections against scene geometry. Works in the Transparent, Additive, Multiply and Premultiplied render modes; it has no effect in Opaque or Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Fade Distance",
@@ -3963,7 +3963,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Enable Depth Fade (Soft Particles)",
-      "tooltip": "Softens polygon intersections against scene geometry for transparent and additive surfaces."
+      "tooltip": "Softens polygon intersections against scene geometry. Works in the Transparent, Additive, Multiply and Premultiplied render modes; it has no effect in Opaque or Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Enable Detail Normal Distance Fade",

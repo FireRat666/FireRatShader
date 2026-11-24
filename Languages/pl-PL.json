@@ -9,7 +9,7 @@
     "matchingProperties": "Pasujące właściwości",
     "clearSearch": "Wyczyść wyszukiwanie",
     "noPropertiesFound": "Nie znaleziono pasujących właściwości",
-    "lockMaterial": "Zablokowany i zoptymalizowany materiał (kliknij przycisk Odblokuj)",
+    "lockMaterial": "🔒 Materiał zablokowany i zoptymalizowany (Kliknij, aby odblokować)",
     "unlockMaterial": "Odblokuj materiał",
     "lockAndOptimize": "Zablokuj i zoptymalizuj",
     "savePreset": "Zapisz preset...",
@@ -20,8 +20,8 @@
     "reset": "Resetuj",
     "language": "Język",
     "cycle": "Cykl",
-    "performanceTip": "Performance Tip: Ten materiał jest odblokowany. Dla najlepszej wydajności w czasie pracy (szczególnie na Quest / VR), użyj 'Lock & Optimize' powyżej. To paski nieużywane cieniowanie przechodzi, martwych oddziałów kodu, i piecze słowa kluczowe dla zero-napowietrznych renderowania.",
-    "lockedWarning": "Materiał jest zamknięty (Read- Only). Odblokuj za pomocą paska narzędzi w celu modyfikacji właściwości.",
+    "performanceTip": "⚡ Wskazówka dotycząca wydajności: Ten materiał jest odblokowany. Aby uzyskać najlepszą wydajność w czasie działania (zwłaszcza na Quest/VR), użyj powyższej opcji „Zablokuj i zoptymalizuj”. Spowoduje to usunięcie nieużywanych przebiegów shadera, martwych gałęzi kodu i wypieczenie słów kluczowych w celu renderowania bez narzutu.",
+    "lockedWarning": "Materiał jest ZABLOKOWANY (tylko do odczytu). Odblokuj za pomocą paska narzędzi, aby modyfikować właściwości.",
     "Global UV Controls": "Globalna kontrola UV",
     "UV Tile Grid (4×4)": "Sieć płytek UV (4 × 4)",
     "Uncheck tiles to discard those UV regions.": "Odczep płytki, aby usunąć te obszary UV.",
@@ -1416,6 +1416,10 @@
       "label": "Klatka początkowa",
       "tooltip": "Rama startowa animacji, pozwalająca na przesunięcie."
     },
+    "_FlipbookFrameCount": {
+      "label": "Licznik ramki",
+      "tooltip": "Ile komórek posiada ramki, dla arkusza, którego ostatni wiersz nie jest pełny. 0 odtwarza każdą komórkę (kolumny x wiersze)."
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "Użyj tekstury szczegółów",
       "tooltip": "Pokrywa wtórną fakturę, często dla drobnego szczegółu lub grunge."
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "Prędkość obrotowa",
       "tooltip": "Obraca skybox wokół osi Y."
+    },
+    "_DissolveActive": {
+      "label": "Rozwiń przełącznik czasu działania",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_DistortionActive": {
+      "label": "Przełącznik czasu uruchomienia zniekształceń Vertex",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_EyeRefractionActive": {
+      "label": "Eye iris parallax runtime",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_FlipbookActive": {
+      "label": "Przełącznik czasu startowego Flipbook",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_HairSpecActive": {
+      "label": "Spektakularny przełącznik czasu pracy włosów",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_PingPongScrollActive": {
+      "label": "Przełącznik czasu startowego Ping- Pong",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_SkinWrapActive": {
+      "label": "Przełącznik czasu działania",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_UVDistortActive": {
+      "label": "Przełącznik czasu trwania zakłóceń UV",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_VertexCollapseActive": {
+      "label": "Vertex Zwiń Przełącznik czasu startowego",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_WetnessActive": {
+      "label": "Przełącznik czasu pracy na mokro",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_SurfaceStyleActive": {
+      "label": "Style powierzchni Przełącznik czasu działania",
+      "tooltip": "Ustawienie przez animacje Avatara Setup: wyłącza funkcję podczas biegu, podczas gdy jest ona skompilowana."
+    },
+    "_SkyboxBlur": {
+      "label": "Smuga",
+      "tooltip": "Rozciera cubamap próbkując jego mniejsze poziomy mip. Potrzebny jest kubap z mapami (domyślny import)."
     },
     "_TriplanarTex": {
       "label": "Tekstura trójplanarna",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "Włącz zanikanie głębokości (miękkie cząstki)",
-      "tooltip": "Zmiękcza wielogonowe skrzyżowania względem geometrii sceny dla przezroczystych i addytywnych powierzchni."
+      "tooltip": "Zmiękcza przecięcia wielokątów z geometrią sceny. Działa w trybach renderowania Transparent, Additive, Multiply i Premultiplied; nie ma wpływu w Opaque lub Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Zanikająca odległość",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Włącz zanikanie głębokości (miękkie cząstki)",
-      "tooltip": "Zmiękcza wielogonowe skrzyżowania względem geometrii sceny dla przezroczystych i addytywnych powierzchni."
+      "tooltip": "Zmiękcza przecięcia wielokątów z geometrią sceny. Działa w trybach renderowania Transparent, Additive, Multiply i Premultiplied; nie ma wpływu w Opaque lub Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Włącz detal Normal Distance Fade",

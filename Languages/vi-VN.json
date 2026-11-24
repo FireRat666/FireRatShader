@@ -9,7 +9,7 @@
     "matchingProperties": "Thuộc tính phù hợp",
     "clearSearch": "Xóa tìm kiếm",
     "noPropertiesFound": "Không tìm thấy thuộc tính phù hợp",
-    "lockMaterial": "teppi82@ gmail. com",
+    "lockMaterial": "🔒 Vật liệu đã khóa & tối ưu hóa (Nhấp để mở khóa)",
     "unlockMaterial": "Mở khóa vật liệu",
     "lockAndOptimize": "Khóa và tối ưu hóa",
     "savePreset": "Lưu cài đặt trước...",
@@ -20,8 +20,8 @@
     "reset": "Đặt lại",
     "language": "Ngôn ngữ",
     "cycle": "Chu kỳ",
-    "performanceTip": "Mẹo trình diễn  BAR : tài liệu này đã được mở khóa. Cho hiệu suất chạy tốt nhất (đặc biệt là trên search/VR), sử dụng 'Lock & Optimize' bên trên. Đây là những dải giấy thông hành không dùng, các nhánh mã đã chết, và các từ khoá nướng cho việc vẽ không đầu.",
-    "lockedWarning": "Vật liệu bị khóa (chỉ đọc). Mở khóa bằng thanh công cụ để sửa đổi tính chất.",
+    "performanceTip": "⚡ Mẹo hiệu suất: Vật liệu này chưa được khóa. Để đạt hiệu suất thời gian chạy tốt nhất (đặc biệt là trên Quest/VR), hãy sử dụng \"Khóa & Tối ưu hóa\" ở trên. Thao tác này sẽ loại bỏ các shader pass không dùng, các nhánh mã chết và nướng từ khóa để kết xuất không tốn tài nguyên.",
+    "lockedWarning": "Vật liệu đang bị KHÓA (Chỉ đọc). Mở khóa qua thanh công cụ để chỉnh sửa thuộc tính.",
     "Global UV Controls": "Name",
     "UV Tile Grid (4×4)": "Lưới lát UV (4×4)",
     "Uncheck tiles to discard those UV regions.": "Bỏ chọn mục để bỏ đi những vùng UV đó.",
@@ -1416,6 +1416,10 @@
       "label": "Khung hình bắt đầu",
       "tooltip": "Khung bắt đầu của hoạt hình, cho phép một bù đắp."
     },
+    "_FlipbookFrameCount": {
+      "label": "Số đếm khung",
+      "tooltip": "Bao nhiêu tế bào giữ khung hình, cho một tờ giấy không đầy đủ. 0 chơi mọi tế bào (Columns x Rows)."
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "Dùng họa tiết chi tiết",
       "tooltip": "Làm quá chi tiết, thường là để thay đổi."
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "Tốc độ Quay",
       "tooltip": "Xoay bầu trời quanh trục Y."
+    },
+    "_DissolveActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_DistortionActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_EyeRefractionActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_FlipbookActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_HairSpecActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_PingPongScrollActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_SkinWrapActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_UVDistortActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_VertexCollapseActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_WetnessActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_SurfaceStyleActive": {
+      "label": "Name",
+      "tooltip": "Đặt bởi Avatar thiết lập hoạt hình: chuyển đổi tính năng vào lúc chạy trong khi nó được biên dịch."
+    },
+    "_SkyboxBlur": {
+      "label": "Xanh",
+      "tooltip": "Làm mờ bản đồ khối lập phương bằng cách lấy mẫu các mực mip nhỏ hơn. Cần một sơ đồ khối với sơ đồ mip (mặc định nhập)."
     },
     "_TriplanarTex": {
       "label": "Hình ba chiều",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "Kích hoạt Độ sâu mờ dần (hạt soft)",
-      "tooltip": "Làm mềm các giao nhau đa giác so với hình học hình ảnh cho bề mặt trong suốt và bổ sung."
+      "tooltip": "Làm mềm các giao điểm đa giác với hình học cảnh. Hoạt động ở các chế độ hiển thị Transparent, Additive, Multiply và Premultiplied; không có tác dụng trong Opaque hoặc Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Khoảng cách mờ dần",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Kích hoạt Độ sâu mờ dần (hạt soft)",
-      "tooltip": "Làm mềm các giao nhau đa giác so với hình học hình ảnh cho bề mặt trong suốt và bổ sung."
+      "tooltip": "Làm mềm các giao điểm đa giác với hình học cảnh. Hoạt động ở các chế độ hiển thị Transparent, Additive, Multiply và Premultiplied; không có tác dụng trong Opaque hoặc Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Kích hoạt Chi tiết",

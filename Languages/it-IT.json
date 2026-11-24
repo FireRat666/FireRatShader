@@ -9,7 +9,7 @@
     "matchingProperties": "Proprietà corrispondenti",
     "clearSearch": "Cancella ricerca",
     "noPropertiesFound": "Nessuna proprietà corrispondente trovata",
-    "lockMaterial": "Materiale bloccato e ottimizzato (Clicca per sbloccare)",
+    "lockMaterial": "🔒 Materiale bloccato e ottimizzato (Clicca per sbloccare)",
     "unlockMaterial": "Sblocca materiale",
     "lockAndOptimize": "Blocca e ottimizza",
     "savePreset": "Salva predefinito...",
@@ -20,8 +20,8 @@
     "reset": "Reimposta",
     "language": "Lingua",
     "cycle": "Ciclo",
-    "performanceTip": "⚡ Performance Tip: Questo materiale è sbloccato. Per le migliori prestazioni di runtime (specialmente su Quest/VR), utilizzare 'Lock & Optimize' sopra. Questo strips passa ombreggiatore inutilizzato, rami di codice morto, e cuocere parole chiave per il rendering zero-overhead.",
-    "lockedWarning": "Il materiale è bloccato (solo lettura). Sblocca tramite la barra degli strumenti per modificare le proprietà.",
+    "performanceTip": "⚡ Suggerimento sulle prestazioni: Questo materiale è sbloccato. Per le migliori prestazioni di runtime (specialmente su Quest/VR), utilizzare \"Blocca e Ottimizza\" sopra. Questo rimuove i pass shader inutilizzati, i rami di codice morti e incorpora le parole chiave per un rendering senza costi aggiuntivi.",
+    "lockedWarning": "Il materiale è BLOCCATO (sola lettura). Sblocca tramite la barra degli strumenti per modificare le proprietà.",
     "Global UV Controls": "Controlli UV globali",
     "UV Tile Grid (4×4)": "Griglia per piastrelle UV (4×4)",
     "Uncheck tiles to discard those UV regions.": "Deselezionare le piastrelle per scartare quelle regioni UV.",
@@ -810,7 +810,7 @@
     },
     "_OcclusionMap": {
       "label": "Mappa (G)",
-      "tooltip": "Occlusion Map (G) per cuocere ombre in fessure."
+      "tooltip": "Occlusion Map (G) per occlusione ambientale nelle fessure."
     },
     "_OcclusionStrength": {
       "label": "Forza di inclusione",
@@ -1416,6 +1416,10 @@
       "label": "Fotogramma iniziale",
       "tooltip": "Il telaio di partenza dell'animazione, permettendo un offset."
     },
+    "_FlipbookFrameCount": {
+      "label": "Contenitore di telaio",
+      "tooltip": "Quante celle tengono cornici, per un foglio la cui ultima riga non è piena. 0 gioca ogni cella (colonna x righe)."
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "Utilizzo della texture",
       "tooltip": "Sovrappone una texture secondaria, spesso per dettagli fini o grunge."
@@ -1482,11 +1486,11 @@
     },
     "_USE_VAT_ON": {
       "label": "Attiva la texture dell'animazione Vertex",
-      "tooltip": "Si applica l'animazione di vertex al forno da una texture IVA. Utilizzato per gli effetti di panno pre-battuto, fluido o distruzione."
+      "tooltip": "Si applica l'animazione di vertex al forno da una texture VAT. Utilizzato per gli effetti di panno pre-battuto, fluido o distruzione."
     },
     "_VATPositionTex": {
-      "label": "Posizione IVA",
-      "tooltip": "La posizione IVA ha compensato la texture. Ogni riga è una cornice."
+      "label": "Posizione VAT",
+      "tooltip": "La posizione VAT ha compensato la texture. Ogni riga è una cornice."
     },
     "_VATFrameCount": {
       "label": "Contenitore di telaio",
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "Velocità di rotazione",
       "tooltip": "Ruota lo skybox intorno all'asse Y."
+    },
+    "_DissolveActive": {
+      "label": "Dissolvere l'interruttore di runtime",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_DistortionActive": {
+      "label": "Vertex Distorsione Interruttore di runtime",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_EyeRefractionActive": {
+      "label": "Interruttore di runtime dell'occhio Iris",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_FlipbookActive": {
+      "label": "Interruttore di runtime di Flipbook",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_HairSpecActive": {
+      "label": "Interruttore di Runtime Speculare per capelli",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_PingPongScrollActive": {
+      "label": "Ping-Pong scroll runtime switch",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_SkinWrapActive": {
+      "label": "Interruttore di tempo di avanzamento della pelle diffusa",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_UVDistortActive": {
+      "label": "Interruttore di runtime di distorsione UV",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_VertexCollapseActive": {
+      "label": "Interruttore di tempo di esecuzione Vertex Collapse",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_WetnessActive": {
+      "label": "Interruttore di tempo libero",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_SurfaceStyleActive": {
+      "label": "Interruttore runtime stile superficie",
+      "tooltip": "Set by Avatar Setup animazioni: spegne la funzione durante il runtime mentre rimane compilata."
+    },
+    "_SkyboxBlur": {
+      "label": "Blu",
+      "tooltip": "Sfoca il cubemap campionando i suoi livelli di mip più piccoli. Ha bisogno di una cubemap con mipmaps (il default di importazione)."
     },
     "_TriplanarTex": {
       "label": "Tri-Planar Texture",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "Attivare la dissolvenza (particelle soffici)",
-      "tooltip": "Ammorbidisce intersezioni poligonali contro la geometria della scena per superfici trasparenti e additive."
+      "tooltip": "Ammorbidisce le intersezioni dei poligoni con la geometria della scena. Funziona nelle modalità di rendering Transparent, Additive, Multiply e Premultiplied; non ha effetto in Opaque o Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Fade Distanza",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Attivare la dissolvenza (particelle soffici)",
-      "tooltip": "Ammorbidisce intersezioni poligonali contro la geometria della scena per superfici trasparenti e additive."
+      "tooltip": "Ammorbidisce le intersezioni dei poligoni con la geometria della scena. Funziona nelle modalità di rendering Transparent, Additive, Multiply e Premultiplied; non ha effetto in Opaque o Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Abilitare il dettaglio Normal Distance Fade",
@@ -4236,7 +4288,7 @@
     },
     "Enable Vertex Animation Texture": {
       "label": "Attiva la texture dell'animazione Vertex",
-      "tooltip": "Si applica l'animazione di vertex al forno da una texture IVA. Utilizzato per gli effetti di panno pre-battuto, fluido o distruzione."
+      "tooltip": "Si applica l'animazione di vertex al forno da una texture VAT. Utilizzato per gli effetti di panno pre-battuto, fluido o distruzione."
     },
     "Enable Vertex Collapse": {
       "label": "Abilitare Vertex Collapse",

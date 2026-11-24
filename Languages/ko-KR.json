@@ -9,7 +9,7 @@
     "matchingProperties": "일치하는 속성",
     "clearSearch": "검색 지우기",
     "noPropertiesFound": "일치하는 속성을 찾을 수 없습니다",
-    "lockMaterial": "└ 재질 잠금 및 최적화 (클립 클릭)",
+    "lockMaterial": "🔒 머티리얼 잠금 및 최적화됨 (클릭하여 잠금 해제)",
     "unlockMaterial": "머티리얼 잠금 해제",
     "lockAndOptimize": "잠금 및 최적화",
     "savePreset": "프리셋 저장...",
@@ -20,11 +20,11 @@
     "reset": "초기화",
     "language": "언어",
     "cycle": "순환",
-    "performanceTip": "⚡: 이 자료는 자물쇠로 엽니다. 최고의 런타임 성능(특히 Quest/VR)을 위해 'Lock & Optimize'를 사용합니다. 이 스트립을 사용하지 않는 셰이퍼 패스, 죽은 코드 지점 및 제로 오버 헤드 렌더링에 대한 베이크 키워드.",
-    "lockedWarning": "자료는 LOCKED (읽기 전용)입니다. toolbar를 통해 속성을 수정합니다.",
-    "Global UV Controls": "글로벌 UV제어",
-    "UV Tile Grid (4×4)": "UV 타일 그리드 (4 × 4)",
-    "Uncheck tiles to discard those UV regions.": "UV 지구를 discard에 타일을 체크.",
+    "performanceTip": "⚡ 성능 팁: 이 머티리얼은 잠금 해제되어 있습니다. 최상의 런타임 성능(특히 Quest/VR)을 위해 상단의 \"잠금 및 최적화\"를 사용하세요. 사용하지 않는 셰이더 패스와 데드 코드 분기를 제거하고 키워드를 베이크하여 오버헤드 없는 렌더링을 제공합니다.",
+    "lockedWarning": "머티리얼이 잠겨 있습니다 (읽기 전용). 속성을 수정하려면 툴바에서 잠금을 해제하세요.",
+    "Global UV Controls": "글로벌 UV 제어",
+    "UV Tile Grid (4×4)": "UV 타일 그리드 (4×4)",
+    "Uncheck tiles to discard those UV regions.": "해당 UV 영역을 버리려면 타일 선택을 해제하세요.",
     "Global Color Animation": "글로벌 컬러 애니메이션",
     "Color Adjustments": "색깔 조정",
     "Red Zone (R Channel)": "빨간 지역 (R 채널)",
@@ -1416,6 +1416,10 @@
       "label": "시작 프레임",
       "tooltip": "애니메이션의 시작 프레임, 오프셋을 허용."
     },
+    "_FlipbookFrameCount": {
+      "label": "구조 조사",
+      "tooltip": "몇 가지 세포가 프레임을 잡고, 마지막 행이 풀리지 않는 시트. 0 재생 모든 세포 (Columns x 줄)."
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "본문 바로가기",
       "tooltip": "이차 질감, 종종 정밀한 세부 사항 또는 grunge."
@@ -1485,7 +1489,7 @@
       "tooltip": "VAT 텍스처에서 베이킹 버텍스 애니메이션. pre-baked cloth, 유체 또는 파괴 효과에 사용됩니다."
     },
     "_VATPositionTex": {
-      "label": "부가가치세",
+      "label": "VAT (정점 애니메이션)",
       "tooltip": "VAT 위치 오프셋 질감. 각 행은 구조입니다."
     },
     "_VATFrameCount": {
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "회전 속도",
       "tooltip": "Y축 주위에 skybox를 자전합니다."
+    },
+    "_DissolveActive": {
+      "label": "Runtime 스위치를 녹이십시오",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_DistortionActive": {
+      "label": "Vertex Distortion 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_EyeRefractionActive": {
+      "label": "Eye Iris Parallax 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_FlipbookActive": {
+      "label": "Flipbook 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_HairSpecActive": {
+      "label": "머리 Specular 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_PingPongScrollActive": {
+      "label": "Ping-Pong 스크롤 실행 시간 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_SkinWrapActive": {
+      "label": "피부 Diffuse 포장 Runtime 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_UVDistortActive": {
+      "label": "UV Distortion 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_VertexCollapseActive": {
+      "label": "Vertex 붕괴 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_WetnessActive": {
+      "label": "젖은 Runtime 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_SurfaceStyleActive": {
+      "label": "표면 스타일 런타임 스위치",
+      "tooltip": "Avatar Setup 애니메이션에 의해 설정 : 컴파일 된 동안 runtime에서 기능을 전환합니다."
+    },
+    "_SkyboxBlur": {
+      "label": "뚱 베어",
+      "tooltip": "더 작은 Mip 수준을 샘플링하여 cubemap을 블러. mipmaps로 cubemap이 필요합니다."
     },
     "_TriplanarTex": {
       "label": "Tri-Planar 질감",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "Enable Depth Fade (소프트 입자)",
-      "tooltip": "투명하고 첨가물 표면을 위한 장면 기하학에 대하여 Softens polygon 교차로."
+      "tooltip": "씬 지오메트리에 대한 폴리곤 교차점을 부드럽게 처리합니다. Transparent, Additive, Multiply 및 Premultiplied 렌더 모드에서 작동하며, Opaque 또는 Cutout 모드에서는 효과가 없습니다."
     },
     "_DepthFadeDistance": {
       "label": "Fade 거리",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Enable Depth Fade (소프트 입자)",
-      "tooltip": "투명하고 첨가물 표면을 위한 장면 기하학에 대하여 Softens polygon 교차로."
+      "tooltip": "씬 지오메트리에 대한 폴리곤 교차점을 부드럽게 처리합니다. Transparent, Additive, Multiply 및 Premultiplied 렌더 모드에서 작동하며, Opaque 또는 Cutout 모드에서는 효과가 없습니다."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Enable 세부사항 정상적인 거리 정면",

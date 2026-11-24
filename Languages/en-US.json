@@ -23,6 +23,17 @@
     "performanceTip": "⚡ Performance Tip: This material is unlocked. For best runtime performance (especially on Quest/VR), use 'Lock & Optimize' above. This strips unused shader passes, dead code branches, and bakes keywords for zero-overhead rendering.",
     "lockedWarning": "Material is LOCKED (Read-Only). Unlock via the toolbar to modify properties.",
     "Global UV Controls": "Global UV Controls",
+    "Fire-V-Player Video": "Fire-V-Player Video",
+    "Video Effects": "Video Effects",
+    "Walls": "Walls",
+    "Floor Reflection": "Floor Reflection",
+    "FVPBaseTextureTip": "The video replaces the base texture's colour. Turn off Use Base Texture to save a texture read (it still sets the alpha).",
+    "FVPScreenBlendTip": "Render Mode sets the look: Opaque for a solid screen, Premultiplied for see-through (Opacity, Soft Edge and the panel's Screen Opacity fade it), Additive to glow like light.",
+    "FVPWallsFollowTip": "Style, rotation, drift, mirror, brightness, floor brightness, vignette, wedges, warp, gallery gap, the border, the Centre object and the Video Projector come from the panel, and the panel's Projector light and screen reflection show on the walls. The walls are in 3D only with the panel's 3D on walls on. Picture Width is used until the panel sets a size.",
+    "FVPPictureFollowTip": "The panel's Picture tab (contrast, saturation, sharpness, gamma, hue, warmth) and 3D video apply on top of these.",
+    "FVPEffectsFullTip": "The full version adds 16 video effects (CRT, glitch, thermal, kaleido and more) and an AudioLink pulse.",
+    "FVPReflectionTip": "For a flat mesh on the floor whose UVs run from the screen (V = 0) out into the room (V = 1). Uses four texture samples (the blur).",
+    "FVPReflectionAdditiveTip": "Floor Reflection is added like light: set Render Mode to Additive.",
     "UV Tile Grid (4×4)": "UV Tile Grid (4×4)",
     "Uncheck tiles to discard those UV regions.": "Uncheck tiles to discard those UV regions.",
     "Global Color Animation": "Global Color Animation",
@@ -1348,6 +1359,454 @@
       "label": "Is AVPro Video",
       "tooltip": "Check this if the video player is using AVPro."
     },
+    "_UseFVPVideo": {
+      "label": "Enable Fire-V-Player Video",
+      "tooltip": "Shows the video Fire-V-Player is playing: as a screen through the mesh UVs, projected on walls in world space, or as a floor reflection."
+    },
+    "_FVSource": {
+      "label": "Video Source",
+      "tooltip": "Fire-V-Player reads the global _FVPVideoTex that the Video Walls graph fills every frame. Video Texture reads the texture below (for example a Video Player's render texture)."
+    },
+    "_FVVideoTex": {
+      "label": "Video Texture",
+      "tooltip": "The video when Video Source is Video Texture, for example the render texture of a Video Player."
+    },
+    "_FVMapping": {
+      "label": "Mapping",
+      "tooltip": "Screen shows the video through the mesh UVs. Walls projects it in world space with one of the kit's eight styles, so it needs no UVs. Floor Reflection is a soft, rippling reflection for a floor mesh in front of a screen."
+    },
+    "_FVFollowPanel": {
+      "label": "Follow the Fire-V-Player Panel",
+      "tooltip": "Uses the in-world panel's settings (wall style, size, rotation, drift, mirror, brightness, floors, vignette, Centre object, Video Projector, Screen Opacity, Screen reflection, the Picture tab and 3D video) instead of, or on top of, this material's. Walls also show the panel's Projector light and screen reflection. Turn it off to use only the values below."
+    },
+    "_FVBrightness": {
+      "label": "Brightness",
+      "tooltip": "Brightness of the video."
+    },
+    "_FVContrast": {
+      "label": "Contrast",
+      "tooltip": "Contrast of the video around mid grey."
+    },
+    "_FVSaturation": {
+      "label": "Saturation",
+      "tooltip": "0 is greyscale, 1 the video's own colours, 2 twice as vivid."
+    },
+    "_FVGamma": {
+      "label": "Gamma",
+      "tooltip": "Above 1 brightens the midtones, below 1 darkens them. Following the panel, its Gamma adds to this."
+    },
+    "_FVHue": {
+      "label": "Hue",
+      "tooltip": "Turns the video's colours round the colour wheel, in degrees. Following the panel, its Hue adds to this."
+    },
+    "_FVWarmth": {
+      "label": "Warmth",
+      "tooltip": "Below 0 cooler (bluer), above 0 warmer (redder). Following the panel, its Warmth adds to this."
+    },
+    "_FVSharpness": {
+      "label": "Sharpness",
+      "tooltip": "Sharpens the picture (an unsharp mask). Above 0 it reads four more texture samples. Following the panel, its Sharpness adds to this."
+    },
+    "_FVOpacity": {
+      "label": "Opacity",
+      "tooltip": "Multiplies the alpha. Use the Premultiplied render mode for a see-through screen and Additive for a glowing one."
+    },
+    "_FVEmission": {
+      "label": "Glow (Emission)",
+      "tooltip": "Adds the video as emission, so lit materials still show it in the dark."
+    },
+    "_FVAspect": {
+      "label": "Picture Aspect (Height / Width)",
+      "tooltip": "The video's height divided by its width: 0.5625 for 16:9."
+    },
+    "_AL_FVBand": {
+      "label": "AudioLink Band",
+      "tooltip": "Pulses the video's brightness with an AudioLink band."
+    },
+    "_AL_FVStrength": {
+      "label": "AudioLink Strength",
+      "tooltip": "How much the AudioLink band brightens the video."
+    },
+    "_FVRepeat": {
+      "label": "Repeat (X, Y)",
+      "tooltip": "How many copies of the video across and up the mesh UVs."
+    },
+    "_FVMirrorRepeats": {
+      "label": "Mirror Repeats",
+      "tooltip": "Mirrors every other copy so neighbours meet without a seam."
+    },
+    "_FVFlipX": {
+      "label": "Flip Left and Right",
+      "tooltip": "Mirrors the picture left to right."
+    },
+    "_FVSideBySide": {
+      "label": "3D",
+      "tooltip": "For 3D videos, on every mapping: each eye sees its half. Side by Side gives the left half to the left eye, Over Under the top half (single-pass instanced and multiview). Outside VR the left eye's half shows. Following the panel, its 3D video setting is used instead."
+    },
+    "_FVSwapEyes": {
+      "label": "Swap Eyes",
+      "tooltip": "Gives each eye the other half of a 3D video (also when following the panel)."
+    },
+    "_FVProjection": {
+      "label": "Projection",
+      "tooltip": "How the picture lands on the mesh. Screen UVs: through its UVs, with Repeat. 360 and 180: an equirectangular video seen from the Projection Centre (right on a sphere, and on a dome or cylinder round it). Dome Fisheye: one picture over the whole dome, a planetarium. Panorama: one picture all the way round, as tall as the mesh."
+    },
+    "_FVProjCentre": {
+      "label": "Projection Centre (Object Space)",
+      "tooltip": "Where the picture is seen from, in the object's own space (the middle of a sphere or dome)."
+    },
+    "_FVHeading": {
+      "label": "Heading",
+      "tooltip": "Turns the picture round, in degrees."
+    },
+    "_FVPitch": {
+      "label": "Pitch",
+      "tooltip": "Tilts a 360 or 180 picture up or down, in degrees."
+    },
+    "_FVDomeTilt": {
+      "label": "Dome Tilt",
+      "tooltip": "Where the picture's middle is: 0 straight overhead, 90 straight ahead."
+    },
+    "_FVDomeAngle": {
+      "label": "Dome Picture Angle",
+      "tooltip": "How many degrees the picture spans across. Fulldome videos use 180."
+    },
+    "_FVDomeFit": {
+      "label": "Dome Fit",
+      "tooltip": "For a video that isn't square: Fill crops it to a circle, Fit shows all of it inside the circle, Stretch stretches it into the circle."
+    },
+    "_FVPanoramaArc": {
+      "label": "Panorama Arc",
+      "tooltip": "How many degrees round the picture reaches."
+    },
+    "_FVOwnProjection": {
+      "label": "Keep This Projection",
+      "tooltip": "Keeps this material's Projection and Dome Fit instead of the panel's Projection and Fisheye fit. A projection or 3D pinned for this screen on the panel's Screens tab still wins."
+    },
+    "_FVPScreenProjection": {
+      "label": "Projection Pinned on the Panel",
+      "tooltip": "Set by the Fire-V-Player panel when this screen's projection is pinned on its Screens tab (0 follows the rest)."
+    },
+    "_FVPScreenStereo": {
+      "label": "3D Pinned on the Panel",
+      "tooltip": "Set by the Fire-V-Player panel when this screen's 3D is pinned on its Screens tab (0 follows the rest, 1 in 3D, 2 flat)."
+    },
+    "_FVKeyMode": {
+      "label": "Colour Key",
+      "tooltip": "A colour that turns see-through (black for videos on black, a green screen...). Follow the Panel uses the panel's Screens tab colour key while following it. Colour uses Key Colour, Video Corner the colour in the video's top left corner (one more texture sample)."
+    },
+    "_FVKeyColor": {
+      "label": "Key Colour",
+      "tooltip": "The colour that turns see-through."
+    },
+    "_FVKeyThreshold": {
+      "label": "Key Threshold",
+      "tooltip": "How close to the key a colour must be to turn see-through."
+    },
+    "_FVKeySoftness": {
+      "label": "Key Softness",
+      "tooltip": "How gradually colours past the threshold show."
+    },
+    "_FVSoftEdge": {
+      "label": "Soft Edge",
+      "tooltip": "Fades the screen's border (the mesh UVs, not each copy) to transparent."
+    },
+    "_FVStyle": {
+      "label": "Wall Style",
+      "tooltip": "Faces: copies on every face, facing the viewer. Curved: follows the mesh normal round columns and arches. Wrap: one band round the Centre. Sphere: a ball of pictures (360 videos line up). Dome: a planetarium from the Centre. Projector: thrown from the Centre along its forward axis. Gallery: framed copies with a gap. Kaleidoscope: mirrored wedges. Tunnel: rings of copies round the Centre's forward axis. Swirl: copies twisted round their middles. Ripple: copies rippled by waves and rings. Prism: a honeycomb of kaleidoscopes."
+    },
+    "_FVSize": {
+      "label": "Picture Width (m)",
+      "tooltip": "Width of one copy in metres (Projector: its width 10 m away)."
+    },
+    "_FVRotate": {
+      "label": "Rotation",
+      "tooltip": "Turns the picture, in degrees."
+    },
+    "_FVDrift": {
+      "label": "Drift (m/s)",
+      "tooltip": "Slides the picture sideways (Dome, Kaleidoscope, Swirl and Prism: turns it; Tunnel: rushes along it)."
+    },
+    "_FVMirror": {
+      "label": "Mirror Tiles",
+      "tooltip": "Mirrors neighbouring copies so they meet without a seam; for Dome and Projector, fills the rest with mirrored copies."
+    },
+    "_FVFloors": {
+      "label": "Floor and Ceiling Brightness",
+      "tooltip": "Brightness of the picture on floors and ceilings (Faces, Curved, Gallery, Kaleidoscope)."
+    },
+    "_FVPictureOffset": {
+      "label": "Picture Offset (m)",
+      "tooltip": "Moves where the copies line up, in world metres."
+    },
+    "_FVBaseColor": {
+      "label": "Base Colour",
+      "tooltip": "Colour under the video, shown where there is no picture (gaps, frames, outside a Dome or Projector picture)."
+    },
+    "_FVFrameWidth": {
+      "label": "Frame Width",
+      "tooltip": "Width of the dark frame round each copy."
+    },
+    "_FVFrameDarkness": {
+      "label": "Frame Darkness",
+      "tooltip": "How dark the frame round each copy is (0 hides it)."
+    },
+    "_FVGalleryGap": {
+      "label": "Gallery Gap",
+      "tooltip": "Space round each framed copy in the Gallery style."
+    },
+    "_FVWrapRadius": {
+      "label": "Wrap and Sphere Radius (m)",
+      "tooltip": "Radius used to fit whole copies round the Centre in the Wrap and Sphere styles."
+    },
+    "_FVWedges": {
+      "label": "Wedges",
+      "tooltip": "Number of mirrored wedges in the Kaleidoscope and Prism styles."
+    },
+    "_FVWarp": {
+      "label": "Warp",
+      "tooltip": "How far Swirl and Ripple bend the picture, and how much Kaleidoscope and Prism twist it."
+    },
+    "_FVBorder": {
+      "label": "Border",
+      "tooltip": "A border round every picture, as a fraction of its width (Gallery: round the picture, in its gap). 0 hides it."
+    },
+    "_FVBorderColor": {
+      "label": "Border Colour",
+      "tooltip": "Neon pulses, Rainbow runs round the room, Custom is Border Hue."
+    },
+    "_FVBorderHue": {
+      "label": "Border Hue",
+      "tooltip": "The Custom border's colour, in degrees round the colour wheel."
+    },
+    "_FVProjectorFalloff": {
+      "label": "Projector Falloff (m)",
+      "tooltip": "Distance at which the Projector picture is half as bright."
+    },
+    "_FVCentre": {
+      "label": "Centre (World Position)",
+      "tooltip": "Where Wrap, Sphere, Dome and Projector are centred when not following the panel."
+    },
+    "_FVForward": {
+      "label": "Projector Forward",
+      "tooltip": "The direction the Projector throws the picture (world space)."
+    },
+    "_FVUp": {
+      "label": "Projector Up",
+      "tooltip": "The Projector picture's up direction (world space)."
+    },
+    "_FVReflStrength": {
+      "label": "Reflection Strength",
+      "tooltip": "Strength of the reflection. Use the Additive render mode."
+    },
+    "_FVReach": {
+      "label": "Reach",
+      "tooltip": "How much of the picture the floor reflects."
+    },
+    "_FVFade": {
+      "label": "Fade With Distance",
+      "tooltip": "How quickly the reflection fades away from the screen (the mesh UVs run from the screen at V = 0 into the room at V = 1)."
+    },
+    "_FVSideFade": {
+      "label": "Side Fade",
+      "tooltip": "Fades the reflection's left and right edges."
+    },
+    "_FVBlur": {
+      "label": "Blur",
+      "tooltip": "Blur of the reflection; it widens further from the screen."
+    },
+    "_FVRipple": {
+      "label": "Ripple",
+      "tooltip": "How much the reflection ripples."
+    },
+    "_FVRippleSpeed": {
+      "label": "Ripple Speed",
+      "tooltip": "Speed of the ripples."
+    },
+    "_FVFxCRT": {
+      "label": "CRT / Scanlines",
+      "tooltip": "Scanlines, an RGB phosphor mask and a curved tube."
+    },
+    "_FVCRTStrength": {
+      "label": "Strength",
+      "tooltip": "How strong the scanlines and phosphor mask are."
+    },
+    "_FVCRTLines": {
+      "label": "Lines",
+      "tooltip": "Number of scanlines up the picture."
+    },
+    "_FVCRTCurve": {
+      "label": "Curvature",
+      "tooltip": "Bulges the picture like a tube; the corners fall off the glass."
+    },
+    "_FVFxPixelate": {
+      "label": "Pixelate",
+      "tooltip": "Big square pixels."
+    },
+    "_FVPixelateStrength": {
+      "label": "Strength",
+      "tooltip": "0 is 512 pixels across, 1 is 8."
+    },
+    "_FVFxPosterize": {
+      "label": "Posterize",
+      "tooltip": "Reduces the video to a few flat colour levels."
+    },
+    "_FVPosterizeLevels": {
+      "label": "Levels",
+      "tooltip": "Number of levels per colour channel."
+    },
+    "_FVPosterizeStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the posterized look."
+    },
+    "_FVFxRainbow": {
+      "label": "Rainbow Hue Cycle",
+      "tooltip": "Cycles the video's colours round the hue wheel."
+    },
+    "_FVRainbowStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the hue-cycled colours."
+    },
+    "_FVRainbowSpeed": {
+      "label": "Speed",
+      "tooltip": "Turns round the hue wheel per second."
+    },
+    "_FVRainbowSpread": {
+      "label": "Spread",
+      "tooltip": "Spreads the hue across the picture, so it sweeps over it like a rainbow."
+    },
+    "_FVFxTint": {
+      "label": "Colour Tint",
+      "tooltip": "Recolours the video with one colour, keeping its brightness."
+    },
+    "_FVTintColor": {
+      "label": "Tint Colour",
+      "tooltip": "The colour of the tint."
+    },
+    "_FVTintStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the tinted look."
+    },
+    "_FVFxThermal": {
+      "label": "Thermal",
+      "tooltip": "False colours like a heat camera: dark blue to purple, orange and yellow-white."
+    },
+    "_FVThermalStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the thermal colours."
+    },
+    "_FVFxHalftone": {
+      "label": "Halftone Dots",
+      "tooltip": "Turns the video into printed dots that grow with brightness."
+    },
+    "_FVHalftoneStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the dots."
+    },
+    "_FVHalftoneDots": {
+      "label": "Dots Across",
+      "tooltip": "Number of dots across the picture."
+    },
+    "_FVFxWave": {
+      "label": "Wave / Ripple",
+      "tooltip": "Wobbles the picture in waves."
+    },
+    "_FVWaveStrength": {
+      "label": "Strength",
+      "tooltip": "How far the waves move the picture."
+    },
+    "_FVWaveFrequency": {
+      "label": "Frequency",
+      "tooltip": "Number of waves across the picture."
+    },
+    "_FVWaveSpeed": {
+      "label": "Speed",
+      "tooltip": "Speed of the waves."
+    },
+    "_FVFxGlitch": {
+      "label": "Glitch",
+      "tooltip": "Bands of the picture jump sideways and change colour for a moment. The same in both eyes, so it is comfortable in VR."
+    },
+    "_FVGlitchStrength": {
+      "label": "Strength",
+      "tooltip": "How many bands glitch and how far they jump."
+    },
+    "_FVGlitchSpeed": {
+      "label": "Speed",
+      "tooltip": "New glitches per second."
+    },
+    "_FVFxVignette": {
+      "label": "Vignette",
+      "tooltip": "Darkens the corners of each copy. With Walls and Follow the Panel on, the panel's Vignette is used."
+    },
+    "_FVVignetteStrength": {
+      "label": "Strength",
+      "tooltip": "How dark the corners get."
+    },
+    "_FVFxChromatic": {
+      "label": "Chromatic Split",
+      "tooltip": "Splits the red and blue channels apart towards the edges (two extra texture samples)."
+    },
+    "_FVChromaticStrength": {
+      "label": "Strength",
+      "tooltip": "How far the colours split."
+    },
+    "_FVFxEdge": {
+      "label": "Edge Glow",
+      "tooltip": "Outlines the shapes in the video with a glowing colour (two extra texture samples)."
+    },
+    "_FVEdgeStrength": {
+      "label": "Strength",
+      "tooltip": "How bright the edges glow."
+    },
+    "_FVEdgeColor": {
+      "label": "Edge Colour",
+      "tooltip": "Colour of the glowing edges."
+    },
+    "_FVFxKaleido": {
+      "label": "Mirror / Kaleido",
+      "tooltip": "Folds each copy of the picture into mirrored halves, quarters or wedges."
+    },
+    "_FVKaleidoMode": {
+      "label": "Mode",
+      "tooltip": "Mirror X: left half mirrored. Mirror Y: bottom half mirrored. Quad: four mirrored quarters. Wedges: a kaleidoscope round the middle."
+    },
+    "_FVKaleidoWedges": {
+      "label": "Wedges",
+      "tooltip": "Number of wedges in Wedges mode."
+    },
+    "_FVKaleidoSpin": {
+      "label": "Spin",
+      "tooltip": "Turns the wedges, in radians per second."
+    },
+    "_FVFxMono": {
+      "label": "Mono / Sepia",
+      "tooltip": "Black and white, or old-photo sepia."
+    },
+    "_FVMonoMode": {
+      "label": "Mode",
+      "tooltip": "Greyscale or sepia."
+    },
+    "_FVMonoStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and the mono look."
+    },
+    "_FVFxInvert": {
+      "label": "Invert",
+      "tooltip": "Inverts the video's colours, like a negative."
+    },
+    "_FVInvertStrength": {
+      "label": "Strength",
+      "tooltip": "Blend between the video and its negative."
+    },
+    "_FVFxGrain": {
+      "label": "Film Grain",
+      "tooltip": "Flickering film grain, the same in both eyes."
+    },
+    "_FVGrainStrength": {
+      "label": "Strength",
+      "tooltip": "How strong the grain is."
+    },
     "_Rotation": {
       "label": "Rotation",
       "tooltip": "Rotates all textures around the center of the UV space."
@@ -1415,6 +1874,10 @@
     "_FlipbookStartFrame": {
       "label": "Start Frame",
       "tooltip": "The starting frame of the animation, allowing for an offset."
+    },
+    "_FlipbookFrameCount": {
+      "label": "Frame Count",
+      "tooltip": "How many cells hold frames, for a sheet whose last row is not full. 0 plays every cell (Columns x Rows)."
     },
     "_USE_DETAIL_TEX_ON": {
       "label": "Use Detail Texture",
@@ -1707,6 +2170,54 @@
     "_SkyboxRotationSpeed": {
       "label": "Rotation Speed",
       "tooltip": "Rotates the skybox around the Y-axis."
+    },
+    "_DissolveActive": {
+      "label": "Dissolve Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_DistortionActive": {
+      "label": "Vertex Distortion Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_EyeRefractionActive": {
+      "label": "Eye Iris Parallax Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_FlipbookActive": {
+      "label": "Flipbook Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_HairSpecActive": {
+      "label": "Hair Specular Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_PingPongScrollActive": {
+      "label": "Ping-Pong Scroll Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_SkinWrapActive": {
+      "label": "Skin Diffuse Wrap Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_UVDistortActive": {
+      "label": "UV Distortion Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_VertexCollapseActive": {
+      "label": "Vertex Collapse Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_WetnessActive": {
+      "label": "Wetness Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_SurfaceStyleActive": {
+      "label": "Surface Style Runtime Switch",
+      "tooltip": "Set by Avatar Setup animations: switches the feature off at runtime while it stays compiled in."
+    },
+    "_SkyboxBlur": {
+      "label": "Blur",
+      "tooltip": "Blurs the cubemap by sampling its smaller mip levels. Needs a cubemap with mipmaps (the import default)."
     },
     "_TriplanarTex": {
       "label": "Tri-Planar Texture",
@@ -2078,7 +2589,7 @@
     },
     "_UseDepthFade": {
       "label": "Enable Depth Fade (Soft Particles)",
-      "tooltip": "Softens polygon intersections against scene geometry for transparent and additive surfaces."
+      "tooltip": "Softens polygon intersections against scene geometry. Works in the Transparent, Additive, Multiply and Premultiplied render modes; it has no effect in Opaque or Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Fade Distance",
@@ -3976,7 +4487,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Enable Depth Fade (Soft Particles)",
-      "tooltip": "Softens polygon intersections against scene geometry for transparent and additive surfaces."
+      "tooltip": "Softens polygon intersections against scene geometry. Works in the Transparent, Additive, Multiply and Premultiplied render modes; it has no effect in Opaque or Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Enable Detail Normal Distance Fade",

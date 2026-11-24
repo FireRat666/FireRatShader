@@ -5,11 +5,11 @@
   "version": "1.0.0",
   "ui": {
     "search": "検索",
-    "searchPlaceholder": "素材のプロパティを検索...",
+    "searchPlaceholder": "マテリアルプロパティを検索...",
     "matchingProperties": "一致するプロパティ",
     "clearSearch": "検索をクリア",
     "noPropertiesFound": "一致するプロパティが見つかりません",
-    "lockMaterial": "素材のロックと最適化(クリックしてロック解除)",
+    "lockMaterial": "🔒 マテリアルがロック＆最適化されました (クリックしてロック解除)",
     "unlockMaterial": "マテリアルのロック解除",
     "lockAndOptimize": "ロック＆最適化",
     "savePreset": "プリセットを保存...",
@@ -20,11 +20,11 @@
     "reset": "リセット",
     "language": "言語",
     "cycle": "サイクル",
-    "performanceTip": "⚡ 性能の先端: この材料は鍵を開けられます。 最高のランタイムパフォーマンス(特にQuest/VR)では、上記の「ロック&最適化」を使用します。 このストリップは、未使用シェーダーパス、デッドコードブランチ、およびゼロオーバーヘッドレンダリングのためのキーワードを焼く.",
-    "lockedWarning": "素材はロックされています(読み込みのみ)。 プロパティを変更するためにツールバーを介してロック解除します.",
+    "performanceTip": "⚡ パフォーマンスのヒント：このマテリアルはロック解除されています。最適なランタイムパフォーマンス（特にQuest/VR）を得るには、上部の「ロック＆最適化」を使用してください。未使用のシェーダーパスや不要なコード分岐を削除し、キーワードをベイクしてオーバーヘッドゼロでレンダリングします。",
+    "lockedWarning": "マテリアルはロックされています（読み取り専用）。プロパティを変更するにはツールバーからロック解除してください。",
     "Global UV Controls": "グローバルUV制御",
-    "UV Tile Grid (4×4)": "紫外線タイルの格子 (4×4)",
-    "Uncheck tiles to discard those UV regions.": "これらの紫外線領域を破棄するためにタイルをオフにします.",
+    "UV Tile Grid (4×4)": "UVタイルグリッド (4×4)",
+    "Uncheck tiles to discard those UV regions.": "タイルをオフにして、該当するUV領域を破棄します。",
     "Global Color Animation": "グローバルカラーアニメーション",
     "Color Adjustments": "色の調節",
     "Red Zone (R Channel)": "レッドゾーン(Rチャンネル)",
@@ -341,23 +341,23 @@
       "tooltip": "Opaque材料(および影および深さ)のマスクおよびクロマのキーの切口の穴を分解し、切って下さい。 表面全体を維持し、不透明パスでアルファテストをスキップするためにオフにし、いくつかのモバイルGPU(Questなど)を好む。"
     },
     "_UseUVTileDiscard": {
-      "label": "紫外線タイルのDiscoverard",
-      "tooltip": "特定の紫外線タイルを分けて下さい。 衣類のパーツをトゲリングするのに便利です."
+      "label": "UVタイルのDiscoverard",
+      "tooltip": "特定のUVタイルを分けて下さい。 衣類のパーツをトゲリングするのに便利です."
     },
     "_UVTileDiscardRow3": {
       "label": "UV タイル 列 3 (トップ)",
       "tooltip": ""
     },
     "_UVTileDiscardRow2": {
-      "label": "紫外線タイルの列2",
+      "label": "UVタイルの列2",
       "tooltip": ""
     },
     "_UVTileDiscardRow1": {
-      "label": "紫外線タイルの列 1",
+      "label": "UVタイルの列 1",
       "tooltip": ""
     },
     "_UVTileDiscardRow0": {
-      "label": "紫外線タイルの列 0 (底)",
+      "label": "UVタイルの列 0 (底)",
       "tooltip": ""
     },
     "_UseBaseColor": {
@@ -1416,6 +1416,10 @@
       "label": "開始フレーム",
       "tooltip": "アニメーションの開始フレームで、オフセットが可能."
     },
+    "_FlipbookFrameCount": {
+      "label": "フレームカウント",
+      "tooltip": "最後の行が満たないシートには、フレームを数個保持する。 0 はすべてのセル(列 x 列)を再生します。"
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "詳細テクスチャを使用する",
       "tooltip": "二次的なテクスチャーを重ねて、細かいディテールやグラウンジにもよく使われます."
@@ -1485,8 +1489,8 @@
       "tooltip": "焼きたての頂点アニメーションをVATテクスチャから応用。 あらかじめ焼かれた布、液体、または破壊効果のために使用される."
     },
     "_VATPositionTex": {
-      "label": "付加価値税ポジションのテクスチャ",
-      "tooltip": "付加価値税ポジションオフセットテクスチャ。 各行はフレームです."
+      "label": "VAT (頂点アニメーション)ポジションのテクスチャ",
+      "tooltip": "VAT (頂点アニメーション)ポジションオフセットテクスチャ。 各行はフレームです."
     },
     "_VATFrameCount": {
       "label": "フレームカウント",
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "回転速度",
       "tooltip": "Y軸周りのスカイボックスを回転させます."
+    },
+    "_DissolveActive": {
+      "label": "遮断のランタイム スイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_DistortionActive": {
+      "label": "Vertexディストーションランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_EyeRefractionActive": {
+      "label": "アイリスパララックスランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_FlipbookActive": {
+      "label": "フリップブックランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_HairSpecActive": {
+      "label": "毛のSpecularランタイム スイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_PingPongScrollActive": {
+      "label": "ピンポンスクロールランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_SkinWrapActive": {
+      "label": "スキン拡散ラップランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_UVDistortActive": {
+      "label": "UV蒸着ランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_VertexCollapseActive": {
+      "label": "Vertex Collapseランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_WetnessActive": {
+      "label": "ウェットネスランタイムスイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_SurfaceStyleActive": {
+      "label": "表面様式のランタイム スイッチ",
+      "tooltip": "Avatar Setupアニメーションで設定: コンパイルされたまま実行時に機能をオフにします。"
+    },
+    "_SkyboxBlur": {
+      "label": "ログイン",
+      "tooltip": "より小さいミップレベルをサンプリングすることにより、キューブマップをブラザーズします。 mipmaps (インポートデフォルト) で cubemap が必要です。"
     },
     "_TriplanarTex": {
       "label": "トライプラナーテクスチャ",
@@ -1934,7 +1986,7 @@
     },
     "_RippleCount": {
       "label": "Ripple カウント",
-      "tooltip": "1つの紫外線単位を渡る同心なさざ波リングの数."
+      "tooltip": "1つのUV単位を渡る同心なさざ波リングの数."
     },
     "_RippleMaxRadius": {
       "label": "フェードアウト半径",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "奥行きフェード(ソフト粒子)を有効にする",
-      "tooltip": "透明で添加物の表面のための場面の幾何学に対してポリゴンの交差を柔らかくして下さい."
+      "tooltip": "シーンジオメトリとのポリゴン交差をソフトにします。Transparent、Additive、Multiply、Premultipliedの各レンダーモードで動作します。OpaqueまたはCutoutでは効果がありません。"
     },
     "_DepthFadeDistance": {
       "label": "フェードの間隔",
@@ -2609,7 +2661,7 @@
       "tooltip": "ノーマルマップの座標チャンネル(UV0またはUV1)を選択します."
     },
     "_DetailNormalMapUVSet": {
-      "label": "細部 正常な紫外線セット",
+      "label": "細部 正常なUVセット",
       "tooltip": "詳細はノーマルマップの座標チャンネル(UV0またはUV1)を選択します."
     },
     "_DetailTexUVSet": {
@@ -2621,7 +2673,7 @@
       "tooltip": "座標チャンネル(UV0またはUV1)をデカールで選択します."
     },
     "_DissolveMapUVSet": {
-      "label": "紫外線セットを分解して下さい",
+      "label": "UVセットを分解して下さい",
       "tooltip": "溶解マップの座標チャンネル(UV0またはUV1)を選択します."
     },
     "_EmissionMaskUVSet": {
@@ -2634,7 +2686,7 @@
     },
     "_OutlineTexUVSet": {
       "label": "輪郭テックスUVセット",
-      "tooltip": "輪郭の質感のための紫外線チャネル."
+      "tooltip": "輪郭の質感のためのUVチャネル."
     },
     "_OutlineTexScrollX": {
       "label": "概要 スクロール X",
@@ -2937,7 +2989,7 @@
       "tooltip": "カラーマスクをブレンドするアルファに使用されるソースチャンネル."
     },
     "_MainTexUVSet": {
-      "label": "主要な質紫外線セット",
+      "label": "主要な質UVセット",
       "tooltip": "メインテクスチャの座標チャンネル(UV0またはUV1)を選択します."
     },
     "_Shadow2Color": {
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "奥行きフェード(ソフト粒子)を有効にする",
-      "tooltip": "透明で添加物の表面のための場面の幾何学に対してポリゴンの交差を柔らかくして下さい."
+      "tooltip": "シーンジオメトリとのポリゴン交差をソフトにします。Transparent、Additive、Multiply、Premultipliedの各レンダーモードで動作します。OpaqueまたはCutoutでは効果がありません。"
     },
     "Enable Detail Normal Distance Fade": {
       "label": "有効 細部 正常な間隔 フェード",
@@ -4231,8 +4283,8 @@
       "tooltip": "ベクトルフローマップパスに沿って、シームレスな2相サイクリングでテクスチャーをアニメーション化."
     },
     "Enable UV Tile Discard": {
-      "label": "紫外線タイルのガードを有効にする",
-      "tooltip": "特定の紫外線タイルを分けて下さい。 衣類のパーツをトゲリングするのに便利です."
+      "label": "UVタイルのガードを有効にする",
+      "tooltip": "特定のUVタイルを分けて下さい。 衣類のパーツをトゲリングするのに便利です."
     },
     "Enable Vertex Animation Texture": {
       "label": "Vertexアニメーションテクスチャを有効にする",

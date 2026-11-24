@@ -9,7 +9,7 @@
     "matchingProperties": "Propriedades correspondentes",
     "clearSearch": "Limpar pesquisa",
     "noPropertiesFound": "Nenhuma propriedade correspondente encontrada",
-    "lockMaterial": "Material bloqueado e otimizado (Clique para desbloquear)",
+    "lockMaterial": "🔒 Material bloqueado e otimizado (Clique para desbloquear)",
     "unlockMaterial": "Desbloquear material",
     "lockAndOptimize": "Bloquear e otimizar",
     "savePreset": "Salvar predefinição...",
@@ -20,8 +20,8 @@
     "reset": "Redefinir",
     "language": "Idioma",
     "cycle": "Ciclo",
-    "performanceTip": "Dica de desempenho: Este material está desbloqueado. Para melhor desempenho em tempo de execução (especialmente em Quest/VR), use 'Lock & Optimize' acima. Este tira passes shader não utilizados, ramos de código mortos, e assa palavras-chave para renderização zero-overhead.",
-    "lockedWarning": "O material está bloqueado (apenas leitura). Desbloquear através da barra de ferramentas para modificar propriedades.",
+    "performanceTip": "⚡ Dica de desempenho: Este material está desbloqueado. Para melhor desempenho em tempo de execução (especialmente no Quest/VR), use \"Bloquear e Otimizar\" acima. Isso remove passes de shader não utilizados, ramos de código inativos e fixa as palavras-chave para renderização com custo zero.",
+    "lockedWarning": "O material está BLOQUEADO (somente leitura). Desbloqueie pela barra de ferramentas para modificar propriedades.",
     "Global UV Controls": "Controles UV globais",
     "UV Tile Grid (4×4)": "Grade UV da telha (4×4)",
     "Uncheck tiles to discard those UV regions.": "Desmarque as peças para descartar as regiões UV.",
@@ -1416,6 +1416,10 @@
       "label": "Quadro inicial",
       "tooltip": "O quadro inicial da animação, permitindo um deslocamento."
     },
+    "_FlipbookFrameCount": {
+      "label": "Contagem de Quadros",
+      "tooltip": "Quantas células têm quadros, para uma folha cuja última linha não está cheia. 0 toca cada célula (Colunas x Linhas)."
+    },
     "_USE_DETAIL_TEX_ON": {
       "label": "Usar Textura de Detalhe",
       "tooltip": "Sobrepõe uma textura secundária, muitas vezes para detalhes finos ou grunge."
@@ -1482,11 +1486,11 @@
     },
     "_USE_VAT_ON": {
       "label": "Activar a Textura de Animação Vertex",
-      "tooltip": "Aplica animação de vértice cozido a partir de uma textura IVA. Usado para efeitos de pano, fluido ou destruição pré-cozidos."
+      "tooltip": "Aplica animação de vértice cozido a partir de uma textura VAT. Usado para efeitos de pano, fluido ou destruição pré-cozidos."
     },
     "_VATPositionTex": {
-      "label": "Textura da posição do IVA",
-      "tooltip": "A posição IVA offset textura. Cada linha é uma moldura."
+      "label": "Textura da posição do VAT",
+      "tooltip": "A posição VAT offset textura. Cada linha é uma moldura."
     },
     "_VATFrameCount": {
       "label": "Contagem de Quadros",
@@ -1707,6 +1711,54 @@
     "_SkyboxRotationSpeed": {
       "label": "Velocidade de rotação",
       "tooltip": "Roda o skybox em torno do eixo Y."
+    },
+    "_DissolveActive": {
+      "label": "Dissolver a Mudança de Tempo de Execução",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_DistortionActive": {
+      "label": "Mudança de Tempo de Execução de Distorção de Vertex",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_EyeRefractionActive": {
+      "label": "Interruptor de tempo de execução da Iris Parallax",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_FlipbookActive": {
+      "label": "Interruptor de tempo de execução do Flipbook",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_HairSpecActive": {
+      "label": "Interruptor de tempo de execução especular do cabelo",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_PingPongScrollActive": {
+      "label": "Interruptor de Tempo de Execução do Rolo de Ping- Pong",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_SkinWrapActive": {
+      "label": "Skin Difuse Wrap Runtime Switch",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_UVDistortActive": {
+      "label": "Mudança de Tempo de Execução da Distorção UV",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_VertexCollapseActive": {
+      "label": "Interruptor de tempo de execução de colapso de vértices",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_WetnessActive": {
+      "label": "Interruptor de tempo de execução de humidade",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_SurfaceStyleActive": {
+      "label": "Style Surface Runtime Switch",
+      "tooltip": "Definido por animações Avatar Setup: desliga o recurso em tempo de execução enquanto ele permanece compilado."
+    },
+    "_SkyboxBlur": {
+      "label": "Borrão",
+      "tooltip": "Borra o cubomap por amostragem de seus menores níveis de mip. Precisa de um mapa do cubo com mipmaps (o padrão de importação)."
     },
     "_TriplanarTex": {
       "label": "Textura Triplanar",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "Activar o Desvanecimento da Profundidade (partículas Sociais)",
-      "tooltip": "Alivia as intersecções de polígono contra a geometria da cena para superfícies transparentes e aditivas."
+      "tooltip": "Suaviza as interseções de polígonos contra a geometria da cena. Funciona nos modos de renderização Transparent, Additive, Multiply e Premultiplied; não tem efeito em Opaque ou Cutout."
     },
     "_DepthFadeDistance": {
       "label": "Distância de desvanecimento",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "Activar o Desvanecimento da Profundidade (partículas Sociais)",
-      "tooltip": "Alivia as intersecções de polígono contra a geometria da cena para superfícies transparentes e aditivas."
+      "tooltip": "Suaviza as interseções de polígonos contra a geometria da cena. Funciona nos modos de renderização Transparent, Additive, Multiply e Premultiplied; não tem efeito em Opaque ou Cutout."
     },
     "Enable Detail Normal Distance Fade": {
       "label": "Activar o Desvanecimento da Distância Normal dos Detalhes",
@@ -4236,7 +4288,7 @@
     },
     "Enable Vertex Animation Texture": {
       "label": "Activar a Textura de Animação Vertex",
-      "tooltip": "Aplica animação de vértice cozido a partir de uma textura IVA. Usado para efeitos de pano, fluido ou destruição pré-cozidos."
+      "tooltip": "Aplica animação de vértice cozido a partir de uma textura VAT. Usado para efeitos de pano, fluido ou destruição pré-cozidos."
     },
     "Enable Vertex Collapse": {
       "label": "Habilitar colapso de vértices",

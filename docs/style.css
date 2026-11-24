@@ -101,6 +101,8 @@ code {
 .badge-brp { background: var(--brp); color: #fff; border-color: transparent; }
 .badge-urp { background: var(--urp); color: #fff; border-color: transparent; }
 .badge-accent { background: var(--accent-soft); color: var(--accent-bright); border-color: var(--accent-line); }
+.badge-free { background: rgba(0, 192, 10, 0.15); color: var(--accent-bright); border-color: var(--accent-line); }
+.badge-pro { background: rgba(147, 51, 234, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.4); }
 
 /* ----- Site header (all pages) ----- */
 .site-header {

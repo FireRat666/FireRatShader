@@ -9,7 +9,7 @@
     "matchingProperties": "相符的屬性",
     "clearSearch": "清除搜尋",
     "noPropertiesFound": "找不到相符的屬性",
-    "lockMaterial": "& 优化( 點擊到解鎖)",
+    "lockMaterial": "🔒 材質已鎖定並最佳化 (點擊解鎖)",
     "unlockMaterial": "解鎖材質",
     "lockAndOptimize": "鎖定並最佳化",
     "savePreset": "儲存預設...",
@@ -20,11 +20,11 @@
     "reset": "重設",
     "language": "語言",
     "cycle": "循環",
-    "performanceTip": "校對:Soup 要取得最佳跑時性能( 特别是在 Quest/ VR 上) , 請使用上面的「 Lock & 优化 」 。 這片畫面是未使用的陰影通道 死碼分支 烤制零頭部渲染的關鍵字 .",
-    "lockedWarning": "材料已鎖定( 只有讀 ) 。 透過工具列解鎖以變更屬性 .",
-    "Global UV Controls": "全球UV控制",
-    "UV Tile Grid (4×4)": "UV 梯形网格( 4×4)",
-    "Uncheck tiles to discard those UV regions.": "取消檢查以丟棄那些UV區域 .",
+    "performanceTip": "⚡ 效能提示：此材質尚未鎖定。為了在執行時獲得最佳效能（特別是在 Quest/VR 上），請使用上方的「鎖定並最佳化」。這會剔除未使用的 Shader Pass、無效程式碼分支並烘焙關鍵字，實現零額外開銷渲染。",
+    "lockedWarning": "材質已鎖定（唯讀）。請透過工具列解鎖以修改屬性。",
+    "Global UV Controls": "全域 UV 控制",
+    "UV Tile Grid (4×4)": "UV 圖塊網格 (4×4)",
+    "Uncheck tiles to discard those UV regions.": "取消勾選圖塊以丟棄這些 UV 區域。",
     "Global Color Animation": "全局顏色動畫",
     "Color Adjustments": "色彩調整",
     "Red Zone (R Channel)": "紅區 (R頻道)",
@@ -342,7 +342,7 @@
     },
     "_UseUVTileDiscard": {
       "label": "UV 磁碟丟棄",
-      "tooltip": "丟棄特定的紫外線牌 。 有用於移動衣服的零件."
+      "tooltip": "丟棄特定的UV牌 。 有用於移動衣服的零件."
     },
     "_UVTileDiscardRow3": {
       "label": "UV 排行 3 (Top)",
@@ -1170,7 +1170,7 @@
     },
     "_DissolveProjMode": {
       "label": "解析映射模式",
-      "tooltip": "溶解纹理的紫外投影映射模式 ."
+      "tooltip": "溶解纹理的UV投影映射模式 ."
     },
     "_DissolveAmount": {
       "label": "數量",
@@ -1350,7 +1350,7 @@
     },
     "_Rotation": {
       "label": "旋轉",
-      "tooltip": "围绕紫外線空間中心旋轉所有紋理 ."
+      "tooltip": "围绕UV空間中心旋轉所有紋理 ."
     },
     "_ScrollX": {
       "label": "旋轉速度 X",
@@ -1374,7 +1374,7 @@
     },
     "_USE_UVDISTORT_ON": {
       "label": "開啟 UV 扭曲",
-      "tooltip": "用紋理來扭曲紫外線座標 產生熱霧或水波波等效果."
+      "tooltip": "用紋理來扭曲UV座標 產生熱霧或水波波等效果."
     },
     "_UVDistortionMap": {
       "label": "UV 扭曲地圖",
@@ -1382,7 +1382,7 @@
     },
     "_UVDistortionStrength": {
       "label": "強度",
-      "tooltip": "紫外線扭曲的搖晃有多激烈."
+      "tooltip": "UV扭曲的搖晃有多激烈."
     },
     "_UVDistortionSpeedX": {
       "label": "速度 X",
@@ -1415,6 +1415,10 @@
     "_FlipbookStartFrame": {
       "label": "起始影格",
       "tooltip": "動畫的起始框, 允許偏移 ."
+    },
+    "_FlipbookFrameCount": {
+      "label": "框架數量",
+      "tooltip": "有多少個格子拿著框子, 對工作表, 最後一行不滿 。 0 播放每個儲存格( Columns x Rows) 。"
     },
     "_USE_DETAIL_TEX_ON": {
       "label": "使用详细纹理",
@@ -1482,11 +1486,11 @@
     },
     "_USE_VAT_ON": {
       "label": "開啟 Vertex 動畫纹理",
-      "tooltip": "應用於一款增值稅質素中烤制的頂點動畫。 用于前烤布、液體或破壞效果."
+      "tooltip": "應用於一款VAT (頂點動畫)質素中烘焙的頂點動畫。 用于前烤布、液體或破壞效果."
     },
     "_VATPositionTex": {
       "label": "VAT 位置 纹理",
-      "tooltip": "增值税位置抵消了纹理。 每排都是框架."
+      "tooltip": "VAT (頂點動畫)位置抵消了纹理。 每排都是框架."
     },
     "_VATFrameCount": {
       "label": "框架數量",
@@ -1708,6 +1712,54 @@
       "label": "旋轉速度",
       "tooltip": "围绕 Y 轴旋轉天盒 ."
     },
+    "_DissolveActive": {
+      "label": "解析執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_DistortionActive": {
+      "label": "Vortex 扭曲執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_EyeRefractionActive": {
+      "label": "眼睛 Iris Parallax 執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_FlipbookActive": {
+      "label": "翻轉本執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_HairSpecActive": {
+      "label": "頭髮光谱跑時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_PingPongScrollActive": {
+      "label": "乒乓球旋轉執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_SkinWrapActive": {
+      "label": "皮肤 Diffuse 包裝執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_UVDistortActive": {
+      "label": "UV 扭曲執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_VertexCollapseActive": {
+      "label": "Vortex 折叠執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_WetnessActive": {
+      "label": "濕度 运行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_SurfaceStyleActive": {
+      "label": "表面樣式執行時切換",
+      "tooltip": "由 Avatar 設定動畫設定 : 在執行時切換功能, 而它會繼續編譯 。"
+    },
+    "_SkyboxBlur": {
+      "label": "模糊",
+      "tooltip": "采樣小於米普的數量, 需要带有 mipmaps (匯入預設值) 的立方體 。"
+    },
     "_TriplanarTex": {
       "label": "三棱形纹理",
       "tooltip": "從三根斧頭投影到模型上."
@@ -1926,7 +1978,7 @@
     },
     "_RippleCenterUV": {
       "label": "中心( UV)",
-      "tooltip": "紫外太空的波纹中心( X, Y) ."
+      "tooltip": "UV太空的波纹中心( X, Y) ."
     },
     "_RippleProgress": {
       "label": "進度",
@@ -2078,7 +2130,7 @@
     },
     "_UseDepthFade": {
       "label": "開啟深度封面( 軟粒子)",
-      "tooltip": "軟化多邊形與現場几何相對 透明而添加的表面."
+      "tooltip": "軟化多邊形與場景幾何體的相交邊緣。在 Transparent、Additive、Multiply 和 Premultiplied 渲染模式下生效；在 Opaque 或 Cutout 模式下無效。"
     },
     "_DepthFadeDistance": {
       "label": "淡出距離",
@@ -2609,7 +2661,7 @@
       "tooltip": "選擇普通地圖的坐标通道( UV0 或 UV1 ) ."
     },
     "_DetailNormalMapUVSet": {
-      "label": "細節一般紫外線集",
+      "label": "細節一般UV集",
       "tooltip": "選擇座標通道( UV0 或 UV1) , 用于詳細的普通地圖 ."
     },
     "_DetailTexUVSet": {
@@ -2621,7 +2673,7 @@
       "tooltip": "選擇地標的坐标通道( UV0 或 UV1 ) ."
     },
     "_DissolveMapUVSet": {
-      "label": "溶解紫外線集",
+      "label": "溶解UV集",
       "tooltip": "選擇溶解地圖的坐标通道( UV0 或 UV1 ) ."
     },
     "_EmissionMaskUVSet": {
@@ -2633,8 +2685,8 @@
       "tooltip": "纹理映射到圖示几何 ."
     },
     "_OutlineTexUVSet": {
-      "label": "Tex 紫外線集",
-      "tooltip": "大纲纹理的紫外通道 ."
+      "label": "Tex UV集",
+      "tooltip": "大纲纹理的UV通道 ."
     },
     "_OutlineTexScrollX": {
       "label": "大纲卷十",
@@ -2965,7 +3017,7 @@
       "tooltip": "纹理偏差 :."
     },
     "_ShadeShiftMapUVSet": {
-      "label": "遮蔽移動紫外線集",
+      "label": "遮蔽移動UV集",
       "tooltip": "為 Shade Shift 地圖選擇坐标通道( UV0 或 UV1 ) ."
     },
     "_ShadeShiftStrength": {
@@ -3186,7 +3238,7 @@
     },
     "_DecalClamp": {
       "label": "套接字",
-      "tooltip": "印章標示紫外線座標 所以印章不會在外部重複 [0, 1] ."
+      "tooltip": "印章標示UV座標 所以印章不會在外部重複 [0, 1] ."
     },
     "_Decal2Clamp": {
       "label": "套接字",
@@ -3341,7 +3393,7 @@
       "tooltip": "介于原始網格定向與公告牌定向之間的混合強度."
     },
     "_UseUVFlow": {
-      "label": "開啟紫外線流",
+      "label": "開啟UV流",
       "tooltip": "使用無縫2相位循環沿向量流動圖路徑為紋理製作動畫。"
     },
     "_FlowMap": {
@@ -3358,7 +3410,7 @@
     },
     "_FlowStrength": {
       "label": "流量強度",
-      "tooltip": "紫外線扭曲移位的大小 ."
+      "tooltip": "UV扭曲移位的大小 ."
     },
     "_FlowCycleRate": {
       "label": "周期率",
@@ -3976,7 +4028,7 @@
     },
     "Enable Depth Fade (Soft Particles)": {
       "label": "開啟深度封面( 軟粒子)",
-      "tooltip": "軟化多邊形與現場几何相對 透明而添加的表面."
+      "tooltip": "軟化多邊形與場景幾何體的相交邊緣。在 Transparent、Additive、Multiply 和 Premultiplied 渲染模式下生效；在 Opaque 或 Cutout 模式下無效。"
     },
     "Enable Detail Normal Distance Fade": {
       "label": "開啟細節正常距離",
@@ -4224,7 +4276,7 @@
     },
     "Enable UV Distortion": {
       "label": "開啟 UV 扭曲",
-      "tooltip": "用紋理來扭曲紫外線座標 產生熱霧或水波波等效果."
+      "tooltip": "用紋理來扭曲UV座標 產生熱霧或水波波等效果."
     },
     "Enable UV Flow (Pathing)": {
       "label": "開啟 UV 流動( 部份 )",
@@ -4232,11 +4284,11 @@
     },
     "Enable UV Tile Discard": {
       "label": "開啟 UV 磁碟丟棄",
-      "tooltip": "丟棄特定的紫外線牌 。 有用於移動衣服的零件."
+      "tooltip": "丟棄特定的UV牌 。 有用於移動衣服的零件."
     },
     "Enable Vertex Animation Texture": {
       "label": "開啟 Vertex 動畫纹理",
-      "tooltip": "應用於一款增值稅質素中烤制的頂點動畫。 用于前烤布、液體或破壞效果."
+      "tooltip": "應用於一款VAT (頂點動畫)質素中烘焙的頂點動畫。 用于前烤布、液體或破壞效果."
     },
     "Enable Vertex Collapse": {
       "label": "開啟 Vertex 折叠",
